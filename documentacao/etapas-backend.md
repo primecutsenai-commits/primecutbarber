@@ -1,0 +1,18 @@
+# Etapas da conclusão do back-end
+
+O usuário autorizou concluir todo o back-end sem pausas entre funcionalidades. O front-end permanece fora desta etapa.
+
+1. Migrações versionadas, modelos e integridade entre empresas.
+2. Cadastro de barbearia, usuários, autenticação, permissões e recuperação de senha.
+3. Cadastros de clientes, profissionais, serviços e configuração da agenda.
+4. Disponibilidade, agendamento privado e público, transições e proteção concorrente.
+5. Pagamentos, despesas, comissões, relatórios e dashboard.
+6. Administração da plataforma, planos, assinaturas, revisão de segurança e documentação final.
+
+Cada etapa terá testes no banco separado e commit próprio. Nenhum teste destrutivo será executado no banco principal.
+
+## Etapa 1 validada
+
+As 17 tabelas de domínio, incluindo recuperação de senha, foram criadas por migração independente dos modelos. A tabela `migracoes` registra a execução e um bloqueio do MySQL impede dois executores simultâneos. Em caso de DDL parcial, o registro permanece `em_andamento` para exigir reparo explícito, sem repetir alterações silenciosamente.
+
+Os testes confirmaram a execução repetida sem alterações, a rejeição de vínculos entre empresas e a rejeição de preço negativo. Resultado desta etapa: 19 testes locais e 2 testes de integração passando.

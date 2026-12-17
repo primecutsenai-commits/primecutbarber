@@ -8,14 +8,18 @@
         "start": "node src/servidor.js",
         "dev": "nodemon src/servidor.js",
         "test": "node --test testes/*.test.js",
-        "test:banco": "node --test testes/integracao/conexao.js"
+        "test:banco": "node --test --test-concurrency=1 testes/integracao/*.js",
+        "migrar": "node src/comandos/migrar.js",
+        "migrar:teste": "node src/comandos/migrar.js --teste"
     },
     "engines": {
         "node": ">=24"
     },
     "dependencies": {
+        "bcrypt": "^6.0.0",
         "dotenv": "^18.0.10",
         "express": "^5.3.0",
+        "jsonwebtoken": "^9.0.3",
         "mysql2": "^3.27.0",
         "sequelize": "^6.37.8"
     },

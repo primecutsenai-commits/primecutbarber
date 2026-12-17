@@ -1,0 +1,22 @@
+{
+    "name": "primecut-backend",
+    "version": "0.1.0",
+    "private": true,
+    "description": "API de gerenciamento e agendamento para barbearias PrimeCut.",
+    "type": "module",
+    "scripts": {
+        "start": "node src/servidor.js",
+        "dev": "nodemon src/servidor.js",
+        "test": "node --test"
+    },
+    "engines": {
+        "node": ">=24"
+    },
+    "dependencies": {
+        "dotenv": "^18.0.10",
+        "express": "^5.3.0"
+    },
+    "devDependencies": {
+        "nodemon": "3.1.11"
+    }
+}

@@ -1,14 +1,19 @@
-import aplicativo from "./aplicativo.js";
+import { criarAplicativo } from "./aplicativo.js";
 import { carregarAmbiente, obterPorta, obterConfiguracaoBanco } from "./configuracoes/ambiente.js";
 import { criarConexaoBanco } from "./configuracoes/banco.js";
 import { iniciarServidor } from "./servicos/inicializacao.js";
+import { criarModelos } from "./modelos/index.js";
+import { obterSeguranca } from "./configuracoes/seguranca.js";
 
 let banco;
 
 try {
     carregarAmbiente();
     const porta = obterPorta(process.env.PORTA);
+    const seguranca = obterSeguranca();
     banco = criarConexaoBanco(obterConfiguracaoBanco());
+    const modelos = criarModelos(banco);
+    const aplicativo = criarAplicativo({ banco, modelos, seguranca });
     const servidor = await iniciarServidor(aplicativo, banco, porta);
     console.log(`API PrimeCut disponível em http://localhost:${porta}/api/v1/saude`);
 

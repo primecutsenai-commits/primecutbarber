@@ -16,3 +16,13 @@ Cada etapa terá testes no banco separado e commit próprio. Nenhum teste destru
 As 17 tabelas de domínio, incluindo recuperação de senha, foram criadas por migração independente dos modelos. A tabela `migracoes` registra a execução e um bloqueio do MySQL impede dois executores simultâneos. Em caso de DDL parcial, o registro permanece `em_andamento` para exigir reparo explícito, sem repetir alterações silenciosamente.
 
 Os testes confirmaram a execução repetida sem alterações, a rejeição de vínculos entre empresas e a rejeição de preço negativo. Resultado desta etapa: 19 testes locais e 2 testes de integração passando.
+
+## Etapa 2 validada
+
+Cadastro transacional cria empresa, proprietário e assinatura de teste. Login utiliza Bcrypt e JWT com emissor, público e algoritmo fixos. A autorização consulta a conta e a empresa no banco; trocar ou recuperar a senha e sair revogam as sessões anteriores. Campos de privilégio enviados pelo cliente são rejeitados.
+
+Recuperação gera um token aleatório de 32 bytes, armazena somente SHA-256, expira em 30 minutos e permite um único uso. A API retorna a mesma mensagem para e-mails existentes e desconhecidos. Em desenvolvimento, o transporte padrão grava a entrega em `backend/.dados/recuperacao/`, ignorada pelo Git. Em produção é obrigatório configurar um webhook HTTPS com chave para entregar a mensagem ao titular. Os testes usam um transporte em memória e não enviam mensagens reais.
+
+As tentativas de cadastro, login e recuperação têm limites por IP e conta. CORS aceita apenas a própria origem e as origens configuradas. A conta administrativa da plataforma é criada por comando local, sem senha padrão ou cadastro público privilegiado.
+
+Resultado: 19 testes locais e 9 testes de integração passando. A próxima etapa implementa os cadastros e a configuração da agenda.

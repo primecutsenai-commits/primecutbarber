@@ -26,3 +26,11 @@ Recuperação gera um token aleatório de 32 bytes, armazena somente SHA-256, ex
 As tentativas de cadastro, login e recuperação têm limites por IP e conta. CORS aceita apenas a própria origem e as origens configuradas. A conta administrativa da plataforma é criada por comando local, sem senha padrão ou cadastro público privilegiado.
 
 Resultado: 19 testes locais e 9 testes de integração passando. A próxima etapa implementa os cadastros e a configuração da agenda.
+
+## Etapa 3 validada
+
+Clientes, serviços, profissionais e usuários possuem validação explícita, paginação e isolamento por empresa. As exclusões de cadastros desativam os registros para preservar o histórico. Os vínculos de contas e serviços são validados antes de salvar. O limite de profissionais é protegido pelo bloqueio da empresa, inclusive em criações concorrentes.
+
+Horários de funcionamento e profissionais aceitam múltiplos períodos semanais sem sobreposição. Bloqueios e folgas usam intervalos com fuso explícito e não podem cobrir agendamentos ativos sem prévio reagendamento ou cancelamento. Os perfis de recepção e barbeiro possuem acesso restrito.
+
+As verificações desta etapa cobrem cadastro, edição, pesquisa, desativação, leitura e alterações entre empresas, tentativas de atribuição de empresa, permissões, concorrência no limite do plano e intervalos da agenda.

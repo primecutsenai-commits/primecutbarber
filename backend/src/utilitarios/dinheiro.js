@@ -11,8 +11,13 @@ export function centavos(valor, nome = "Valor", permitirZero = true) {
 }
 
 export function decimal(valor) {
-    exigir(Number.isSafeInteger(valor) && valor >= 0 && valor <= 999999999999, "Valor monetário fora do limite.");
+    exigir(Number.isSafeInteger(valor) && valor >= 0, "Valor monetário fora do limite.");
     return `${Math.floor(valor / 100)}.${String(valor % 100).padStart(2, "0")}`;
+}
+
+export function saldoDecimal(valor) {
+    exigir(Number.isSafeInteger(valor), "Saldo monetário fora do limite.");
+    return `${valor < 0 ? "-" : ""}${decimal(Math.abs(valor))}`;
 }
 
 export function percentual(valor) {

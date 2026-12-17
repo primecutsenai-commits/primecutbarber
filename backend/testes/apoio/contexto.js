@@ -52,7 +52,7 @@ export async function prepararTeste() {
             const usuarios = await modelos.Usuario.findAll({ where: condicao, attributes: ["id"] });
             const ids = [...usuarios.map((usuario) => usuario.id), ...usuariosExtras];
             if (ids.length) await modelos.RecuperacaoSenha.destroy({ where: { usuarioId: ids } });
-            for (const nome of ["Comissao", "Pagamento", "AgendamentoServico", "Agendamento", "BloqueioAgenda", "HorarioProfissional", "HorarioFuncionamento", "BarbeiroServico", "Assinatura", "Cliente", "Barbeiro", "Usuario"]) {
+            for (const nome of ["Comissao", "Pagamento", "AgendamentoServico", "Agendamento", "BloqueioAgenda", "HorarioProfissional", "HorarioFuncionamento", "BarbeiroServico", "Assinatura", "Cliente", "Servico", "Barbeiro", "Usuario"]) {
                 if (empresas.length) await modelos[nome].destroy({ where: condicao });
             }
             if (empresas.length) await modelos.Barbearia.destroy({ where: { id: empresas } });

@@ -3,6 +3,8 @@ import rotasSaude from "./rotas/saude.js";
 import { rotasAutenticacao } from "./rotas/autenticacao.js";
 import { ErroAplicacao } from "./utilitarios/erros.js";
 import { rotasCadastros } from "./rotas/cadastros.js";
+import { rotasAgendamentos } from "./rotas/agendamentos.js";
+import { rotasPublicas } from "./rotas/publico.js";
 
 export function criarAplicativo(contexto) {
     const aplicativo = express();
@@ -27,8 +29,10 @@ export function criarAplicativo(contexto) {
     aplicativo.use(express.json({ limit: "16kb" }));
     aplicativo.use("/api/v1", rotasSaude);
     if (contexto) {
+        aplicativo.use("/api/v1", rotasPublicas(contexto));
         aplicativo.use("/api/v1/autenticacao", rotasAutenticacao(contexto));
         aplicativo.use("/api/v1", rotasCadastros(contexto));
+        aplicativo.use("/api/v1", rotasAgendamentos(contexto));
     }
     aplicativo.use((requisicao, resposta) => resposta.status(404).json({ mensagem: "Rota não encontrada." }));
     aplicativo.use((erro, requisicao, resposta, proximo) => {

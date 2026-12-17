@@ -1,4 +1,5 @@
 import { exigir } from "./erros.js";
+const formatadores = new Map();
 
 export function validarData(valor) {
     exigir(typeof valor === "string" && /^\d{4}-\d{2}-\d{2}$/.test(valor), "Informe a data no formato AAAA-MM-DD.");
@@ -18,9 +19,13 @@ export function horaDeMinutos(valor) {
 }
 
 export function partesLocais(instante, fuso) {
-    const partes = new Intl.DateTimeFormat("en-CA", {
-        timeZone: fuso, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
-    }).formatToParts(instante);
+    if (!formatadores.has(fuso)) {
+        if (formatadores.size > 600) formatadores.clear();
+        formatadores.set(fuso, new Intl.DateTimeFormat("en-CA", {
+            timeZone: fuso, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+        }));
+    }
+    const partes = formatadores.get(fuso).formatToParts(instante);
     const valores = Object.fromEntries(partes.map((parte) => [parte.type, parte.value]));
     return { data: `${valores.year}-${valores.month}-${valores.day}`, hora: `${valores.hour}:${valores.minute}`, segundo: valores.second };
 }

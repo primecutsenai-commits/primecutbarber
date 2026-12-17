@@ -34,3 +34,15 @@ Clientes, serviços, profissionais e usuários possuem validação explícita, p
 Horários de funcionamento e profissionais aceitam múltiplos períodos semanais sem sobreposição. Bloqueios e folgas usam intervalos com fuso explícito e não podem cobrir agendamentos ativos sem prévio reagendamento ou cancelamento. Os perfis de recepção e barbeiro possuem acesso restrito.
 
 As verificações desta etapa cobrem cadastro, edição, pesquisa, desativação, leitura e alterações entre empresas, tentativas de atribuição de empresa, permissões, concorrência no limite do plano e intervalos da agenda.
+
+## Etapa 4 validada
+
+Disponibilidade usa o fuso IANA da empresa, expediente, períodos profissionais, serviços habilitados, duração, intervalos, bloqueios, reservas existentes e limite de 180 dias para novas reservas. Horários inexistentes ou ambíguos por mudança de fuso são rejeitados. Períodos financeiros também consideram dias históricos cuja meia-noite não existiu.
+
+Criação e reagendamento bloqueiam a linha da empresa antes de consultar disponibilidade, serializando as alterações da agenda da mesma barbearia. A disputa simultânea por uma vaga foi testada: uma requisição criou a reserva e a outra recebeu 409. Este bloqueio simples favorece integridade; empresas diferentes continuam independentes.
+
+Preço, nome e duração ficam copiados nos itens. Reagendar com os mesmos serviços preserva os valores originais; trocar os serviços recalcula o orçamento. A comissão usa o percentual registrado ao reservar, atualizado apenas quando muda o profissional ou a composição de serviços.
+
+O fluxo inclui confirmação, início, conclusão, cancelamento, ausência e reagendamento. Início e ausência não são permitidos antes do horário marcado. Reservas públicas dispensam conta e retornam um token de gestão que deve ser guardado pelo cliente. O token é enviado no cabeçalho `Authorization: Agendamento <token>`; no banco fica apenas seu hash. Os dados públicos não expõem telefone, observações internas ou identidade do cliente.
+
+Os testes verificam períodos, concorrência, bloqueios, histórico de preços, reagendamento, cancelamento público com autenticação própria, acesso à agenda do profissional, transições, comissão única e assinatura vencida.

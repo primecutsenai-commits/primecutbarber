@@ -25,3 +25,8 @@ export function percentual(valor) {
     exigir(pontos <= 10000, "O percentual deve estar entre 0 e 100.");
     return decimal(pontos);
 }
+
+export function calcularComissao(valor, taxa) {
+    const resultado = (BigInt(centavos(valor)) * BigInt(centavos(percentual(taxa))) + 5000n) / 10000n;
+    return decimal(Number(resultado));
+}

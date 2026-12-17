@@ -10,8 +10,8 @@ export function definirTabelas(Tipos) {
         references: { model: tabela, key: "id" }, onDelete: "RESTRICT", onUpdate: "RESTRICT"
     });
     const datas = () => ({
-        criadoEm: { type: Tipos.DATE, allowNull: false },
-        atualizadoEm: { type: Tipos.DATE, allowNull: false }
+        criadoEm: { type: Tipos.DATE(3), allowNull: false },
+        atualizadoEm: { type: Tipos.DATE(3), allowNull: false }
     });
     const base = () => ({ id: identificador(), ...datas() });
     const empresa = () => ({ ...base(), barbeariaId: referencia("barbearias") });
@@ -53,17 +53,17 @@ export function definirTabelas(Tipos) {
             ...empresa(), barbeiroId: referencia("barbeiros"), diaSemana: numero(), inicio: texto(5), fim: texto(5)
         },
         bloqueios_agenda: {
-            ...empresa(), barbeiroId: referencia("barbeiros"), inicio: { type: Tipos.DATE, allowNull: false },
-            fim: { type: Tipos.DATE, allowNull: false }, motivo: texto(500, false)
+            ...empresa(), barbeiroId: referencia("barbeiros"), inicio: { type: Tipos.DATE(3), allowNull: false },
+            fim: { type: Tipos.DATE(3), allowNull: false }, motivo: texto(500, false)
         },
         agendamentos: {
             ...empresa(), barbeiroId: referencia("barbeiros"), clienteId: referencia("clientes"),
-            inicio: { type: Tipos.DATE, allowNull: false }, fim: { type: Tipos.DATE, allowNull: false },
+            inicio: { type: Tipos.DATE(3), allowNull: false }, fim: { type: Tipos.DATE(3), allowNull: false },
             status: { type: Tipos.ENUM("pendente", "confirmado", "em_atendimento", "concluido", "cancelado", "nao_compareceu"), allowNull: false, defaultValue: "pendente" },
             origem: { type: Tipos.ENUM("painel", "publico"), allowNull: false }, precoTotal: dinheiro(), duracaoTotal: numero(),
             percentualComissao: { type: Tipos.DECIMAL(5, 2), allowNull: false, defaultValue: "0.00" },
             observacoes: texto(2000, false), tokenPublicoHash: texto(64, false),
-            iniciadoEm: { type: Tipos.DATE, allowNull: true }, concluidoEm: { type: Tipos.DATE, allowNull: true }
+            iniciadoEm: { type: Tipos.DATE(3), allowNull: true }, concluidoEm: { type: Tipos.DATE(3), allowNull: true }
         },
         agendamentos_servicos: {
             ...empresa(), agendamentoId: referencia("agendamentos"), servicoId: referencia("servicos"),
@@ -72,26 +72,28 @@ export function definirTabelas(Tipos) {
         pagamentos: {
             ...empresa(), agendamentoId: referencia("agendamentos"), valor: dinheiro(),
             forma: { type: Tipos.ENUM("dinheiro", "pix", "cartao_credito", "cartao_debito"), allowNull: false },
-            recebidoEm: { type: Tipos.DATE, allowNull: false }, chaveIdempotencia: texto(100)
+            recebidoEm: { type: Tipos.DATE(3), allowNull: false }, chaveIdempotencia: texto(100),
+            estornadoEm: { type: Tipos.DATE(3), allowNull: true }, motivoEstorno: texto(500, false)
         },
         despesas: {
             ...empresa(), descricao: texto(500), categoria: texto(100), valor: dinheiro(),
-            pagoEm: { type: Tipos.DATE, allowNull: false }
+            pagoEm: { type: Tipos.DATE(3), allowNull: false },
+            canceladaEm: { type: Tipos.DATE(3), allowNull: true }, motivoCancelamento: texto(500, false)
         },
         comissoes: {
             ...empresa(), agendamentoId: referencia("agendamentos"), barbeiroId: referencia("barbeiros"),
             percentual: { type: Tipos.DECIMAL(5, 2), allowNull: false }, valor: dinheiro(),
             status: { type: Tipos.ENUM("pendente", "paga"), allowNull: false, defaultValue: "pendente" },
-            pagaEm: { type: Tipos.DATE, allowNull: true }
+            pagaEm: { type: Tipos.DATE(3), allowNull: true }
         },
         assinaturas: {
             ...empresa(), planoId: referencia("planos"),
             status: { type: Tipos.ENUM("teste", "ativa", "suspensa", "cancelada"), allowNull: false, defaultValue: "teste" },
-            inicio: { type: Tipos.DATE, allowNull: false }, vencimento: { type: Tipos.DATE, allowNull: false }
+            inicio: { type: Tipos.DATE(3), allowNull: false }, vencimento: { type: Tipos.DATE(3), allowNull: false }
         },
         recuperacoes_senha: {
             ...base(), usuarioId: referencia("usuarios"), tokenHash: texto(64),
-            expiraEm: { type: Tipos.DATE, allowNull: false }, usadoEm: { type: Tipos.DATE, allowNull: true }
+            expiraEm: { type: Tipos.DATE(3), allowNull: false }, usadoEm: { type: Tipos.DATE(3), allowNull: true }
         }
     };
 }

@@ -52,8 +52,9 @@ export async function prepararTeste() {
             const usuarios = await modelos.Usuario.findAll({ where: condicao, attributes: ["id"] });
             const ids = [...usuarios.map((usuario) => usuario.id), ...usuariosExtras];
             if (ids.length) await modelos.RecuperacaoSenha.destroy({ where: { usuarioId: ids } });
-            for (const nome of ["Comissao", "Pagamento", "AgendamentoServico", "Agendamento", "BloqueioAgenda", "HorarioProfissional", "HorarioFuncionamento", "BarbeiroServico", "Assinatura", "Cliente", "Servico", "Barbeiro", "Usuario"]) {
-                if (empresas.length) await modelos[nome].destroy({ where: condicao });
+            // Os modelos são definidos de pais para filhos; a limpeza usa a ordem inversa.
+            for (const Modelo of Object.values(modelos).reverse()) {
+                if (empresas.length && Modelo.rawAttributes.barbeariaId) await Modelo.destroy({ where: condicao });
             }
             if (empresas.length) await modelos.Barbearia.destroy({ where: { id: empresas } });
             if (usuariosExtras.length) await modelos.Usuario.destroy({ where: { id: usuariosExtras } });

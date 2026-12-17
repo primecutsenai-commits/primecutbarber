@@ -46,3 +46,13 @@ Preço, nome e duração ficam copiados nos itens. Reagendar com os mesmos servi
 O fluxo inclui confirmação, início, conclusão, cancelamento, ausência e reagendamento. Início e ausência não são permitidos antes do horário marcado. Reservas públicas dispensam conta e retornam um token de gestão que deve ser guardado pelo cliente. O token é enviado no cabeçalho `Authorization: Agendamento <token>`; no banco fica apenas seu hash. Os dados públicos não expõem telefone, observações internas ou identidade do cliente.
 
 Os testes verificam períodos, concorrência, bloqueios, histórico de preços, reagendamento, cancelamento público com autenticação própria, acesso à agenda do profissional, transições, comissão única e assinatura vencida.
+
+## Etapa 5 validada
+
+Pagamentos permitem valores parciais com saldo protegido por transação e chave de idempotência obrigatória. Reenvios do mesmo lançamento retornam o registro existente; reutilizar a chave com outro conteúdo gera conflito. Estornos não excluem pagamentos. Despesas têm cancelamento com motivo, mantendo o lançamento original. Concluir o atendimento gera uma única comissão, que pode ser marcada como paga de forma idempotente.
+
+Os relatórios usam regime de caixa: recebimentos entram na data de recebimento, estornos na data da devolução, despesas na data do pagamento, cancelamentos de despesas na data da correção e comissões na data do repasse. Um estorno posterior não apaga a receita do período original. O lucro operacional desconta despesas líquidas e comissões pagas. O ticket médio considera saldos positivos por atendimento no período; devoluções de períodos anteriores afetam o caixa sem criar tickets negativos.
+
+O dashboard reúne agenda do dia, próximos atendimentos, clientes, faturamento diário e mensal, serviços mais realizados e desempenho. A ocupação utiliza os horários atuais, desconta pausas e bloqueios sem contar sobreposições duas vezes. Não representa uma reconstrução histórica de horários que já foram alterados. Recepção e barbeiro não recebem o resumo financeiro geral; os planos também controlam acesso aos relatórios.
+
+As migrações 002 e 003 acrescentam estornos e precisão de milissegundos. A migração 001 permanece imutável. Os testes financeiros cobrem concorrência, saldo, reenvios, estornos entre períodos, caixa negativo, despesas, comissão única e paga, cálculos em centavos, ocupação e permissões.

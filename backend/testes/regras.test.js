@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { centavos, decimal, percentual, saldoDecimal } from "../src/utilitarios/dinheiro.js";
+import { centavos, decimal, percentual, saldoDecimal, calcularComissao } from "../src/utilitarios/dinheiro.js";
+import { unirIntervalos } from "../src/servicos/relatorios.js";
 import { horarioParaUtc, validarData, inicioDia, sobrepoe } from "../src/utilitarios/datas.js";
 import { validarHorarios } from "../src/controladores/horarios.js";
 
@@ -10,6 +11,14 @@ test("cálculos monetários usam centavos sem arredondar preços de entrada", ()
     for (const valor of ["1.999", "-1", "1e3", "NaN", Infinity]) assert.throws(() => centavos(valor));
     assert.equal(percentual("100.00"), "100.00");
     assert.throws(() => percentual("100.01"));
+    assert.equal(calcularComissao("35.50", "40.00"), "14.20");
+    assert.equal(calcularComissao("0.01", "50.00"), "0.01");
+    assert.equal(calcularComissao("9999999999.99", "100.00"), "9999999999.99");
+});
+
+test("intervalos sobrepostos não contam capacidade ou ocupação duas vezes", () => {
+    assert.deepEqual(unirIntervalos([{ inicio: 1, fim: 5 }, { inicio: 4, fim: 8 }, { inicio: 8, fim: 10 }, { inicio: 20, fim: 21 }]),
+        [{ inicio: 1, fim: 10 }, { inicio: 20, fim: 21 }]);
 });
 
 test("datas locais são convertidas para UTC e datas impossíveis são rejeitadas", () => {

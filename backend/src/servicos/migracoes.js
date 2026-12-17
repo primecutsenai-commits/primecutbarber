@@ -1,5 +1,13 @@
 import { DataTypes as Tipos, QueryTypes } from "sequelize";
-import { aplicar } from "../../migracoes/001-estrutura-inicial.js";
+import { aplicar as aplicarInicial } from "../../migracoes/001-estrutura-inicial.js";
+import { aplicar as aplicarFinanceiro } from "../../migracoes/002-estornos-financeiros.js";
+import { aplicar as aplicarPrecisao } from "../../migracoes/003-precisao-datas.js";
+
+const migracoes = [
+    { nome: "001-estrutura-inicial", aplicar: aplicarInicial },
+    { nome: "002-estornos-financeiros", aplicar: aplicarFinanceiro },
+    { nome: "003-precisao-datas", aplicar: aplicarPrecisao }
+];
 
 export async function executarMigracoes(banco) {
     // O bloqueio fica em uma conexão dedicada; DDL no MySQL faz commit implícito.
@@ -18,23 +26,20 @@ export async function executarMigracoes(banco) {
             estado: { type: Tipos.STRING(20), allowNull: false },
             aplicadoEm: { type: Tipos.DATE, allowNull: true }
         });
-        const nome = "001-estrutura-inicial";
-        const existentes = await banco.query("SELECT estado FROM migracoes WHERE nome = ?", {
-            replacements: [nome], type: QueryTypes.SELECT
-        });
-
-        if (existentes[0]?.estado === "concluida") {
-            return;
+        for (const migracao of migracoes) {
+            const existentes = await banco.query("SELECT estado FROM migracoes WHERE nome = ?", {
+                replacements: [migracao.nome], type: QueryTypes.SELECT
+            });
+            if (existentes[0]?.estado === "concluida") continue;
+            if (existentes.length) {
+                throw new Error("Uma migração está incompleta. Consulte documentacao/banco-de-dados.md antes de tentar novamente.");
+            }
+            await banco.query("INSERT INTO migracoes (nome, estado) VALUES (?, ?)", { replacements: [migracao.nome, "em_andamento"] });
+            await migracao.aplicar(interfaceBanco);
+            await banco.query("UPDATE migracoes SET estado = ?, aplicadoEm = ? WHERE nome = ?", {
+                replacements: ["concluida", new Date(), migracao.nome]
+            });
         }
-        if (existentes.length) {
-            throw new Error("A migração inicial está incompleta. Consulte documentacao/banco-de-dados.md antes de tentar novamente.");
-        }
-
-        await banco.query("INSERT INTO migracoes (nome, estado) VALUES (?, ?)", { replacements: [nome, "em_andamento"] });
-        await aplicar(interfaceBanco);
-        await banco.query("UPDATE migracoes SET estado = ?, aplicadoEm = ? WHERE nome = ?", {
-            replacements: ["concluida", new Date(), nome]
-        });
     } finally {
         try {
             await conexao.promise().query("SELECT RELEASE_LOCK(?)", [chave]);

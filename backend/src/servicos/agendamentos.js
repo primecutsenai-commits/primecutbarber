@@ -50,7 +50,7 @@ export async function salvarAgendamento(contexto, barbeariaId, dados, { origem =
                 : await buscarRegistro(modelos.Agendamento, id, barbeariaId, { transaction: transacao });
             if (usuario) await validarAcessoProfissional(modelos, usuario, existente.barbeiroId, transacao);
             exigir(["pendente", "confirmado"].includes(existente.status) && existente.inicio > new Date(), "Somente reservas futuras pendentes ou confirmadas podem ser reagendadas.", 409);
-            const pagamentos = await modelos.Pagamento.count({ where: { barbeariaId, agendamentoId: existente.id }, transaction: transacao });
+            const pagamentos = await modelos.Pagamento.count({ where: { barbeariaId, agendamentoId: existente.id, estornadoEm: null }, transaction: transacao });
             exigir(pagamentos === 0, "Estorne os pagamentos antes de reagendar.", 409);
         }
         const preservados = existente ? await itensPreservados(modelos, existente, dados.servicos, transacao) : undefined;
@@ -107,7 +107,7 @@ export async function alterarStatus(contexto, barbeariaId, id, status, usuario, 
         if (publico) exigir(status === "cancelado" && registro.inicio > new Date(), "O cancelamento online deve ocorrer antes do início.", 409);
         if (["em_atendimento", "nao_compareceu"].includes(status)) exigir(registro.inicio <= new Date(), "O horário de início ainda não chegou.", 409);
         if (status === "cancelado" || status === "nao_compareceu") {
-            const pagamentos = await modelos.Pagamento.count({ where: { barbeariaId, agendamentoId: registro.id }, transaction: transacao });
+            const pagamentos = await modelos.Pagamento.count({ where: { barbeariaId, agendamentoId: registro.id, estornadoEm: null }, transaction: transacao });
             exigir(pagamentos === 0, "Estorne os pagamentos antes de cancelar ou registrar ausência.", 409);
         }
         await registro.update({ status,

@@ -56,3 +56,11 @@ Os relatórios usam regime de caixa: recebimentos entram na data de recebimento,
 O dashboard reúne agenda do dia, próximos atendimentos, clientes, faturamento diário e mensal, serviços mais realizados e desempenho. A ocupação utiliza os horários atuais, desconta pausas e bloqueios sem contar sobreposições duas vezes. Não representa uma reconstrução histórica de horários que já foram alterados. Recepção e barbeiro não recebem o resumo financeiro geral; os planos também controlam acesso aos relatórios.
 
 As migrações 002 e 003 acrescentam estornos e precisão de milissegundos. A migração 001 permanece imutável. Os testes financeiros cobrem concorrência, saldo, reenvios, estornos entre períodos, caixa negativo, despesas, comissão única e paga, cálculos em centavos, ocupação e permissões.
+
+## Etapa 6 — administração validada
+
+O administrador da plataforma pode cadastrar e editar planos, configurar mensalidade, limites, teste e funcionalidades, renovar ou suspender assinaturas e ativar ou desativar empresas. Não há cobrança externa ou renovação automática. Os proprietários consultam e cancelam sua assinatura; não podem aumentar seus próprios limites ou alterar vencimentos.
+
+Desativar ou reativar a empresa revoga todos os tokens anteriores. Desativar um plano retira-o da vitrine sem remover assinaturas existentes. Reduzir o limite de um plano preserva profissionais já cadastrados, mas bloqueia novas ativações enquanto o total estiver acima do novo limite; a troca explícita de assinatura para um plano menor exige desativar profissionais antes.
+
+Os testes confirmam separação entre administrador e usuários de empresa, configuração dos planos, suspensão e renovação, cotas, revogação de sessões, retirada de planos da vitrine e cancelamento sem cobrança externa.

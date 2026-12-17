@@ -4,7 +4,9 @@ Plataforma SaaS de gerenciamento de barbearias e agendamento online. O projeto c
 
 ## Estado atual
 
-A primeira funcionalidade entrega o servidor HTTP e a verificação de funcionamento da API. Banco de dados, autenticação e funcionalidades de negócio ainda não foram implementados.
+A versão `0.2.0` adiciona a configuração de Sequelize e MySQL2. A API só começa a escutar após autenticar no MySQL. A conexão real foi validada no ambiente local, com 19 testes locais e 1 teste de integração passando.
+
+Modelos, migrações, autenticação e funcionalidades de negócio ainda não foram implementados.
 
 ## Planejamento
 
@@ -16,8 +18,8 @@ A primeira funcionalidade entrega o servidor HTTP e a verificação de funcionam
 - Node.js 24 ou superior e npm.
 - Git para versionamento.
 - Express para HTTP, Dotenv para configuração e Nodemon para desenvolvimento.
+- MySQL 8, Sequelize 6 e MySQL2 para conexão com o banco.
 - ES Modules e testes nativos com `node:test` e `node:assert`.
-- MySQL e Sequelize serão adicionados na próxima funcionalidade; não são necessários para executar esta versão.
 
 ## Instalação e execução
 
@@ -27,10 +29,19 @@ No PowerShell, a partir da raiz:
 cd backend
 npm.cmd ci
 Copy-Item .env.exemplo .env
-npm.cmd run dev
 ```
 
-Copie o exemplo apenas se ainda não tiver um `.env`. Edite `PORTA` nesse arquivo se precisar trocar a porta padrão `3000`. O valor deve ser um inteiro entre `1` e `65535`. Variáveis fornecidas pelo sistema têm prioridade sobre o `.env`.
+Copie o exemplo apenas se ainda não tiver um `.env`. Preencha `BANCO_NOME`, `BANCO_USUARIO` e `BANCO_SENHA` antes de iniciar. `BANCO_HOST` tem padrão `127.0.0.1`; `BANCO_PORTA`, `3306`. Veja [como preparar o MySQL](documentacao/banco-de-dados.md).
+
+Edite `PORTA` para trocar a porta HTTP padrão `3000`. Ambas as portas devem ser inteiros entre `1` e `65535`. Variáveis fornecidas pelo sistema têm prioridade sobre o `.env`; senhas são preservadas sem remoção de espaços.
+
+Para o MySQL local confiável em `127.0.0.1` ou `::1`, pode ser necessário definir `BANCO_PERMITIR_CHAVE_LOCAL=true` no `.env`, permitindo a autenticação RSA da primeira conexão. A opção é desabilitada no exemplo e rejeitada para outros hosts. Para TLS, configure `BANCO_CERTIFICADO_CA` com o caminho do certificado CA confiável. Veja os detalhes na documentação de banco.
+
+Depois de configurar o banco:
+
+```powershell
+npm.cmd run dev
+```
 
 O uso de `npm.cmd` evita o bloqueio de `npm.ps1` em instalações do Windows. Em outros sistemas, use `npm` e copie o arquivo com o comando equivalente.
 
@@ -40,7 +51,7 @@ Para executar sem reinício automático:
 npm.cmd start
 ```
 
-Encerre o servidor com `Ctrl+C`. O `.env` é opcional nesta etapa; sem ele, a porta será `3000`. Nunca versione credenciais.
+Encerre o servidor com `Ctrl+C`; as conexões MySQL são liberadas após o encerramento HTTP. O `.env` pode ser dispensado quando todas as variáveis obrigatórias forem fornecidas pelo sistema. Nunca versione credenciais.
 
 ## Verificação e testes
 
@@ -66,6 +77,14 @@ npm.cmd test
 
 Os testes HTTP utilizam uma porta temporária local, sem depender de um servidor iniciado manualmente e sem acessar banco de dados.
 
+Para verificar a conexão real, configure também `BANCO_TESTE_NOME` com um banco diferente do principal e cujo nome termine em `_teste`:
+
+```powershell
+npm.cmd run test:banco
+```
+
+Esse comando autentica e executa somente uma consulta `SELECT`. Ele falha quando não há configuração ou conexão válida, sem simular sucesso. Os dois bancos devem existir previamente; a API não cria ou altera tabelas automaticamente.
+
 ## Estrutura
 
 ```text
@@ -73,8 +92,11 @@ primecut/
 ├── AGENTS.md
 ├── backend/
 │   ├── src/
-│   │   ├── configuracoes/ambiente.js
+│   │   ├── configuracoes/
+│   │   │   ├── ambiente.js
+│   │   │   └── banco.js
 │   │   ├── rotas/saude.js
+│   │   ├── servicos/inicializacao.js
 │   │   ├── aplicativo.js
 │   │   └── servidor.js
 │   ├── testes/

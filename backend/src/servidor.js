@@ -1,31 +1,49 @@
-import dotenv from "dotenv";
 import aplicativo from "./aplicativo.js";
-import { obterPorta } from "./configuracoes/ambiente.js";
+import { carregarAmbiente, obterPorta, obterConfiguracaoBanco } from "./configuracoes/ambiente.js";
+import { criarConexaoBanco } from "./configuracoes/banco.js";
+import { iniciarServidor } from "./servicos/inicializacao.js";
 
-// Resolve o .env a partir deste arquivo, independentemente do diretório do terminal.
-const configuracao = dotenv.config({ path: new URL("../.env", import.meta.url), quiet: true });
+let banco;
 
 try {
-    // O .env é opcional quando as variáveis já são fornecidas pelo sistema.
-    if (configuracao.error && configuracao.error.code !== "ENOENT") {
-        throw new Error("Não foi possível ler o arquivo de configuração .env.");
-    }
-
+    carregarAmbiente();
     const porta = obterPorta(process.env.PORTA);
-    const servidor = aplicativo.listen(porta, () => {
-        console.log(`API PrimeCut disponível em http://localhost:${porta}/api/v1/saude`);
-    });
+    banco = criarConexaoBanco(obterConfiguracaoBanco());
+    const servidor = await iniciarServidor(aplicativo, banco, porta);
+    console.log(`API PrimeCut disponível em http://localhost:${porta}/api/v1/saude`);
 
-    servidor.on("error", (erro) => {
-        if (erro.code === "EADDRINUSE") {
-            console.error(`Não foi possível iniciar a API: a porta ${porta} já está em uso.`);
-        } else {
-            console.error("Não foi possível iniciar o servidor HTTP.");
+    let encerrando = false;
+
+    async function encerrar() {
+        if (encerrando) {
+            return;
         }
 
-        process.exitCode = 1;
-    });
+        encerrando = true;
+
+        // Termina as requisições em andamento antes de liberar as conexões MySQL.
+        servidor.close(async () => {
+            try {
+                await banco.close();
+                console.log("API PrimeCut encerrada.");
+            } catch {
+                console.error("Não foi possível encerrar as conexões MySQL.");
+                process.exitCode = 1;
+            }
+        });
+    }
+
+    process.on("SIGINT", encerrar);
+    process.on("SIGTERM", encerrar);
 } catch (erro) {
     console.error(`Não foi possível iniciar a API: ${erro.message}`);
     process.exitCode = 1;
+
+    if (banco) {
+        try {
+            await banco.close();
+        } catch {
+            console.error("Não foi possível encerrar as conexões MySQL.");
+        }
+    }
 }

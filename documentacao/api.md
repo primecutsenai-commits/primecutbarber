@@ -14,7 +14,7 @@ Rota pública, sem corpo ou parâmetros obrigatórios. Responde com HTTP `200` e
 }
 ```
 
-Esta resposta confirma o funcionamento HTTP. Não verifica banco de dados nem representa a disponibilidade das funcionalidades futuras.
+Esta resposta confirma o funcionamento HTTP. Na versão `0.2.0`, o processo autentica no MySQL antes de abrir HTTP. A rota não executa uma nova consulta a cada chamada e não detecta uma queda posterior do banco, nem representa a disponibilidade das funcionalidades futuras.
 
 ## Erros
 

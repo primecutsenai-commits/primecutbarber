@@ -43,3 +43,7 @@ Os testes cobrem concorrência pela mesma vaga, formato das relações usadas pe
 `painel/financeiro.html` e `js/financeiro.js` oferecem recebimentos e histórico por período e reserva. Gestão com recurso financeiro no plano consulta caixa, ticket, lucro, faturamento diário/semanal/mensal, despesas e estornos. Recepcionistas registram e consultam recebimentos, sem resumo gerencial ou estornos.
 
 `js/recebimentos.js` guarda a operação pendente em sessão, por conta e empresa. Se a conexão falhar após gravar, o reenvio conserva a chave de idempotência, inclusive ao reabrir o formulário. O teste simula uma resposta perdida depois da gravação real e verifica um único pagamento. Também cobre saldo, estornos, despesas canceladas e conciliação do caixa. Não há gateway nem cobrança externa.
+
+## Comissões
+
+`painel/comissoes.html` e `js/comissoes.js` filtram comissões por período, profissional e situação. O barbeiro consulta somente as suas; a gestão pode registrar repasses já realizados. A confirmação explica que não há transferência de dinheiro. A integração verifica comissão histórica, repasse idempotente e seu efeito no lucro operacional.

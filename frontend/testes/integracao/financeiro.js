@@ -59,4 +59,16 @@ describe("financeiro do painel com reenvio seguro e histórico real", () => {
         assert.equal(resumo.receitasLiquidas, "100.00"); assert.equal(resumo.estornos, "40.00");
         assert.equal(resumo.despesasLiquidas, "20.00"); assert.equal(resumo.lucroOperacional, "80.00");
     });
+
+    test("conclusão gera comissão e o repasse repetido é registrado uma única vez", async () => {
+        await contexto.modelos.Agendamento.update({ inicio: new Date(Date.now() - 3600000), fim: new Date(Date.now() - 1800000) }, { where: { id: atendimento.id, barbeariaId: contexto.conta.barbearia.id } });
+        await solicitar(`/agendamentos/${atendimento.id}/iniciar`, { metodo: "POST" });
+        await solicitar(`/agendamentos/${atendimento.id}/concluir`, { metodo: "POST" });
+        const lista = await solicitar(`/comissoes?status=pendente&barbeiroId=${profissional.id}`);
+        assert.equal(lista.total, 1); assert.equal(lista.dados[0].valor, "50.00");
+        const repasse = await solicitar(`/comissoes/${lista.dados[0].id}/pagar`, { metodo: "POST" });
+        const repetido = await solicitar(`/comissoes/${lista.dados[0].id}/pagar`, { metodo: "POST" });
+        assert.equal(repasse.pagaEm, repetido.pagaEm);
+        const resumo = await solicitar("/financeiro"); assert.equal(resumo.comissoesPagas, "50.00"); assert.equal(resumo.lucroOperacional, "30.00");
+    });
 });

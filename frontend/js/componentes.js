@@ -77,8 +77,8 @@ export async function iniciarPainel(titulo, perfis = equipe, descricao = "") {
 export function campo(nome, rotulo, tipo = "text", propriedades = {}) {
     const grupo = elemento("div", "campo"); const etiqueta = elemento("label", "", rotulo);
     const entrada = elemento(tipo === "textarea" ? "textarea" : "input");
-    entrada.id = nome; entrada.name = nome; if (tipo !== "textarea") entrada.type = tipo;
-    Object.assign(entrada, propriedades); etiqueta.htmlFor = nome; grupo.append(etiqueta, entrada); return grupo;
+    entrada.id = `${nome}-${crypto.randomUUID()}`; entrada.name = nome; if (tipo !== "textarea") entrada.type = tipo;
+    Object.assign(entrada, propriedades); etiqueta.htmlFor = entrada.id; grupo.append(etiqueta, entrada); return grupo;
 }
 
 export function preencherOpcoes(entrada, opcoes, valor = "") {
@@ -89,7 +89,7 @@ export function preencherOpcoes(entrada, opcoes, valor = "") {
 
 export function selecao(nome, rotulo, opcoes, valor = "") {
     const grupo = elemento("div", "campo"); const etiqueta = elemento("label", "", rotulo); const entrada = elemento("select");
-    entrada.id = nome; entrada.name = nome; etiqueta.htmlFor = nome; preencherOpcoes(entrada, opcoes, valor);
+    entrada.id = `${nome}-${crypto.randomUUID()}`; entrada.name = nome; etiqueta.htmlFor = entrada.id; preencherOpcoes(entrada, opcoes, valor);
     grupo.append(etiqueta, entrada); return grupo;
 }
 

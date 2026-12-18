@@ -23,3 +23,9 @@ O teste de integração exercita cadastro, busca, edição, desativação e hist
 ## Profissionais
 
 `painel/barbeiros.html` e `js/barbeiros.js` oferecem cadastro, edição, foto por URL HTTPS, especialidades, percentual de comissão, serviços habilitados, desativação e histórico paginado. O proprietário pode vincular uma conta de barbeiro; o gerente preserva o vínculo existente. O barbeiro consulta somente seus próprios registros, conforme a API. A integração verifica habilitações, comissão e preservação do histórico.
+
+## Disponibilidade
+
+`painel/disponibilidade.html` e `js/disponibilidade.js` permitem consultar e substituir a semana da empresa ou de um profissional, com múltiplos períodos por dia e intervalos entre eles. A gestão cria bloqueios por período e folgas de dia inteiro e pode removê-los. Os horários são convertidos para UTC usando o fuso da empresa por `js/datas.js`, que rejeita datas impossíveis e horas inexistentes ou repetidas.
+
+A integração verifica expediente, horários individuais, restrição ao expediente e vagas antes e depois de remover um bloqueio. Os testes locais verificam fusos e transições de horário de verão, além dos limites de semanas e meses do calendário.

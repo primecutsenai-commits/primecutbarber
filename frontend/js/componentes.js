@@ -9,6 +9,7 @@ const paginas = [
     ["clientes", "Clientes", "pessoas", atendimento],
     ["servicos", "Serviços", "tesoura", equipe],
     ["barbeiros", "Profissionais", "pessoas", equipe],
+    ["disponibilidade", "Disponibilidade", "relogio", equipe],
     ["perfil", "Meu perfil", "usuario", [...equipe, "administrador_plataforma"]]
 ];
 

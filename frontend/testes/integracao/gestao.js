@@ -2,6 +2,8 @@ import { describe, test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { prepararInterface } from "../apoio/contexto.js";
 import { solicitar } from "../../js/api.js";
+import { dataLocal, somarDias } from "../../js/interface.js";
+import { instanteNoFuso } from "../../js/datas.js";
 
 describe("operações do painel pelo cliente Fetch e proxy", () => {
     let contexto;
@@ -37,5 +39,23 @@ describe("operações do painel pelo cliente Fetch e proxy", () => {
         await solicitar(`/barbeiros/${profissional.id}`, { metodo: "PUT", dados: { servicos: [], ativo: false } });
         assert.deepEqual((await solicitar(`/barbeiros/${profissional.id}`)).servicos, []);
         assert.equal((await solicitar(`/barbeiros/${profissional.id}/historico?limite=10`)).total, 0);
+    });
+
+    test("expediente, horários individuais e bloqueios alteram as vagas no fuso correto", async () => {
+        const servico = await solicitar("/servicos", { metodo: "POST", dados: { nome: "Corte para agenda", preco: "30.00", duracao: 30 } });
+        const profissional = await solicitar("/barbeiros", { metodo: "POST", dados: { nome: "Profissional da agenda", servicos: [servico.id] } });
+        const horarios = Array.from({ length: 7 }, (_, diaSemana) => ({ diaSemana, inicio: "08:00", fim: "18:00" }));
+        await solicitar("/horarios-funcionamento", { metodo: "PUT", dados: { horarios } });
+        await solicitar(`/barbeiros/${profissional.id}/horarios`, { metodo: "PUT", dados: { horarios } });
+        await assert.rejects(solicitar(`/barbeiros/${profissional.id}/horarios`, { metodo: "PUT", dados: { horarios: [{ diaSemana: 1, inicio: "07:00", fim: "19:00" }] } }), (erro) => erro.status === 400);
+        const fuso = contexto.conta.barbearia.fusoHorario; const data = somarDias(dataLocal(fuso), 1);
+        const bloqueio = await solicitar("/bloqueios-agenda", { metodo: "POST", dados: { barbeiroId: profissional.id,
+            inicio: instanteNoFuso(`${data}T10:00`, fuso), fim: instanteNoFuso(`${data}T11:00`, fuso), motivo: "Intervalo" } });
+        const consulta = `/disponibilidade?data=${data}&barbeiroId=${profissional.id}&servicos=${servico.id}`;
+        const vagas = await solicitar(consulta);
+        assert.ok(vagas.horarios.some((item) => item.hora === "09:00"));
+        assert.ok(!vagas.horarios.some((item) => item.hora === "10:00"));
+        await solicitar(`/bloqueios-agenda/${bloqueio.id}`, { metodo: "DELETE" });
+        assert.ok((await solicitar(consulta)).horarios.some((item) => item.hora === "10:00"));
     });
 });

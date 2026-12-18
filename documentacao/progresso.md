@@ -44,7 +44,9 @@ As funcionalidades foram desenvolvidas e registradas por etapas. O histórico de
 | Recuperação e redefinição de senha | Implementado e testado pela integração Fetch/API |
 | Entrada protegida “Minha conta” e saída | Implementado; fluxo confirmado no Chrome |
 | Servidor local sem dependências adicionais | Implementado e testado |
-| Dashboard, gestão e página pública de agendamento | Pendente |
+| Dashboard com período, indicadores, agenda e gráfico SVG | Implementado; integração testada |
+| Navegação comum por perfil e consulta de perfil | Implementado |
+| Gestão e página pública de agendamento | Em desenvolvimento |
 | Comparação com Figma e revisão visual completa em celular | Pendente |
 
 Validação em 18/12/2026: 12 testes locais e cinco testes de integração do front-end aprovados, com sintaxe dos nove arquivos JavaScript válida. Os 28 testes locais e os 48 de integração do back-end também passaram novamente no banco separado. A revisão no Chrome confirmou login, conta, saída e retorno pelo histórico; foi interrompida pelo usuário antes da revisão visual completa. O ambiente temporário foi encerrado e seus dados de teste foram removidos. Consulte [Front-end e validação](frontend.md).

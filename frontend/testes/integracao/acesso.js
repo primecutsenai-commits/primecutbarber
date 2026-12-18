@@ -77,6 +77,15 @@ describe("acesso pelo cliente Fetch e proxy com MySQL de testes", () => {
         assert.equal(barbearia.fusoHorario, "America/Manaus");
     });
 
+    test("dashboard respeita período, perfil e recursos do plano", async () => {
+        const dados = await solicitar("/dashboard");
+        assert.equal(dados.agenda.agendamentos, 0);
+        assert.equal(dados.clientesCadastrados, 0);
+        assert.deepEqual(dados.agendamentosDia, []);
+        assert.equal(dados.financeiro, null);
+        assert.match(dados.periodo.inicio, /^\d{4}-\d{2}-01$/);
+    });
+
     test("recuperação não expõe o código na resposta e a redefinição revoga a sessão anterior", async () => {
         const resultado = await solicitar("/autenticacao/recuperar-senha", { metodo: "POST", autenticar: false, dados: { email } });
         assert.equal(resultado.token, undefined);

@@ -1,72 +1,40 @@
-import { solicitar, obterSessao, limparSessao } from "./api.js";
-import { executarBotao, mostrarMensagem, nomesPerfis } from "./interface.js";
+import { solicitar } from "./api.js";
+import { elemento, dataLocal, dataFormatada, moeda, selo, mostrarMensagem } from "./interface.js";
+import { iniciarPainel, cartao, indicador, tabela, filtrosPeriodo, validarPeriodo, aoEnviar } from "./componentes.js";
+import { graficoFaturamento } from "./graficos.js";
 
-const mensagem = document.querySelector("#mensagem-painel");
-const dadosConta = document.querySelector("#dados-conta");
-const carregamento = document.querySelector("#carregamento");
-const tentarNovamente = document.querySelector("#tentar-novamente");
-const sair = document.querySelector("#sair");
-let verificando = false;
+const contexto = await iniciarPainel("Dashboard", undefined, "Acompanhe sua agenda e os resultados da barbearia.");
+if (contexto) {
+    const { conteudo, mensagem, barbearia } = contexto;
+    const hoje = dataLocal(barbearia.fusoHorario);
+    const formulario = elemento("form", "filtros"); formulario.method = "post";
+    filtrosPeriodo(formulario, `${hoje.slice(0, 7)}-01`, hoje);
+    const atualizar = elemento("button", "botao botao-secundario", "Atualizar"); atualizar.type = "submit"; formulario.append(atualizar);
+    const resultado = elemento("div"); conteudo.append(formulario, resultado);
 
-function voltarLogin() {
-    dadosConta.hidden = true;
-    location.replace("/login.html");
-}
-
-async function carregarConta() {
-    if (verificando) return;
-    if (!obterSessao()) {
-        voltarLogin();
-        return;
-    }
-    verificando = true;
-    dadosConta.hidden = true;
-    carregamento.hidden = false;
-    tentarNovamente.hidden = true;
-    mostrarMensagem(mensagem, "");
-    try {
-        // O perfil retornado pela API determina o acesso; o armazenamento local não concede permissões.
-        const usuario = await solicitar("/autenticacao/perfil");
-        sair.hidden = false;
-        document.querySelector("#nome-usuario").textContent = usuario.nome;
-        document.querySelector("#email-usuario").textContent = usuario.email;
-        document.querySelector("#perfil-usuario").textContent = nomesPerfis[usuario.perfil] ?? usuario.perfil;
-        document.querySelector("#titulo-painel").textContent = `Olá, ${usuario.nome}.`;
-        const cartaoBarbearia = document.querySelector("#cartao-barbearia");
-        cartaoBarbearia.hidden = true;
-        if (usuario.barbeariaId) {
-            const barbearia = await solicitar("/barbearia");
-            document.querySelector("#nome-barbearia").textContent = barbearia.nome;
-            document.querySelector("#telefone-barbearia").textContent = barbearia.telefone || "Não informado";
-            document.querySelector("#fuso-barbearia").textContent = barbearia.fusoHorario;
-            cartaoBarbearia.hidden = false;
+    async function carregar() {
+        const parametros = new URLSearchParams(validarPeriodo(formulario));
+        const dados = await solicitar(`/dashboard?${parametros}`);
+        resultado.replaceChildren(); const indicadores = elemento("div", "grade-indicadores");
+        indicadores.append(indicador("Agendamentos", dados.agenda.agendamentos, "No período selecionado"), indicador("Concluídos", dados.agenda.atendimentosConcluidos),
+            indicador("Cancelados", dados.agenda.agendamentosCancelados), indicador("Taxa de ocupação", `${dados.agenda.taxaOcupacao}%`));
+        if (dados.clientesCadastrados !== null) indicadores.append(indicador("Clientes cadastrados", dados.clientesCadastrados), indicador("Novos clientes", dados.novosClientes));
+        if (dados.financeiro) indicadores.append(indicador("Faturamento hoje", moeda(dados.financeiro.faturamentoHoje)), indicador("Faturamento mensal", moeda(dados.financeiro.faturamentoMes)),
+            indicador("Ticket médio", moeda(dados.financeiro.ticketMedio), "Recebimentos no período"), indicador("Lucro operacional", moeda(dados.financeiro.lucroOperacional)));
+        resultado.append(indicadores);
+        if (dados.financeiro) { const financeiro = cartao("Evolução do faturamento"); const grafico = elemento("div"); graficoFaturamento(grafico, dados.financeiro.faturamentoDiario); financeiro.append(grafico); resultado.append(financeiro); }
+        const grade = elemento("div", "grade-painel espaco-acima"); const nomes = new Map(dados.agenda.desempenhoProfissionais.map((item) => [item.barbeiroId, item.nome]));
+        for (const [titulo, registros] of [["Agenda de hoje · até 100 reservas", dados.agendamentosDia], ["Próximos atendimentos · até 10 reservas", dados.proximosAgendamentos]]) {
+            const secao = cartao(titulo); const lista = elemento("div");
+            tabela(lista, ["Agendamento", "Horário", "Profissional", "Situação"], registros.map((item) => [`#${item.id}`, dataFormatada(item.inicio, barbearia.fusoHorario), nomes.get(item.barbeiroId) ?? `#${item.barbeiroId}`, selo(item.status)]), "Nenhum agendamento para exibir.");
+            secao.append(lista); grade.append(secao);
         }
-        dadosConta.hidden = false;
-    } catch (erro) {
-        if (erro.status !== 401) {
-            mostrarMensagem(mensagem, erro.message);
-            tentarNovamente.hidden = false;
-        }
-    } finally {
-        carregamento.hidden = true;
-        verificando = false;
+        const servicos = cartao("Serviços mais realizados"); const listaServicos = elemento("div");
+        tabela(listaServicos, ["Serviço", "Quantidade", "Valor dos serviços"], dados.agenda.servicosMaisRealizados.map((item) => [item.nome, item.quantidade, moeda(item.valor)])); servicos.append(listaServicos);
+        const profissionais = cartao("Desempenho dos profissionais"); const listaProfissionais = elemento("div");
+        tabela(listaProfissionais, ["Profissional", "Reservas", "Concluídos", "Cancelados"], dados.agenda.desempenhoProfissionais.map((item) => [item.nome, item.agendamentos, item.concluidos, item.cancelados])); profissionais.append(listaProfissionais);
+        grade.append(servicos, profissionais); resultado.append(grade);
     }
+    aoEnviar(formulario, carregar, mensagem, atualizar);
+    try { await carregar(); } catch (erro) { mostrarMensagem(mensagem, erro.message); }
 }
-
-sair.addEventListener("click", async () => {
-    await executarBotao(sair, async () => {
-        await solicitar("/autenticacao/sair", { metodo: "POST" });
-        limparSessao();
-        voltarLogin();
-    }, mensagem);
-});
-tentarNovamente.addEventListener("click", carregarConta);
-globalThis.addEventListener("sessao-expirada", voltarLogin);
-globalThis.addEventListener("storage", () => {
-    if (!obterSessao()) voltarLogin();
-    else carregarConta();
-});
-// Uma página restaurada pelo botão Voltar precisa revalidar a sessão antes de exibir dados.
-globalThis.addEventListener("pagehide", () => { dadosConta.hidden = true; });
-globalThis.addEventListener("pageshow", (evento) => { if (evento.persisted) carregarConta(); });
-carregarConta();

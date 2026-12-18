@@ -1,24 +1,62 @@
-.barra-painel {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 20px max(24px, calc((100vw - 1180px) / 2));
-    color: #fff;
-    background: var(--cor-escura);
-}
-.inicio-painel { padding-block: 48px; }
-.inicio-painel h1 { font-size: clamp(28px, 4vw, 40px); overflow-wrap: anywhere; }
-.inicio-painel .mensagem { margin-bottom: 18px; }
-.grade-conta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.grade-conta h2 { font-size: 20px; }
+.pagina-painel { padding-left: 238px; }
+.menu-painel { position: fixed; inset: 0 auto 0 0; width: 238px; padding: 30px 18px; overflow-y: auto; background: var(--cor-escura); color: #dce2d5; z-index: 50; }
+.menu-painel .marca { padding-inline: 12px; }
+.empresa-menu { margin: 16px 12px 28px; font-size: 12px; color: #b1bca7; overflow-wrap: anywhere; }
+.menu-painel nav { display: grid; gap: 5px; }
+.item-menu { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border-radius: 9px; font-size: 13px; }
+.item-menu:hover, .item-menu[aria-current] { background: #ffffff12; color: #e4c79e; }
+.cabecalho-painel { display: flex; justify-content: flex-end; align-items: center; gap: 20px; min-height: 80px; padding: 16px 36px; border-bottom: 1px solid var(--cor-borda); background: #fff; }
+.identidade-painel { font-size: 12px; color: var(--cor-texto-secundario); }
+.alternar-painel { display: none; }
+.conteudo-painel { max-width: 1580px; padding: 35px; margin: auto; }
+.aviso-inicial { padding: 40px; }
+.introducao-painel { margin-bottom: 28px; }
+.introducao-painel h1 { font-size: clamp(28px, 3vw, 37px); margin-bottom: 12px; letter-spacing: -1px; }
+.introducao-painel p { margin-bottom: 0; max-width: 800px; }
+.introducao-painel .sobretitulo { margin-bottom: 12px; }
+.conteudo-painel > .mensagem { margin-bottom: 22px; }
+.grade-indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-block: 24px; }
+.indicador { padding: 21px; }
+.indicador span { font-size: 12px; display: block; }
+.indicador strong { font-size: 27px; font-weight: 600; display: block; line-height: 1.3; margin: 10px 0 5px; letter-spacing: -.8px; }
+.indicador small { display: block; font-size: 10px; }
+.grade-painel, .grade-conta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 22px; }
+.cartao { min-width: 0; }
+.cartao h2 { font-size: 18px; margin-bottom: 22px; font-weight: 600; }
+.cartao h3 { font-size: 15px; }
 .grade-conta dl { margin: 0; }
 .grade-conta dt { margin-top: 18px; color: var(--cor-texto-secundario); font-size: 12px; }
 .grade-conta dd { margin: 3px 0 0; overflow-wrap: anywhere; }
-.nota-conta { margin: 28px 0 0; font-size: 12px; }
-@media (max-width: 700px) {
-    .barra-painel { padding: 16px 18px; }
-    .barra-painel .botao { font-size: 12px; }
+.barra-acoes, .filtros { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+.barra-acoes { justify-content: space-between; align-items: center; }
+.filtros .campo { min-width: 140px; flex: 1; max-width: 280px; }
+.filtros .botao { align-self: flex-end; }
+.tabela-rolagem { overflow-x: auto; max-width: 100%; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
+th { color: var(--cor-texto-secundario); background: #f6f7f3; font-weight: 600; white-space: nowrap; }
+th, td { padding: 13px 12px; border-bottom: 1px solid var(--cor-borda); vertical-align: middle; }
+td { overflow-wrap: anywhere; }
+td .botao { margin: 3px; }
+.paginacao { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: 20px; font-size: 12px; }
+.grafico { width: 100%; height: auto; max-height: 260px; display: block; }
+.grafico-legenda { font-size: 11px; color: var(--cor-texto-secundario); }
+.dados-grafico { margin-top: 16px; font-size: 12px; }
+.dados-grafico summary { cursor: pointer; }
+.grupo-checkbox { display: grid; gap: 10px; border: 1px solid var(--cor-borda); padding: 16px; border-radius: 10px; max-height: 260px; overflow-y: auto; }
+.grupo-checkbox label { display: flex; align-items: center; gap: 10px; }
+.grupo-checkbox input { accent-color: var(--cor-primaria); width: 18px; height: 18px; }
+.grupo-checkbox legend { font-size: 13px; padding-inline: 5px; }
+.acoes-linha { display: flex; flex-wrap: wrap; gap: 5px; }
+.espaco-acima { margin-top: 24px; }
+.nota { font-size: 12px; color: var(--cor-texto-secundario); }
+@media (max-width: 1100px) { .grade-painel { grid-template-columns: 1fr; } .conteudo-painel { padding: 26px; } }
+@media (max-width: 800px) {
+    .pagina-painel { padding-left: 0; }
+    .menu-painel { display: none; top: 76px; }
+    .menu-aberto .menu-painel { display: block; box-shadow: 20px 0 60px #0004; }
+    .cabecalho-painel { padding: 15px 18px; min-height: 76px; gap: 12px; }
+    .alternar-painel { display: inline-flex; margin-right: auto; }
+    .conteudo-painel { padding: 24px 18px; }
     .grade-conta { grid-template-columns: 1fr; }
-    .inicio-painel { padding-block: 32px; }
 }
+@media (max-width: 450px) { .identidade-painel { max-width: 130px; overflow-wrap: anywhere; } .grade-indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .indicador { padding: 16px; } .indicador strong { font-size: 23px; } .cartao { padding: 18px; } }

@@ -1,0 +1,24 @@
+.barra-painel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px max(24px, calc((100vw - 1180px) / 2));
+    color: #fff;
+    background: var(--cor-escura);
+}
+.inicio-painel { padding-block: 48px; }
+.inicio-painel h1 { font-size: clamp(28px, 4vw, 40px); overflow-wrap: anywhere; }
+.inicio-painel .mensagem { margin-bottom: 18px; }
+.grade-conta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.grade-conta h2 { font-size: 20px; }
+.grade-conta dl { margin: 0; }
+.grade-conta dt { margin-top: 18px; color: var(--cor-texto-secundario); font-size: 12px; }
+.grade-conta dd { margin: 3px 0 0; overflow-wrap: anywhere; }
+.nota-conta { margin: 28px 0 0; font-size: 12px; }
+@media (max-width: 700px) {
+    .barra-painel { padding: 16px 18px; }
+    .barra-painel .botao { font-size: 12px; }
+    .grade-conta { grid-template-columns: 1fr; }
+    .inicio-painel { padding-block: 32px; }
+}

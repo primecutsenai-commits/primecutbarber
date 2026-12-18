@@ -40,6 +40,16 @@ O arquivo de lock registra as versões instaladas. A auditoria final da versão 
 
 Testes locais não dependem de MySQL. Integração roda em banco explicitamente separado, cria dados temporários e cobre HTTP real, integridade, concorrência, finanças e permissões.
 
-Fotos e logotipos são URLs HTTPS. Não há upload ou serviço de arquivos. Não há cobrança recorrente, gateway, front-end ou publicação nesta etapa.
+Fotos e logotipos são URLs HTTPS. Não há upload ou serviço de arquivos. Não há cobrança recorrente, gateway ou publicação nesta etapa. A interface está em desenvolvimento, começando pelas páginas comercial e de acesso.
+
+## Primeiro bloco do front-end
+
+HTML, CSS e JavaScript puro com módulos nativos e Fetch, sem dependências adicionais ou compilação. O visual existente foi preservado, com ajuste de contraste dos botões; ainda não há validação de fidelidade ao Figma.
+
+O JWT fica em `sessionStorage` por padrão e em `localStorage` somente quando a pessoa marca “Manter conectado”. Senhas e códigos de recuperação não são persistidos nesses armazenamentos. Armazenar JWT no navegador exige prevenir injeção de scripts: os dados da API entram por `textContent`, os scripts são locais e o servidor aplica uma política de conteúdo restritiva. A API continua responsável pela validade, pelo perfil e pelo isolamento dos dados.
+
+O painel inicial consulta apenas perfil e barbearia. Não cria menus para páginas ainda inexistentes. Ao sair, chama a rota existente que revoga todas as sessões da conta; uma falha de rede permite tentar novamente. HTTP 401 privado remove a sessão local e retorna ao login. Recuperação aceita um código digitado ou o parâmetro `token`, removido da URL após a leitura.
+
+O proxy de desenvolvimento permite Fetch na mesma origem sem adicionar bibliotecas nem alterar CORS da API. A exposição pública futura exige configurar um servidor HTTPS para os arquivos e o encaminhamento da API.
 
 Referências: [Sequelize 6](https://sequelize.org/docs/v6/getting-started/), [transações](https://sequelize.org/docs/v6/other-topics/transactions/), [MySQL2](https://sidorares.github.io/node-mysql2/docs/documentation/authentication-switch), [JWT](https://github.com/auth0/node-jsonwebtoken) e [Bcrypt](https://github.com/kelektiv/node.bcrypt.js).

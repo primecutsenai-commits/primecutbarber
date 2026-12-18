@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171c17">
+    <title>Seu negócio merece esse cuidado. · PrimeCut</title>
+    <link rel="icon" href="/imagens/simbolo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/acesso.css">
+</head>
+
+<body class="pagina-acesso pagina-cadastro" data-pagina="cadastro"><a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="cabecalho-acesso"><a class="marca " href="/" aria-label="PrimeCut, início"><img
+                src="/imagens/simbolo.svg" alt="" width="35" height="35"><span
+                class="marca-nome">Prime<span>Cut</span></span></a><a class="link-texto" href="/">Voltar ao início</a>
+    </header>
+    <main id="conteudo" class="estrutura-acesso">
+        <section class="lateral-acesso"><span class="sobretitulo">Menos preocupação. Mais PrimeCut.</span>
+            <h1>Seu talento<br>merece uma<br>gestão <em>à altura.</em></h1>
+            <p>Uma rotina organizada abre espaço para fazer o que você faz de melhor.</p>
+            <ul class="beneficios-acesso">
+                <li><svg class="icone" aria-hidden="true">
+                        <use href="/imagens/icones.svg#agenda"></use>
+                    </svg> Seus horários, sempre no lugar.</li>
+                <li><svg class="icone" aria-hidden="true">
+                        <use href="/imagens/icones.svg#pessoas"></use>
+                    </svg> Sua equipe, na mesma sintonia.</li>
+                <li><svg class="icone" aria-hidden="true">
+                        <use href="/imagens/icones.svg#grafico"></use>
+                    </svg> Seu negócio, com mais direção.</li>
+            </ul><span class="assinatura-acesso">Cada detalhe conta. A sua gestão também.</span>
+        </section>
+        <section class="conteudo-acesso">
+            <div class="caixa-acesso caixa-cadastro">
+                <div class="icone-acesso"><svg class="icone" aria-hidden="true">
+                        <use href="/imagens/icones.svg#tesoura"></use>
+                    </svg></div>
+                <h2>Seu negócio merece esse cuidado.</h2>
+                <p class="descricao-acesso">Crie sua conta e organize uma nova fase da sua barbearia.</p>
+                <div id="mensagem-acesso" class="mensagem" hidden></div>
+                <button id="tentar-planos" class="botao botao-secundario" type="button" hidden>Carregar planos novamente</button>
+                <noscript><p class="mensagem">Ative o JavaScript para criar sua conta.</p></noscript>
+                <form id="formulario-acesso" class="formulario" method="post">
+                    <fieldset>
+                        <legend>Sua barbearia</legend>
+                        <div class="campo"><label for="nomeBarbearia">Nome comercial</label><input id="nomeBarbearia"
+                                name="nomeBarbearia" type="text" required maxlength="150" autocomplete="organization">
+                        </div>
+                        <div class="campo"><label for="slug">Endereço do seu agendamento</label><input id="slug"
+                                name="slug" type="text" required minlength="3" maxlength="100"
+                                pattern="[a-z0-9]+(-[a-z0-9]+)*" aria-describedby="ajuda-slug"></div><small
+                            id="ajuda-slug" class="texto-secundario">Use letras minúsculas, números e hífens. Exemplo:
+                            barbearia-imperial.</small>
+                        <div class="duas-colunas">
+                            <div class="campo"><label for="telefone">Telefone</label><input id="telefone"
+                                    name="telefone" type="tel" maxlength="20" autocomplete="tel"></div>
+                            <div class="campo"><label for="fusoHorario">Fuso horário</label><select id="fusoHorario"
+                                    name="fusoHorario">
+                                    <option value="America/Sao_Paulo">Brasília</option>
+                                    <option value="America/Manaus">Manaus</option>
+                                    <option value="America/Rio_Branco">Rio Branco</option>
+                                    <option value="America/Noronha">Fernando de Noronha</option>
+                                </select></div>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Sua conta de proprietário</legend>
+                        <div class="campo"><label for="nome">Nome completo</label><input id="nome" name="nome"
+                                type="text" required maxlength="150" autocomplete="name"></div>
+                        <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email"
+                                required maxlength="150" autocomplete="username"></div>
+                        <div class="campo"><label for="senha">Senha</label>
+                            <div class="campo-com-icone"><input id="senha" name="senha" type="password" required
+                                    minlength="10" autocomplete="new-password"><button class="botao-icone" type="button"
+                                    data-mostrar-senha="senha" aria-label="Mostrar senha" aria-pressed="false"><svg
+                                        class="icone" aria-hidden="true">
+                                        <use href="/imagens/icones.svg#olho"></use>
+                                    </svg></button></div>
+                        </div>
+                        <div class="campo"><label for="confirmacao">Confirmar senha</label>
+                            <div class="campo-com-icone"><input id="confirmacao" name="confirmacao" type="password"
+                                    required minlength="10" autocomplete="new-password"><button class="botao-icone"
+                                    type="button" data-mostrar-senha="confirmacao" aria-label="Mostrar senha"
+                                    aria-pressed="false"><svg class="icone" aria-hidden="true">
+                                        <use href="/imagens/icones.svg#olho"></use>
+                                    </svg></button></div>
+                        </div><small class="texto-secundario">Use no mínimo dez caracteres, com letras e
+                            números.</small>
+                    </fieldset>
+                    <div class="campo"><label for="planoId">Seu plano</label><select id="planoId" name="planoId"
+                            required>
+                            <option value="">Carregando planos…</option>
+                        </select></div><button class="botao botao-primario botao-largo" type="submit" disabled>Criar minha
+                        barbearia</button>
+                </form><a id="voltar-login" class="botao botao-primario botao-largo" href="/login.html" hidden>Entrar na
+                    minha conta</a>
+                <p class="rodape-acesso">Já tem uma conta? <a class="link-texto" href="/login.html">Entrar</a></p>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="/js/autenticacao.js"></script>
+</body>
+
+</html>

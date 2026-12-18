@@ -73,7 +73,7 @@ A senha precisa ter ao menos dez caracteres, letras e números e até 72 bytes. 
 
 ## Recuperação de senha
 
-Em desenvolvimento, a entrega fica em `backend/.dados/recuperacao/`, fora do Git. Leia o arquivo local para obter o token e chamar a rota de redefinição. A API nunca retorna esse token na solicitação de recuperação.
+Em desenvolvimento, a entrega fica em `backend/.dados/recuperacao/`, fora do Git. Leia o arquivo local correspondente ao destinatário para obter o token e cole-o em `http://localhost:5500/redefinir-senha.html`. Também é possível chamar diretamente a rota de redefinição. A API nunca retorna esse token na solicitação de recuperação.
 
 Em produção, o webhook recebe `POST` com:
 
@@ -103,4 +103,25 @@ Execute `npm.cmd run test:completo`. Os testes de integração precisam de um ba
 - Migração incompleta: preserve o banco e siga o procedimento de recuperação documentado.
 - PowerShell bloqueando `npm.ps1`: utilize `npm.cmd`, sem alterar a política de execução.
 
-O front-end ainda não foi iniciado e não possui comando de execução.
+## Front-end local
+
+Com a API em execução, abra outro terminal na raiz:
+
+```powershell
+cd frontend
+npm.cmd run dev
+```
+
+Abra `http://localhost:5500`. O front-end usa somente recursos nativos, sem instalação de pacotes. O servidor é exclusivo para desenvolvimento e escuta em loopback. Ele encaminha chamadas `/api/v1` para a API local, preservando origem, método, token e corpo. As credenciais MySQL e a chave JWT ficam exclusivamente no back-end.
+
+Para alterar as portas no PowerShell:
+
+```powershell
+$env:PORTA_FRONTEND = "5501"
+$env:ENDERECO_API = "http://127.0.0.1:3001"
+npm.cmd run dev
+```
+
+`ENDERECO_API` aceita somente HTTP ou HTTPS em loopback. Use o mesmo endereço do front-end durante o fluxo: `localhost` e `127.0.0.1` possuem armazenamentos de sessão diferentes. Encerre com `Ctrl+C`.
+
+Os comandos `npm.cmd test` e `npm.cmd run test:banco`, executados em `frontend/`, verificam respectivamente os testes locais e a integração real em banco separado. A integração inicia e encerra seus próprios servidores; não depende da API iniciada manualmente. Consulte [Front-end](frontend.md) para o roteiro de teste manual e as limitações desta etapa.

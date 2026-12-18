@@ -6,7 +6,7 @@ Plataforma SaaS de gerenciamento e agendamento para barbearias, desenvolvida em 
 
 A API oferece cadastro de empresas e usuários, autenticação JWT, permissões, clientes, profissionais, serviços, agenda privada e pública, financeiro, comissões, dashboard, planos e assinaturas. Os dados de cada barbearia são isolados nas consultas e nos relacionamentos do banco.
 
-O front-end será desenvolvido em uma etapa posterior, com HTML, CSS e JavaScript puro.
+O front-end está em desenvolvimento com HTML, CSS e JavaScript puro. O primeiro bloco inclui página comercial, cadastro, login, recuperação e redefinição de senha e uma página protegida de consulta da conta. Dashboard, gestão e agendamento público ainda estão pendentes na interface.
 
 ## Tecnologias
 
@@ -34,6 +34,19 @@ npm.cmd run dev
 Para executar sem Nodemon, use `npm.cmd start`. Para encerrar, pressione `Ctrl+C`: o servidor termina as requisições e libera as conexões MySQL.
 
 O uso de `npm.cmd` evita o bloqueio de `npm.ps1` no Windows. Em outros sistemas, utilize `npm` e o comando equivalente para copiar o exemplo.
+
+## Executar o front-end
+
+Mantenha o back-end em execução. Em outro terminal, a partir da raiz:
+
+```powershell
+cd frontend
+npm.cmd run dev
+```
+
+Abra `http://localhost:5500`. Não é necessário instalar dependências no front-end. Seu servidor local entrega os arquivos e encaminha `/api/v1` para `http://127.0.0.1:3000`, permitindo usar Fetch na mesma origem. Não abra os arquivos por `file://`.
+
+Crie uma conta em `/cadastro.html` ou entre em `/login.html`. Após autenticar, `/painel/index.html` consulta seu perfil e os dados da sua barbearia na API. Nesta etapa, essa página é a entrada da conta; o dashboard será desenvolvido depois. Consulte [Front-end e validação](documentacao/frontend.md).
 
 ## Verificar a API
 
@@ -72,6 +85,8 @@ Comandos individuais:
 
 A verificação final da versão passou com 28 testes locais, 48 testes de integração e 57 arquivos JavaScript com sintaxe válida. A auditoria npm não reportou vulnerabilidades naquele momento. Os testes de integração criam e removem seus próprios dados no banco de testes; nunca devem apontar para produção.
 
+No front-end, execute `npm.cmd test` para os 12 testes locais e `npm.cmd run test:banco` para os cinco testes do cliente Fetch com API e MySQL reais. A integração reutiliza o ambiente de testes do back-end, exige suas dependências instaladas e `BANCO_TESTE_NOME` configurado. Login, saída e bloqueio ao retornar pelo histórico também foram verificados no Chrome; a revisão visual completa permanece pendente.
+
 ## Estrutura
 
 ```text
@@ -94,6 +109,19 @@ primecut/
 │   ├── .env.exemplo
 │   ├── package.json
 │   └── package-lock.json
+├── frontend/
+│   ├── css/
+│   ├── imagens/
+│   ├── js/
+│   ├── painel/
+│   ├── testes/
+│   ├── index.html
+│   ├── login.html
+│   ├── cadastro.html
+│   ├── recuperar-senha.html
+│   ├── redefinir-senha.html
+│   ├── servidor.js
+│   └── package.json
 └── documentacao/
 ```
 
@@ -107,6 +135,7 @@ primecut/
 - [Decisões técnicas](documentacao/decisoes-tecnicas.md)
 - [Progresso](documentacao/progresso.md)
 - [Etapas e validações](documentacao/etapas-backend.md)
+- [Front-end e validação](documentacao/frontend.md)
 
 ## Operação
 

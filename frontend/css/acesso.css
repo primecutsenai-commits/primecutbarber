@@ -1,0 +1,42 @@
+.pagina-acesso { min-height: 100dvh; background: #fff; }
+.cabecalho-acesso { min-height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 18px 5%; border-bottom: 1px solid #e9ece4; }
+.cabecalho-acesso > a:last-child { color: var(--cor-texto-secundario); display: flex; align-items: center; gap: 9px; font-size: 12px; }
+.estrutura-acesso { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100dvh - 78px); }
+.lateral-acesso { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 70px clamp(35px, 7vw, 110px); background: #1c251b; color: #fff; overflow: hidden; }
+.lateral-acesso::before, .lateral-acesso::after { content: ""; position: absolute; width: 570px; height: 570px; border: 1px solid #c4a27316; border-radius: 50%; top: -260px; left: -200px; box-shadow: 0 0 0 75px #c4a27305, 0 0 0 150px #c4a27304; pointer-events: none; }
+.lateral-acesso::after { top: auto; bottom: -300px; left: 100px; }
+.lateral-acesso .sobretitulo { color: #ceb187; }
+.lateral-acesso h1 { max-width: 480px; font-weight: 400; letter-spacing: -2px; font-size: clamp(37px, 4vw, 56px); line-height: 1.1; margin-bottom: 24px; position: relative; }
+.lateral-acesso h1 em { font-family: Georgia, serif; color: #d6b484; }
+.lateral-acesso > p { color: #afbaa5; font-size: 14px; line-height: 1.8; max-width: 360px; position: relative; }
+.beneficios-acesso { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 15px; color: #d3dacb; font-size: 12px; }
+.beneficios-acesso li { display: flex; gap: 10px; align-items: center; }
+.beneficios-acesso .icone { color: #b99b6b; width: 17px; height: 17px; }
+.assinatura-acesso { margin-top: 65px; padding-top: 23px; border-top: 1px solid #ffffff15; color: #78876e; font-size: 11px; position: relative; }
+.conteudo-acesso { display: flex; align-items: center; justify-content: center; padding: 55px 45px; }
+.caixa-acesso { width: min(100%, 410px); }
+.icone-acesso { width: 44px; height: 44px; border: 1px solid #e2d5bf; border-radius: 12px; background: #faf7ef; color: #9a7b4c; display: flex; align-items: center; justify-content: center; margin-bottom: 23px; }
+.caixa-acesso h2 { font-size: 31px; font-weight: 500; letter-spacing: -1px; margin-bottom: 13px; }
+.descricao-acesso { color: var(--cor-texto-secundario); font-size: 13px; line-height: 1.8; margin-bottom: 30px; }
+.opcoes-acesso { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; }
+.rodape-acesso { font-size: 12px; text-align: center; margin: 25px 0 0; color: var(--cor-texto-secundario); }
+.nota-acesso { font-size: 10px; color: #999f92; line-height: 1.7; margin: 22px 0 0; }
+.caixa-acesso .mensagem { margin-bottom: 22px; }
+.caixa-acesso fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 16px; }
+.caixa-acesso legend { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--cor-primaria); padding-bottom: 15px; font-weight: 700; }
+.separador-acesso { border: 0; border-top: 1px solid var(--cor-borda); margin: 6px 0; }
+.plano-escolhido { background: #f7f6ee; border: 1px solid #e6dec8; border-radius: 9px; padding: 12px 14px; font-size: 12px; color: #7d6c4e; }
+.pagina-cadastro .conteudo-acesso { padding-block: 40px; }
+.pagina-cadastro .caixa-acesso { width: min(100%, 460px); }
+.pagina-cadastro .estrutura-acesso { align-items: stretch; }
+.pagina-cadastro .lateral-acesso { justify-content: flex-start; padding-top: 110px; }
+@media (max-width: 900px) {
+    .lateral-acesso { padding-inline: 40px; } .lateral-acesso h1 { font-size: 39px; } .conteudo-acesso { padding-inline: 35px; }
+}
+@media (max-width: 700px) {
+    .estrutura-acesso { grid-template-columns: 1fr; min-height: auto; } .lateral-acesso { display: none; }
+    .cabecalho-acesso { min-height: 70px; padding-inline: 22px; } .cabecalho-acesso > a:last-child { font-size: 11px; }
+    .conteudo-acesso { padding: 40px 24px 55px; } .caixa-acesso h2 { font-size: 29px; }
+    .pagina-cadastro .duas-colunas { grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+@media (max-width: 390px) { .pagina-cadastro .duas-colunas { grid-template-columns: 1fr; } .opcoes-acesso { font-size: 11px; } }

@@ -35,11 +35,25 @@ O comando reproduzível é `npm.cmd run test:completo`, executado em `backend/`.
 
 As funcionalidades foram desenvolvidas e registradas por etapas. O histórico detalhado de decisões e verificações está em [Etapas do back-end](etapas-backend.md). Consulte os commits com `git log --oneline`.
 
+## Front-end 0.1.0 — página comercial e acesso
+
+| Funcionalidade | Situação |
+| --- | --- |
+| Página comercial e catálogo real de planos | Implementado; recursos e proxy testados |
+| Cadastro, login e armazenamento de sessão | Implementado e testado |
+| Recuperação e redefinição de senha | Implementado e testado pela integração Fetch/API |
+| Entrada protegida “Minha conta” e saída | Implementado; fluxo confirmado no Chrome |
+| Servidor local sem dependências adicionais | Implementado e testado |
+| Dashboard, gestão e página pública de agendamento | Pendente |
+| Comparação com Figma e revisão visual completa em celular | Pendente |
+
+Validação em 18/12/2026: 12 testes locais e cinco testes de integração do front-end aprovados, com sintaxe dos nove arquivos JavaScript válida. Os 28 testes locais e os 48 de integração do back-end também passaram novamente no banco separado. A revisão no Chrome confirmou login, conta, saída e retorno pelo histórico; foi interrompida pelo usuário antes da revisão visual completa. O ambiente temporário foi encerrado e seus dados de teste foram removidos. Consulte [Front-end e validação](frontend.md).
+
 ## Próximas etapas
 
-1. Desenvolver o front-end em HTML, CSS e JavaScript puro, conforme o AGENTS.md.
+1. Implementar o dashboard e a navegação do painel em HTML, CSS e JavaScript puro; continuar incrementalmente pelos módulos de gestão e agendamento público.
 2. Configurar domínio, HTTPS, origens e transporte real de recuperação quando houver publicação.
 3. Manter os commits sincronizados com o remoto `origin`: `https://github.com/primecutsenai-commits/primecutbarber.git`.
 4. Avaliar gateway ou cobrança recorrente apenas se forem solicitados posteriormente.
 
-Nenhum front-end ou gateway foi implementado nesta etapa. As credenciais locais e a caixa de recuperação permanecem fora do Git.
+Nenhum gateway foi implementado. As credenciais locais, os registros temporários de verificação e a caixa de recuperação permanecem fora do Git.

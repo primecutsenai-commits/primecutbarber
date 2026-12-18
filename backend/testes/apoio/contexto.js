@@ -62,5 +62,5 @@ export async function prepararTeste() {
         } finally { await banco.close(); }
     }
 
-    return { banco, modelos, seguranca, entregas, requisitar, cadastrar, encerrar, empresas, usuariosExtras, planosExtras, senha };
+    return { banco, modelos, seguranca, endereco, entregas, requisitar, cadastrar, encerrar, empresas, usuariosExtras, planosExtras, senha };
 }

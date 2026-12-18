@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171c17">
+    <title>Bom ter você de volta. · PrimeCut</title>
+    <link rel="icon" href="/imagens/simbolo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/acesso.css">
+</head>
+
+<body class="pagina-acesso" data-pagina="login"><a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="cabecalho-acesso"><a class="marca " href="/" aria-label="PrimeCut, início"><img
+                src="/imagens/simbolo.svg" alt="" width="35" height="35"><span
+                class="marca-nome">Prime<span>Cut</span></span></a><a class="link-texto" href="/">Voltar ao início</a>
+    </header>
+    <main id="conteudo" class="estrutura-acesso">
+        <section class="lateral-acesso"><span class="sobretitulo">Menos preocupação. Mais PrimeCut.</span>
+            <h1>Seu talento<br>merece uma<br>gestão <em>à altura.</em></h1>
+            <p>Uma rotina organizada abre espaço para fazer o que você faz de melhor.</p>
+            <ul class="beneficios-acesso">
+                <li><svg class="icone" aria-hidden="true">
+                        <use href="/imagens/icones.svg#agenda"></use>
+                    </svg> Seus horários, sempre no lugar.</li>
+                <li><svg class="icone" aria-hidden="true">
+                        <use href="/imagens/icones.svg#pessoas"></use>
+                    </svg> Sua equipe, na mesma sintonia.</li>
+                <li><svg class="icone" aria-hidden="true">
+                        <use href="/imagens/icones.svg#grafico"></use>
+                    </svg> Seu negócio, com mais direção.</li>
+            </ul><span class="assinatura-acesso">Cada detalhe conta. A sua gestão também.</span>
+        </section>
+        <section class="conteudo-acesso">
+            <div class="caixa-acesso ">
+                <div class="icone-acesso"><svg class="icone" aria-hidden="true">
+                        <use href="/imagens/icones.svg#escudo"></use>
+                    </svg></div>
+                <h2>Bom ter você de volta.</h2>
+                <p class="descricao-acesso">Entre para cuidar do próximo capítulo da sua barbearia.</p>
+                <div id="mensagem-acesso" class="mensagem" hidden></div>
+                <noscript><p class="mensagem">Ative o JavaScript para entrar na plataforma.</p></noscript>
+                <form id="formulario-acesso" class="formulario" method="post">
+                    <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email"
+                            required autocomplete="username" maxlength="150"></div>
+                    <div class="campo"><label for="senha">Senha</label>
+                        <div class="campo-com-icone"><input id="senha" name="senha" type="password" required
+                                autocomplete="current-password"><button class="botao-icone" type="button"
+                                data-mostrar-senha="senha" aria-label="Mostrar senha" aria-pressed="false"><svg
+                                    class="icone" aria-hidden="true">
+                                    <use href="/imagens/icones.svg#olho"></use>
+                                </svg></button></div>
+                    </div>
+                    <div class="opcoes-acesso"><label class="marcador"><input type="checkbox" name="manter"> Manter
+                            conectado</label><a class="link-texto" href="/recuperar-senha.html">Esqueci minha senha</a>
+                    </div><button class="botao botao-primario botao-largo" type="submit">Entrar na minha conta</button>
+                </form><a id="voltar-login" class="botao botao-primario botao-largo" href="/login.html" hidden>Entrar na
+                    minha conta</a>
+                <p class="rodape-acesso">Ainda não tem uma conta? <a class="link-texto" href="/cadastro.html">Comece
+                        agora</a></p>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="/js/autenticacao.js"></script>
+</body>
+
+</html>

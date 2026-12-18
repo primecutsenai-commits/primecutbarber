@@ -1,6 +1,6 @@
 # Arquitetura
 
-O PrimeCut é um monólito modular: uma API REST Express utiliza Sequelize e MySQL. O futuro front-end consumirá a API por Fetch, sem compartilhar código de interface com o servidor.
+O PrimeCut é um monólito modular: uma API REST Express utiliza Sequelize e MySQL. O front-end independente consome a API por Fetch, sem compartilhar código de interface com o servidor.
 
 ## Responsabilidades
 
@@ -50,3 +50,11 @@ A rota de saúde verifica resposta HTTP. Ela não consulta o banco a cada chamad
 Testes locais cobrem validação, dinheiro, datas, segurança e inicialização. A integração sobe uma API real em uma porta temporária e utiliza o MySQL separado. O transporte de recuperação é substituído por uma função em memória, sem enviar mensagens.
 
 Os testes criam empresas com identificadores aleatórios e removem somente seus próprios registros, respeitando as chaves estrangeiras. O teste do esquema também utiliza rollback para os registros temporários.
+
+## Interface e acesso
+
+As páginas HTML carregam CSS e módulos JavaScript nativos. `frontend/js/api.js` centraliza Fetch, o token de sessão e os erros HTTP; `autenticacao.js` conecta os quatro formulários aos endpoints existentes. `principal.js` carrega os planos reais na página comercial. `painel.js` consulta o perfil na API antes de mostrar a conta, sem confiar no perfil armazenado no navegador para conceder acesso.
+
+O servidor `frontend/servidor.js` usa apenas HTTP, HTTPS e arquivos do Node.js. Em desenvolvimento, publica uma lista restrita de recursos e encaminha `/api/v1` à API local. Nenhuma regra de negócio ou conexão com MySQL é executada por ele. Sua configuração não é um servidor de produção.
+
+A integração do front-end reutiliza o contexto MySQL de testes do back-end e seu endereço temporário. Ela exercita o mesmo cliente Fetch das telas passando pelo proxy, com entrega de recuperação em memória. Testes locais cobrem armazenamento, expiração, erros e restrição de arquivos públicos.

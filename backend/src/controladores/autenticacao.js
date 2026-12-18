@@ -24,7 +24,7 @@ export function criarControladorAutenticacao({ banco, modelos, seguranca, enviar
             const nomeUsuario = validar.texto(dados.proprietario.nome, "Nome do proprietário");
             const email = validar.email(dados.proprietario.email);
             const senhaHash = await bcrypt.hash(validar.senha(dados.proprietario.senha), 12);
-            const fusoHorario = dados.barbearia.fusoHorario ?? "America/Sao_Paulo";
+            const fusoHorario = validar.texto(dados.barbearia.fusoHorario ?? "America/Sao_Paulo", "Fuso horário", 1, 80);
             try { new Intl.DateTimeFormat("pt-BR", { timeZone: fusoHorario }); } catch { exigir(false, "Fuso horário inválido."); }
             const resultado = await banco.transaction(async (transacao) => {
                 const plano = dados.planoId

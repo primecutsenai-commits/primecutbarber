@@ -37,10 +37,10 @@ export function somarDias(data, quantidade) {
     return instante.toISOString().slice(0, 10);
 }
 
-export function horarioParaUtc(data, hora, fuso) {
+export function horarioParaUtc(data, hora, fuso, aceitarAmbiguo = false) {
     validarData(data);
     minutos(hora, true);
-    if (hora === "24:00") return horarioParaUtc(somarDias(data, 1), "00:00", fuso);
+    if (hora === "24:00") return horarioParaUtc(somarDias(data, 1), "00:00", fuso, aceitarAmbiguo);
     const desejado = Date.parse(`${data}T${hora}:00Z`);
     let estimativa = desejado;
     for (let tentativa = 0; tentativa < 5; tentativa += 1) {
@@ -53,11 +53,16 @@ export function horarioParaUtc(data, hora, fuso) {
     const local = partesLocais(new Date(estimativa), fuso);
     exigir(local.data === data && local.hora === hora, "Este horário não existe no fuso da barbearia.");
     // Horas repetidas em transições de verão são recusadas para evitar reservas ambíguas.
-    for (const deslocamento of [-120, -60, -30, 30, 60, 120]) {
+    let primeiro = estimativa;
+    for (let deslocamento = -180; deslocamento <= 180; deslocamento += 15) {
+        if (deslocamento === 0) continue;
         const alternativa = partesLocais(new Date(estimativa + deslocamento * 60000), fuso);
-        exigir(alternativa.data !== data || alternativa.hora !== hora, "Este horário é ambíguo no fuso da barbearia.");
+        if (alternativa.data === data && alternativa.hora === hora) {
+            exigir(aceitarAmbiguo, "Este horário é ambíguo no fuso da barbearia.");
+            primeiro = Math.min(primeiro, estimativa + deslocamento * 60000);
+        }
     }
-    return new Date(estimativa);
+    return new Date(primeiro);
 }
 
 export function instante(valor, nome = "Data e hora") {
@@ -80,7 +85,7 @@ export function periodo(consulta, fuso) {
 export function inicioDia(data, fuso) {
     // Em transições históricas, a meia-noite local pode não existir.
     for (let minuto = 0; minuto <= 180; minuto += 1) {
-        try { return horarioParaUtc(data, horaDeMinutos(minuto), fuso); } catch { /* Procura o primeiro minuto válido. */ }
+        try { return horarioParaUtc(data, horaDeMinutos(minuto), fuso, true); } catch { /* Procura o primeiro minuto válido. */ }
     }
     exigir(false, "Não foi possível determinar o início do dia no fuso informado.");
 }

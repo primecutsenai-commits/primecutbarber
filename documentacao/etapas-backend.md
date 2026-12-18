@@ -64,3 +64,17 @@ O administrador da plataforma pode cadastrar e editar planos, configurar mensali
 Desativar ou reativar a empresa revoga todos os tokens anteriores. Desativar um plano retira-o da vitrine sem remover assinaturas existentes. Reduzir o limite de um plano preserva profissionais já cadastrados, mas bloqueia novas ativações enquanto o total estiver acima do novo limite; a troca explícita de assinatura para um plano menor exige desativar profissionais antes.
 
 Os testes confirmam separação entre administrador e usuários de empresa, configuração dos planos, suspensão e renovação, cotas, revogação de sessões, retirada de planos da vitrine e cancelamento sem cobrança externa.
+
+## Revisão final validada — versão 1.0.0
+
+- 57 arquivos JavaScript com sintaxe válida.
+- 28 testes locais e 48 testes de integração aprovados no banco separado.
+- Auditoria npm sem vulnerabilidades reportadas.
+- Tokens adulterados, algoritmos e emissores incorretos rejeitados.
+- Recuperação expirada e uso concorrente de tokens testados.
+- Rollback de cadastro duplicado sem empresa órfã.
+- Entrada de senha com espaços preservada e limite de bytes do Bcrypt respeitado.
+- Consultas com conteúdo de tentativa de SQL injection não ampliam o escopo.
+- Validação de esquema antes da escuta HTTP e encerramento controlado de HTTP/MySQL.
+
+O back-end previsto foi implementado. A configuração de produção inclui domínio/origens, HTTPS, TLS para MySQL de rede e transporte real de recuperação. O front-end não foi iniciado. Não há integração de cobrança recorrente ou gateway de pagamentos, conforme o escopo original.

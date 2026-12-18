@@ -9,6 +9,17 @@ const migracoes = [
     { nome: "003-precisao-datas", aplicar: aplicarPrecisao }
 ];
 
+export async function verificarMigracoes(banco) {
+    let registros;
+    try { registros = await banco.query("SELECT nome, estado FROM migracoes", { type: QueryTypes.SELECT }); }
+    catch { throw new Error("Execute npm run migrar antes de iniciar a API."); }
+    const esperadas = new Set(migracoes.map((migracao) => migracao.nome));
+    if (registros.some((registro) => !esperadas.has(registro.nome))
+        || migracoes.some((migracao) => !registros.some((registro) => registro.nome === migracao.nome && registro.estado === "concluida"))) {
+        throw new Error("As migrações estão pendentes, incompletas ou incompatíveis com esta versão. Confira o histórico antes de iniciar a API.");
+    }
+}
+
 export async function executarMigracoes(banco) {
     // O bloqueio fica em uma conexão dedicada; DDL no MySQL faz commit implícito.
     const conexao = await banco.connectionManager.getConnection({ type: "WRITE" });

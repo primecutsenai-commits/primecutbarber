@@ -1,6 +1,6 @@
 {
     "name": "primecut-backend",
-    "version": "0.2.0",
+    "version": "1.0.0",
     "private": true,
     "description": "API de gerenciamento e agendamento para barbearias PrimeCut.",
     "type": "module",
@@ -8,6 +8,8 @@
         "start": "node src/servidor.js",
         "dev": "nodemon src/servidor.js",
         "test": "node --test testes/*.test.js",
+        "verificar": "node src/comandos/verificar.js",
+        "test:completo": "npm run verificar && npm test && npm run test:banco",
         "test:banco": "node --test --test-concurrency=1 testes/integracao/*.js",
         "migrar": "node src/comandos/migrar.js",
         "migrar:teste": "node src/comandos/migrar.js --teste",

@@ -19,7 +19,13 @@ export function validarHorarios(dados) {
         const atual = horarios[indice];
         exigir(anterior.diaSemana !== atual.diaSemana || anterior.fim <= atual.inicio, "Os períodos de um mesmo dia não podem se sobrepor.");
     }
-    return horarios;
+    const normalizados = [];
+    for (const horario of horarios) {
+        const anterior = normalizados.at(-1);
+        if (anterior && anterior.diaSemana === horario.diaSemana && anterior.fim === horario.inicio) anterior.fim = horario.fim;
+        else normalizados.push({ ...horario });
+    }
+    return normalizados;
 }
 
 export function criarControladorHorarios(contexto) {

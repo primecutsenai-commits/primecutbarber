@@ -12,6 +12,7 @@ export function criarAplicativo(contexto) {
     const aplicativo = express();
     aplicativo.disable("x-powered-by");
     aplicativo.set("query parser", "simple");
+    aplicativo.set("json escape", true);
     aplicativo.use((requisicao, resposta, proximo) => {
         resposta.set({ "X-Content-Type-Options": "nosniff", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" });
         const origem = requisicao.get("Origin");

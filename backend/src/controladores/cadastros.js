@@ -114,7 +114,11 @@ export function criarControladorCadastros(contexto) {
             const condicao = { barbeariaId: empresa(requisicao), clienteId: cliente.id, status: "concluido" };
             const atendimentos = await modelos.Agendamento.count({ where: condicao });
             const ultimo = await modelos.Agendamento.max("inicio", { where: condicao });
-            return resposta.json({ ...cliente.toJSON(), indicadores: { atendimentosConcluidos: atendimentos, ultimoAtendimento: ultimo || null } });
+            const primeiro = await modelos.Agendamento.min("inicio", { where: condicao });
+            const recentes = await modelos.Agendamento.count({ where: { ...condicao, inicio: { [Op.gte]: new Date(Date.now() - 30 * 86400000) } } });
+            return resposta.json({ ...cliente.toJSON(), indicadores: { atendimentosConcluidos: atendimentos, ultimoAtendimento: ultimo || null,
+                atendimentosUltimos30Dias: recentes, diasDesdeUltimoAtendimento: ultimo ? Math.max(0, Math.floor((Date.now() - new Date(ultimo).getTime()) / 86400000)) : null,
+                mediaDiasEntreVisitas: atendimentos > 1 ? Math.round((new Date(ultimo) - new Date(primeiro)) / 86400000 / (atendimentos - 1) * 100) / 100 : null } });
         },
         async atualizarCliente(requisicao, resposta) {
             const valores = dadosCliente(requisicao.body);

@@ -4,6 +4,7 @@ import { criarConexaoBanco } from "./configuracoes/banco.js";
 import { iniciarServidor } from "./servicos/inicializacao.js";
 import { criarModelos } from "./modelos/index.js";
 import { obterSeguranca } from "./configuracoes/seguranca.js";
+import { verificarMigracoes } from "./servicos/migracoes.js";
 
 let banco;
 
@@ -14,7 +15,7 @@ try {
     banco = criarConexaoBanco(obterConfiguracaoBanco());
     const modelos = criarModelos(banco);
     const aplicativo = criarAplicativo({ banco, modelos, seguranca });
-    const servidor = await iniciarServidor(aplicativo, banco, porta);
+    const servidor = await iniciarServidor(aplicativo, banco, porta, () => verificarMigracoes(banco));
     console.log(`API PrimeCut disponível em http://localhost:${porta}/api/v1/saude`);
 
     let encerrando = false;
@@ -25,9 +26,12 @@ try {
         }
 
         encerrando = true;
+        const limiteEncerramento = setTimeout(() => servidor.closeAllConnections(), 30000);
+        limiteEncerramento.unref();
 
         // Termina as requisições em andamento antes de liberar as conexões MySQL.
         servidor.close(async () => {
+            clearTimeout(limiteEncerramento);
             try {
                 await banco.close();
                 console.log("API PrimeCut encerrada.");

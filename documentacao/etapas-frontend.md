@@ -37,3 +37,9 @@ A integração verifica expediente, horários individuais, restrição ao expedi
 `js/reserva-manual.js` permite pesquisar um cliente, escolher serviços, profissional e data e consultar vagas. Mudanças nesses campos invalidam a seleção anterior. Totais e duração vêm da API. O mesmo formulário reagenda utilizando a consulta específica que preserva os itens históricos.
 
 Os testes cobrem concorrência pela mesma vaga, formato das relações usadas pelas tabelas, orçamento histórico, liberação de horário, confirmação, bloqueio de início futuro, cancelamento, início e conclusão. A passagem do tempo é simulada somente nos registros do banco de testes. O gráfico de dashboard agora oferece links para abrir os detalhes das reservas.
+
+## Financeiro
+
+`painel/financeiro.html` e `js/financeiro.js` oferecem recebimentos e histórico por período e reserva. Gestão com recurso financeiro no plano consulta caixa, ticket, lucro, faturamento diário/semanal/mensal, despesas e estornos. Recepcionistas registram e consultam recebimentos, sem resumo gerencial ou estornos.
+
+`js/recebimentos.js` guarda a operação pendente em sessão, por conta e empresa. Se a conexão falhar após gravar, o reenvio conserva a chave de idempotência, inclusive ao reabrir o formulário. O teste simula uma resposta perdida depois da gravação real e verifica um único pagamento. Também cobre saldo, estornos, despesas canceladas e conciliação do caixa. Não há gateway nem cobrança externa.

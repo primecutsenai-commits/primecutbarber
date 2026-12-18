@@ -12,6 +12,7 @@ const paginas = [
     ["servicos", "Serviços", "tesoura", equipe],
     ["barbeiros", "Profissionais", "pessoas", equipe],
     ["disponibilidade", "Disponibilidade", "relogio", equipe],
+    ["financeiro", "Financeiro", "carteira", atendimento],
     ["perfil", "Meu perfil", "usuario", [...equipe, "administrador_plataforma"]]
 ];
 
@@ -166,4 +167,15 @@ export function caixasSelecao(nome, titulo, opcoes, selecionados = []) {
     }
     if (!opcoes.length) grupo.append(elemento("p", "nota", "Nenhuma opção disponível."));
     return grupo;
+}
+
+export function pedirMotivo(titulo, descricao) {
+    const janela = dialogoFormulario(titulo);
+    janela.formulario.append(elemento("p", "nota", descricao), campo("motivo", "Motivo", "textarea", { required: true, minLength: 3, maxLength: 500 }), janela.salvar);
+    janela.salvar.textContent = "Confirmar";
+    return new Promise((resolver) => {
+        let motivo = null;
+        janela.formulario.addEventListener("submit", (evento) => { evento.preventDefault(); motivo = janela.formulario.elements.motivo.value; janela.dialogo.close(); });
+        janela.dialogo.addEventListener("close", () => resolver(motivo), { once: true }); janela.dialogo.showModal();
+    });
 }

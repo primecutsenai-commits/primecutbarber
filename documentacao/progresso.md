@@ -51,6 +51,7 @@ As funcionalidades foram desenvolvidas e registradas por etapas. O histórico de
 | Profissionais: cadastro, habilitações, comissão e histórico | Implementado; integração testada |
 | Expediente, horários individuais, intervalos, bloqueios e folgas | Implementado; integração testada |
 | Agenda diária, semanal e mensal; reservas e transições | Implementado; integração testada |
+| Recebimentos, estornos, despesas, caixa e faturamento | Implementado; integração testada |
 | Demais módulos de gestão e página pública de agendamento | Em desenvolvimento |
 | Comparação com Figma e revisão visual completa em celular | Pendente |
 

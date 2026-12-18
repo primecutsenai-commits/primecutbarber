@@ -1,14 +1,23 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
+import { readdir, readFile } from "node:fs/promises";
 import { criarServidorFrontend } from "../servidor.js";
 
 let servidor;
 let api;
 let endereco;
 let respostaRecebida;
+let paginasPublicas;
 
 before(async () => {
+    const raiz = new URL("../", import.meta.url);
+    paginasPublicas = ["/"];
+    for (const pasta of ["", "painel/", "agendamento/"]) {
+        let arquivos;
+        try { arquivos = await readdir(new URL(pasta, raiz)); } catch (erro) { if (erro.code === "ENOENT") continue; throw erro; }
+        paginasPublicas.push(...arquivos.filter((arquivo) => arquivo.endsWith(".html")).map((arquivo) => `/${pasta}${arquivo}`));
+    }
     api = http.createServer(async (requisicao, resposta) => {
         const partes = [];
         for await (const parte of requisicao) partes.push(parte);
@@ -27,7 +36,7 @@ after(async () => {
 });
 
 test("serve as páginas públicas e a entrada do painel com proteção de conteúdo", async () => {
-    for (const caminho of ["/", "/login.html", "/cadastro.html", "/recuperar-senha.html", "/redefinir-senha.html", "/painel/"]) {
+    for (const caminho of paginasPublicas) {
         const resposta = await fetch(endereco + caminho);
         assert.equal(resposta.status, 200, caminho);
         assert.match(resposta.headers.get("content-type"), /text\/html/);
@@ -35,16 +44,29 @@ test("serve as páginas públicas e a entrada do painel com proteção de conte�
         assert.equal(resposta.headers.get("referrer-policy"), "no-referrer");
         const pagina = await resposta.text();
         assert.match(pagina, /lang="pt-BR"/);
-        if (caminho.endsWith(".html")) assert.match(pagina, /<form[^>]+method="post"/);
+        for (const [formulario] of pagina.matchAll(/<form\b[^>]*>/g)) assert.match(formulario, /method="post"/);
     }
 });
 
 test("todos os recursos locais referenciados pelas páginas estão disponíveis", async () => {
-    for (const caminho of ["/", "/login.html", "/cadastro.html", "/recuperar-senha.html", "/redefinir-senha.html", "/painel/"]) {
+    for (const caminho of paginasPublicas) {
         const pagina = await (await fetch(endereco + caminho)).text();
         const recursos = [...pagina.matchAll(/(?:href|src)="(\/[^"#]*)(?:#[^"]*)?"/g)];
         for (const [, recurso] of recursos) {
             assert.equal((await fetch(endereco + recurso)).status, 200, `${caminho} → ${recurso}`);
+        }
+    }
+});
+
+test("os módulos JavaScript importam somente arquivos locais publicados", async () => {
+    const pasta = new URL("../js/", import.meta.url);
+    for (const arquivo of await readdir(pasta)) {
+        if (!arquivo.endsWith(".js")) continue;
+        const codigo = await readFile(new URL(arquivo, pasta), "utf8");
+        for (const [, modulo] of codigo.matchAll(/from\s+"([^"]+)"/g)) {
+            assert.ok(modulo.startsWith("./"), `${arquivo}: importação deve ser local`);
+            const caminho = new URL(modulo, `${endereco}/js/${arquivo}`).pathname;
+            assert.equal((await fetch(endereco + caminho)).status, 200, `${arquivo} → ${modulo}`);
         }
     }
 });

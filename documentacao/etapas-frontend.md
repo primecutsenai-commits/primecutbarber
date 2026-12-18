@@ -9,3 +9,9 @@ O painel passa a ter menu lateral, versão compacta para celular e navegação c
 `js/painel.js` consulta `/dashboard`, filtra por período e apresenta indicadores, serviços mais realizados, desempenho, agenda de hoje e próximos atendimentos. O financeiro aparece somente quando retornado pela API. `js/graficos.js` desenha faturamento em SVG, inclusive valores negativos, com uma tabela acessível dos valores.
 
 Verificação: sintaxe JavaScript, testes locais e integração Fetch/API/MySQL. O teste do dashboard cobre uma conta do plano básico, que não recebe o financeiro. Para testar manualmente, entre na conta e abra `/painel/`, altere as datas e consulte “Meu perfil”.
+
+## Clientes
+
+`painel/clientes.html` e `js/clientes.js` permitem pesquisar, paginar, cadastrar, editar, desativar e reativar clientes. O histórico apresenta frequência, última visita e reservas paginadas. O acesso é restrito aos perfis de atendimento; a API valida novamente as permissões e a empresa.
+
+O teste de integração exercita cadastro, busca, edição, desativação e histórico com o mesmo cliente Fetch usado pela tela, em banco separado. O apoio em `testes/apoio/contexto.js` inicia o proxy e remove os dados de teste ao encerrar.

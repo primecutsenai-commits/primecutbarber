@@ -54,6 +54,7 @@ As funcionalidades foram desenvolvidas e registradas por etapas. O histórico de
 | Recebimentos, estornos, despesas, caixa e faturamento | Implementado; integração testada |
 | Comissões por período, profissional e registro de repasse | Implementado; integração testada |
 | Relatórios, gráfico nativo e exportação CSV | Implementado; integração e exportação testadas |
+| Perfil: nome, e-mail e alteração de senha | Implementado; integração testada |
 | Demais módulos de gestão e página pública de agendamento | Em desenvolvimento |
 | Comparação com Figma e revisão visual completa em celular | Pendente |
 

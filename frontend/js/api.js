@@ -32,7 +32,7 @@ export class ErroApi extends Error {
     constructor(mensagem, status) { super(mensagem); this.status = status; }
 }
 
-export async function solicitar(caminho, { metodo = "GET", dados, autenticar = true, cabecalhos = {}, sinal } = {}) {
+export async function solicitar(caminho, { metodo = "GET", dados, autenticar = true, cabecalhos = {}, sinal, invalidarSessao = true } = {}) {
     if (typeof caminho !== "string" || !caminho.startsWith("/") || caminho.startsWith("//")) throw new Error("Caminho de API inválido.");
     const sessao = autenticar ? obterSessao() : null;
     let resposta;
@@ -48,7 +48,7 @@ export async function solicitar(caminho, { metodo = "GET", dados, autenticar = t
         if (erro.name === "TimeoutError") throw new ErroApi("O serviço demorou para responder. Tente novamente.", 0);
         throw new ErroApi("Não foi possível conectar. Confira sua conexão e tente novamente.", 0);
     }
-    if (resposta.status === 401 && sessao) {
+    if (resposta.status === 401 && sessao && invalidarSessao) {
         limparSessao();
         globalThis.dispatchEvent?.(new Event("sessao-expirada"));
     }
@@ -56,7 +56,7 @@ export async function solicitar(caminho, { metodo = "GET", dados, autenticar = t
     let conteudo;
     try { conteudo = await resposta.json(); } catch { throw new ErroApi("O serviço retornou uma resposta inesperada. Tente novamente.", resposta.status); }
     if (!resposta.ok) {
-        throw new ErroApi(conteudo.mensagem ?? "Não foi possível concluir a operação.", resposta.status);
+        throw new ErroApi(typeof conteudo?.mensagem === "string" ? conteudo.mensagem : "Não foi possível concluir a operação.", resposta.status);
     }
     return conteudo;
 }

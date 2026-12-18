@@ -51,3 +51,7 @@ Os testes cobrem concorrência pela mesma vaga, formato das relações usadas pe
 ## Relatórios
 
 `painel/relatorios.html` e `js/relatorios.js` consultam caixa e agenda por período, exibem serviços e desempenho dos profissionais e geram três exportações CSV. O acesso exige gestão e o recurso de relatórios do plano. `js/exportacao.js` preserva acentos e aspas e impede interpretação de campos como fórmulas. Testes cobrem essa proteção e conciliação dos indicadores com a API real.
+
+## Perfil
+
+`js/perfil.js` permite alterar nome e e-mail e trocar senha. A mudança de e-mail exige senha atual; a troca de senha encerra as sessões. Uma senha atual incorreta não provoca saída automática do formulário. `js/validacoes.js` compartilha a confirmação e o limite de 72 bytes com cadastro e recuperação. Há testes locais de validação e integração de atualização e revogação da sessão.

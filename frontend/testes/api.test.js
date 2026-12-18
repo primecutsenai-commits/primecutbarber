@@ -85,6 +85,13 @@ test("login recusado e acesso proibido não apagam uma sessão existente", async
     assert.ok(obterSessao());
 });
 
+test("senha atual incorreta pode ser corrigida sem encerrar a sessão do formulário", async () => {
+    guardarSessao("token-ficticio", usuario);
+    globalThis.fetch = async () => Response.json({ mensagem: "Senha atual inválida." }, { status: 401 });
+    await assert.rejects(solicitar("/autenticacao/perfil", { metodo: "PUT", dados: { email: "novo@exemplo.com", senhaAtual: "Incorreta" }, invalidarSessao: false }), /Senha atual inválida/);
+    assert.ok(obterSessao());
+});
+
 test("falhas de rede, tempo limite, cancelamento e respostas vazias são tratados", async () => {
     globalThis.fetch = async () => { throw new TypeError("Falha interna da rede"); };
     await assert.rejects(solicitar("/planos"), /Não foi possível conectar/);

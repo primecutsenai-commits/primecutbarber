@@ -1,5 +1,6 @@
 import { solicitar, guardarSessao, limparSessao } from "./api.js";
 import { mostrarMensagem, executarBotao, moeda, elemento } from "./interface.js";
+import { validarNovaSenha } from "./validacoes.js";
 
 const formulario = document.querySelector("#formulario-acesso");
 const mensagem = document.querySelector("#mensagem-acesso");
@@ -11,11 +12,7 @@ document.querySelectorAll("[data-mostrar-senha]").forEach((botao) => botao.addEv
     campo.type = mostrar ? "text" : "password"; botao.setAttribute("aria-label", mostrar ? "Ocultar senha" : "Mostrar senha"); botao.setAttribute("aria-pressed", String(mostrar));
 }));
 
-function validarNovaSenha(senha, confirmacao) {
-    if (senha !== confirmacao) throw new Error("As senhas precisam ser iguais.");
-    if (new TextEncoder().encode(senha).length > 72) throw new Error("A senha deve ter no máximo 72 bytes. Reduza a quantidade de caracteres.");
-    if (senha.length < 10 || !/[a-zA-Z]/.test(senha) || !/\d/.test(senha)) throw new Error("Use pelo menos dez caracteres, com letras e números.");
-}
+if (pagina === "login" && new URLSearchParams(location.search).get("sessao") === "renovar") mostrarMensagem(mensagem, "Entre novamente para continuar.", "aviso");
 
 if (pagina === "cadastro") {
     const nomeEmpresa = formulario.elements.nomeBarbearia;

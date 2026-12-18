@@ -111,4 +111,15 @@ describe("acesso pelo cliente Fetch e proxy com MySQL de testes", () => {
         await assert.rejects(solicitar("/autenticacao/perfil"), (erro) => erro.status === 401);
         assert.equal(obterSessao(), null);
     });
+
+    test("perfil e senha podem ser atualizados, preservando sessão após senha atual incorreta", async () => {
+        const login = await solicitar("/autenticacao/login", { metodo: "POST", autenticar: false, dados: { email, senha: novaSenha } });
+        guardarSessao(login.token, login.usuario);
+        await assert.rejects(solicitar("/autenticacao/perfil", { metodo: "PUT", invalidarSessao: false, dados: { email: `novo-${email}`, senhaAtual: "Incorreta_123" } }), (erro) => erro.status === 401);
+        assert.ok(obterSessao());
+        const perfil = await solicitar("/autenticacao/perfil", { metodo: "PUT", dados: { nome: "Titular atualizado", email: `novo-${email}`, senhaAtual: novaSenha }, invalidarSessao: false });
+        assert.equal(perfil.nome, "Titular atualizado");
+        await solicitar("/autenticacao/senha", { metodo: "PUT", dados: { senhaAtual: novaSenha, novaSenha: "Senha_final_789!" }, invalidarSessao: false });
+        await assert.rejects(solicitar("/autenticacao/perfil"), (erro) => erro.status === 401);
+    });
 });

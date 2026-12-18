@@ -18,4 +18,14 @@ describe("operações do painel pelo cliente Fetch e proxy", () => {
         assert.equal(salvo.indicadores.atendimentosConcluidos, 0);
         assert.equal((await solicitar(`/clientes/${cliente.id}/historico?pagina=1&limite=10`)).total, 0);
     });
+
+    test("serviço preserva decimal, valida duração e pode ser desativado e reativado", async () => {
+        const servico = await solicitar("/servicos", { metodo: "POST", dados: { nome: "Corte da interface", preco: "39.90", duracao: 30, descricao: "Corte e acabamento" } });
+        assert.equal(servico.preco, "39.90");
+        await assert.rejects(solicitar(`/servicos/${servico.id}`, { metodo: "PUT", dados: { duracao: 3 } }), (erro) => erro.status === 400);
+        await solicitar(`/servicos/${servico.id}`, { metodo: "PUT", dados: { preco: "42.50", ativo: false } });
+        assert.equal((await solicitar("/servicos?ativo=false&busca=Corte")).dados[0].preco, "42.50");
+        await solicitar(`/servicos/${servico.id}`, { metodo: "PUT", dados: { ativo: true } });
+        assert.equal((await solicitar(`/servicos/${servico.id}`)).ativo, true);
+    });
 });

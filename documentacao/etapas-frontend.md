@@ -15,3 +15,7 @@ Verificação: sintaxe JavaScript, testes locais e integração Fetch/API/MySQL.
 `painel/clientes.html` e `js/clientes.js` permitem pesquisar, paginar, cadastrar, editar, desativar e reativar clientes. O histórico apresenta frequência, última visita e reservas paginadas. O acesso é restrito aos perfis de atendimento; a API valida novamente as permissões e a empresa.
 
 O teste de integração exercita cadastro, busca, edição, desativação e histórico com o mesmo cliente Fetch usado pela tela, em banco separado. O apoio em `testes/apoio/contexto.js` inicia o proxy e remove os dados de teste ao encerrar.
+
+## Serviços
+
+`painel/servicos.html` e `js/servicos.js` apresentam catálogo, pesquisa, paginação e filtro de disponibilidade. Proprietário e gerente cadastram, editam, desativam e reativam serviços com preço decimal e duração entre 5 e 720 minutos. Os demais perfis consultam os dados. A integração verifica preço, duração inválida e mudança de ativação.

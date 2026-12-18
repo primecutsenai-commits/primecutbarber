@@ -8,6 +8,7 @@ const paginas = [
     ["index", "Dashboard", "painel", equipe],
     ["clientes", "Clientes", "pessoas", atendimento],
     ["servicos", "Serviços", "tesoura", equipe],
+    ["barbeiros", "Profissionais", "pessoas", equipe],
     ["perfil", "Meu perfil", "usuario", [...equipe, "administrador_plataforma"]]
 ];
 
@@ -150,4 +151,16 @@ export function validarPeriodo(formulario) {
     if (!inicio || !fim || inicio > fim) throw new Error("Informe um período com a data final igual ou posterior à inicial.");
     if ((new Date(fim) - new Date(inicio)) / 86400000 > 366) throw new Error("Consulte um período de até 366 dias.");
     return { inicio, fim };
+}
+
+export function caixasSelecao(nome, titulo, opcoes, selecionados = []) {
+    const grupo = elemento("fieldset", "grupo-checkbox"); grupo.append(elemento("legend", "", titulo));
+    for (const [valor, texto] of opcoes) {
+        const etiqueta = elemento("label"); const entrada = elemento("input");
+        entrada.type = "checkbox"; entrada.name = nome; entrada.value = valor;
+        entrada.checked = selecionados.map(String).includes(String(valor));
+        etiqueta.append(entrada, elemento("span", "", texto)); grupo.append(etiqueta);
+    }
+    if (!opcoes.length) grupo.append(elemento("p", "nota", "Nenhuma opção disponível."));
+    return grupo;
 }

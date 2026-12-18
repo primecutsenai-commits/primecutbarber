@@ -48,6 +48,7 @@ As funcionalidades foram desenvolvidas e registradas por etapas. O histórico de
 | Navegação comum por perfil e consulta de perfil | Implementado |
 | Clientes: cadastro, edição, pesquisa, desativação e histórico | Implementado; integração testada |
 | Serviços: catálogo, preços, duração e disponibilidade | Implementado; integração testada |
+| Profissionais: cadastro, habilitações, comissão e histórico | Implementado; integração testada |
 | Demais módulos de gestão e página pública de agendamento | Em desenvolvimento |
 | Comparação com Figma e revisão visual completa em celular | Pendente |
 

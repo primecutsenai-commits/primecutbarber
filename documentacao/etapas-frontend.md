@@ -19,3 +19,7 @@ O teste de integração exercita cadastro, busca, edição, desativação e hist
 ## Serviços
 
 `painel/servicos.html` e `js/servicos.js` apresentam catálogo, pesquisa, paginação e filtro de disponibilidade. Proprietário e gerente cadastram, editam, desativam e reativam serviços com preço decimal e duração entre 5 e 720 minutos. Os demais perfis consultam os dados. A integração verifica preço, duração inválida e mudança de ativação.
+
+## Profissionais
+
+`painel/barbeiros.html` e `js/barbeiros.js` oferecem cadastro, edição, foto por URL HTTPS, especialidades, percentual de comissão, serviços habilitados, desativação e histórico paginado. O proprietário pode vincular uma conta de barbeiro; o gerente preserva o vínculo existente. O barbeiro consulta somente seus próprios registros, conforme a API. A integração verifica habilitações, comissão e preservação do histórico.

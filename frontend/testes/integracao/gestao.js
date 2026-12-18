@@ -28,4 +28,14 @@ describe("operações do painel pelo cliente Fetch e proxy", () => {
         await solicitar(`/servicos/${servico.id}`, { metodo: "PUT", dados: { ativo: true } });
         assert.equal((await solicitar(`/servicos/${servico.id}`)).ativo, true);
     });
+
+    test("profissional recebe habilitações e comissão e mantém seu histórico", async () => {
+        const servico = await solicitar("/servicos", { metodo: "POST", dados: { nome: "Barba", preco: "25.00", duracao: 20 } });
+        const profissional = await solicitar("/barbeiros", { metodo: "POST", dados: { nome: "Profissional da interface", percentualComissao: "35.50", especialidades: "Barba", servicos: [servico.id] } });
+        const detalhes = await solicitar(`/barbeiros/${profissional.id}`);
+        assert.deepEqual(detalhes.servicos, [servico.id]); assert.equal(detalhes.percentualComissao, "35.50");
+        await solicitar(`/barbeiros/${profissional.id}`, { metodo: "PUT", dados: { servicos: [], ativo: false } });
+        assert.deepEqual((await solicitar(`/barbeiros/${profissional.id}`)).servicos, []);
+        assert.equal((await solicitar(`/barbeiros/${profissional.id}/historico?limite=10`)).total, 0);
+    });
 });

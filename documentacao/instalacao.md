@@ -1,40 +1,106 @@
-# Instalação
+# Instalação e configuração
 
-Utilize Node.js 24 ou superior, npm, Git e MySQL 8 em execução. Na raiz do projeto, abra o PowerShell:
+## Pré-requisitos
+
+- Node.js 24 ou superior e npm.
+- MySQL 8.0.16 ou superior, com suporte a restrições CHECK.
+- Git.
+- Dois bancos separados: um para o projeto e outro para testes.
+
+Execute na raiz:
 
 ```powershell
 cd backend
 npm.cmd ci
-Copy-Item .env.exemplo .env
+if (!(Test-Path .env)) { Copy-Item .env.exemplo .env }
 ```
 
-Não substitua um `.env` existente ao copiar o exemplo. O arquivo é ignorado pelo Git.
+Não substitua um `.env` existente. Preencha valores reais apenas nesse arquivo, nunca no exemplo versionado. Variáveis fornecidas pelo sistema têm prioridade sobre o arquivo.
 
-| Variável | Padrão | Validação |
-| --- | --- | --- |
-| `PORTA` | `3000` | Inteiro de `1` a `65535` |
-| `BANCO_HOST` | `127.0.0.1` | Texto não vazio |
-| `BANCO_PORTA` | `3306` | Inteiro de `1` a `65535` |
-| `BANCO_NOME` | Obrigatório | Letras, números e sublinhado |
-| `BANCO_USUARIO` | Obrigatório | Texto não vazio |
-| `BANCO_SENHA` | Obrigatório | Texto não vazio, preservado sem remover espaços |
-| `BANCO_PERMITIR_CHAVE_LOCAL` | `false` | `true` ou `false`; `true` somente com host `127.0.0.1` ou `::1` |
-| `BANCO_CERTIFICADO_CA` | Opcional | Caminho do certificado CA confiável para conexão TLS |
-| `BANCO_TESTE_NOME` | Obrigatório em `test:banco` | Termina em `_teste`, diferente do banco principal |
+## Variáveis
 
-O servidor resolve o `.env` relativo à pasta `backend/`, mesmo quando iniciado por `node backend/src/servidor.js` a partir da raiz. Variáveis já definidas no sistema prevalecem. Sem o arquivo, todas as variáveis obrigatórias devem existir no sistema. Erros de leitura, configuração inválida ou falhas do MySQL impedem a inicialização.
+| Nome | Padrão ou exigência |
+| --- | --- |
+| `PORTA` | `3000`; inteiro entre 1 e 65535 |
+| `BANCO_HOST` | `127.0.0.1` |
+| `BANCO_PORTA` | `3306`; inteiro entre 1 e 65535 |
+| `BANCO_NOME` | Obrigatório; letras, números e sublinhado |
+| `BANCO_USUARIO` | Obrigatório |
+| `BANCO_SENHA` | Obrigatório, não vazio |
+| `BANCO_TESTE_NOME` | Obrigatório para integração; diferente do principal e terminado em `_teste` |
+| `BANCO_PERMITIR_CHAVE_LOCAL` | `false`; aceita `true` somente em `127.0.0.1` ou `::1` |
+| `BANCO_CERTIFICADO_CA` | Caminho do certificado CA confiável para TLS |
+| `JWT_CHAVE` | Obrigatório; ao menos 32 bytes; use uma chave aleatória |
+| `JWT_EXPIRACAO_SEGUNDOS` | `3600`; de 300 a 86400 |
+| `NODE_ENV` | `development`, `test` ou `production`; padrão `development` |
+| `ORIGENS_PERMITIDAS` | Origens completas separadas por vírgula, sem caminhos ou curingas |
+| `RECUPERACAO_WEBHOOK_URL` | Transporte HTTPS de recuperação; obrigatório em produção |
+| `RECUPERACAO_WEBHOOK_CHAVE` | Ao menos 32 caracteres quando o transporte for configurado |
+| `ADMIN_NOME`, `ADMIN_EMAIL`, `ADMIN_SENHA` | Apenas para o comando de criação do administrador |
 
-Preencha as credenciais localmente e siga [Banco de dados](banco-de-dados.md) para preparar os bancos. Depois, execute:
+Para gerar uma chave, execute localmente e copie o resultado para `JWT_CHAVE` no `.env`:
 
 ```powershell
-npm.cmd run test:banco
+node --input-type=module -e "import { randomBytes } from 'node:crypto'; console.log(randomBytes(48).toString('base64url'))"
+```
+
+Mantenha esse resultado privado. A chave local desta instalação já foi gerada sem versionar seu valor. Não a gere novamente sem intenção de invalidar as sessões.
+
+Coloque senhas entre aspas no `.env` se contiverem `#` ou espaços significativos. A aplicação não remove espaços de senhas.
+
+## Banco e execução
+
+Prepare os bancos e os privilégios conforme [Banco de dados](banco-de-dados.md). Na pasta `backend/`:
+
+```powershell
+npm.cmd run migrar
 npm.cmd run dev
 ```
 
-Use `npm.cmd start` para executar sem Nodemon e `npm.cmd test` para rodar os testes. Encerre com `Ctrl+C`.
+O servidor autentica no MySQL e verifica o histórico de migrações antes de abrir HTTP. Não executa migrações automaticamente. Para executar normalmente, use `npm.cmd start`. Encerre com `Ctrl+C`.
 
-Se a porta estiver ocupada, encerre a outra instância ou configure outra porta. Não é necessário alterar a política de execução do PowerShell: `npm.cmd` substitui `npm.ps1`.
+O `.env` é resolvido em `backend/`, mesmo quando o servidor é iniciado da raiz com `node backend/src/servidor.js`.
 
-`npm.cmd test` não acessa o MySQL. `npm.cmd run test:banco` é uma integração real e usa o banco separado com o mesmo usuário e senha. O front-end e as migrações ainda não foram iniciados.
+## Administrador da plataforma
 
-Preencha senhas apenas no `.env`. O `.env.exemplo` é versionado e deve permanecer sem credenciais. Coloque a senha entre aspas se contiver `#` ou espaços significativos.
+Não há cadastro público desse perfil. Informe temporariamente as variáveis `ADMIN_*` no `.env` ou no ambiente do terminal e execute:
+
+```powershell
+npm.cmd run criar:administrador
+```
+
+A senha precisa ter ao menos dez caracteres, letras e números e até 72 bytes. O e-mail deve ser exclusivo. Remova `ADMIN_SENHA` após criar a conta. O login utiliza a mesma rota de autenticação, mas o administrador gerencia empresas e assinaturas pelas rotas de plataforma.
+
+## Recuperação de senha
+
+Em desenvolvimento, a entrega fica em `backend/.dados/recuperacao/`, fora do Git. Leia o arquivo local para obter o token e chamar a rota de redefinição. A API nunca retorna esse token na solicitação de recuperação.
+
+Em produção, o webhook recebe `POST` com:
+
+```json
+{
+    "destinatario": "titular@exemplo.com",
+    "token": "<token_temporario>",
+    "validadeMinutos": 30
+}
+```
+
+O cabeçalho é `Authorization: Bearer <RECUPERACAO_WEBHOOK_CHAVE>`. O serviço configurado deve validar essa chave, entregar a mensagem ao titular e retornar HTTP 2xx. A chamada tem limite de dez segundos e não segue redirecionamentos. Uma falha de entrega é registrada sem dados privados; a resposta HTTP continua genérica para impedir enumeração de contas.
+
+## Produção
+
+Use `NODE_ENV=production`, transporte real de recuperação e HTTPS na publicação da API. Configure as origens exatas do front-end em `ORIGENS_PERMITIDAS`. Para MySQL fora dos endereços de loopback, configure o certificado CA: a inicialização rejeita conexão de rede sem TLS em produção.
+
+Os limites de requisição são mantidos na memória de um processo Node.js. A implementação atual deve ser operada como um único processo da API; várias réplicas exigiriam um armazenamento compartilhado desses limites.
+
+## Testes e problemas comuns
+
+Execute `npm.cmd run test:completo`. Os testes de integração precisam de um banco dedicado e criam seus próprios registros, removidos ao final. Não utilize dados importantes nesse banco.
+
+- Porta ocupada: encerre a instância conflitante ou altere `PORTA`.
+- Erro de conexão: confira serviço MySQL, usuário, senha, banco e permissões.
+- Autenticação RSA local: utilize a opção restrita a loopback descrita no documento do banco.
+- Migração incompleta: preserve o banco e siga o procedimento de recuperação documentado.
+- PowerShell bloqueando `npm.ps1`: utilize `npm.cmd`, sem alterar a política de execução.
+
+O front-end ainda não foi iniciado e não possui comando de execução.

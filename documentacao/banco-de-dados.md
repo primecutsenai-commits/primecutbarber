@@ -1,10 +1,10 @@
-# Banco de dados
+# Banco de dados e migrações
 
-A versão `0.2.0` configura Sequelize 6 com o driver MySQL2. O MySQL deve estar em execução e os bancos já devem existir. Não há modelos, tabelas de negócio, migrações ou persistência implementados nesta etapa.
+A versão 1.0.0 utiliza MySQL 8.0.16 ou superior, Sequelize 6 e MySQL2. As tabelas usam InnoDB, `utf8mb4`, integridade referencial e datas UTC com precisão de milissegundos.
 
-## Preparação local
+## Preparar os bancos
 
-Em uma conexão administrativa no MySQL Workbench ou no cliente MySQL, crie apenas os bancos que ainda não existirem:
+Em uma conexão administrativa do MySQL, crie os bancos que ainda não existirem:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS primecut
@@ -14,7 +14,7 @@ CREATE DATABASE IF NOT EXISTS primecut_teste
     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-Se já houver bancos e usuário próprios para o projeto, utilize-os no `.env`. Para criar um novo usuário local, substitua a senha ilustrativa abaixo antes de executar. Não execute o comando de criação se o usuário já existir:
+Utilize um usuário exclusivo da aplicação. Para criar um novo usuário local, substitua a senha ilustrativa antes de executar e não repita a criação de um usuário existente:
 
 ```sql
 CREATE USER 'primecut'@'127.0.0.1'
@@ -27,39 +27,77 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON primecut_teste.*
     TO 'primecut'@'127.0.0.1';
 ```
 
-Use uma conta exclusiva da aplicação, sem privilégios globais. Os privilégios administrativos necessários às futuras migrações serão tratados nessa funcionalidade.
+Esses privilégios atendem à execução da API. As migrações também precisam criar e alterar tabelas, índices e restrições. Execute-as com uma conta de manutenção autorizada para esses comandos nos bancos do projeto, sem conceder privilégios globais à conta da aplicação. O ambiente do terminal pode fornecer temporariamente as credenciais de manutenção, pois tem prioridade sobre o `.env`.
 
-Copie `backend/.env.exemplo` para `backend/.env` se o arquivo ainda não existir. Preencha host, porta, nomes e credenciais. O `.env` é ignorado pelo Git e sua senha não deve ser enviada pelo chat nem adicionada à documentação.
+Os testes de integração aplicam as migrações no banco separado quando necessário e precisam das permissões correspondentes nesse banco. Não forneça credenciais de produção aos testes.
 
-## Comportamento da conexão
+## Migrações versionadas
 
-- A autenticação ocorre antes de abrir a porta HTTP.
-- O pool tem no máximo cinco conexões por processo e libera conexões ociosas após dez segundos.
-- A conexão tem limite de cinco segundos; a aquisição no pool, dez segundos. Não há repetição automática de consulta.
-- A sessão usa UTC (`+00:00`) e codificação `utf8mb4`. As regras de fuso da barbearia serão implementadas no agendamento.
-- Consultas SQL e erros brutos do driver não são enviados ao console ou à API.
-- A inicialização não cria nem altera bancos ou tabelas. Não há uso de `sequelize.sync`.
-
-## Autenticação e TLS
-
-MySQL2 recente bloqueia a busca automática de chave RSA em conexões sem TLS. Isso pode gerar `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED` na primeira autenticação com `caching_sha2_password`.
-
-Para um servidor com TLS, configure `BANCO_CERTIFICADO_CA` com o caminho absoluto do certificado CA obtido de uma fonte confiável. A verificação do certificado permanece habilitada.
-
-Somente para o serviço local confiável, configure `BANCO_HOST=127.0.0.1` ou `::1` e `BANCO_PERMITIR_CHAVE_LOCAL=true` no `.env`. Essa opção autoriza buscar a chave RSA usada para proteger a senha na autenticação; não cifra todo o tráfego SQL. Por padrão ela está desabilitada e a aplicação rejeita sua ativação para outros hosts. Para conexões de rede, use TLS.
-
-Essa configuração segue as [instruções oficiais de autenticação do MySQL2](https://sidorares.github.io/node-mysql2/docs/documentation/authentication-switch).
-
-## Integração
-
-A partir de `backend/`:
+Na pasta `backend/`:
 
 ```powershell
-npm.cmd run test:banco
+npm.cmd run migrar
+npm.cmd run migrar:teste
 ```
 
-O comando exige `BANCO_TESTE_NOME` diferente do banco principal e terminado em `_teste`. Autentica no MySQL, inicia a API em uma porta temporária, verifica `SELECT DATABASE(), 1` e consulta a rota de saúde HTTP, sem modificar dados. Ao terminar, encerra HTTP e as conexões MySQL. Se as credenciais ou o banco não estiverem disponíveis, o teste falha explicitamente.
+| Migração | Alteração |
+| --- | --- |
+| `001-estrutura-inicial` | Entidades, índices, vínculos entre empresas, restrições e planos iniciais |
+| `002-estornos-financeiros` | Estornos de pagamentos e cancelamentos de despesas |
+| `003-precisao-datas` | Datas com precisão de milissegundos |
 
-`npm.cmd test` executa os testes locais sem acessar MySQL. Os testes de inicialização simulam somente a resposta da autenticação; não substituem o comando de integração real.
+A tabela `migracoes` registra o nome, o estado e a data de conclusão. Um bloqueio `GET_LOCK` mantido em conexão dedicada impede executores concorrentes. Repetir o comando com o histórico concluído não repete as alterações.
 
-Os modelos deverão garantir isolamento por barbearia, integridade referencial e valores monetários em DECIMAL. Os testes que precisarem de persistência utilizarão um banco separado, nunca produção.
+O MySQL faz commit implícito em operações DDL. Por isso, uma execução interrompida permanece `em_andamento`, em vez de indicar sucesso ou tentar desfazer alterações automaticamente. Se isso acontecer:
+
+1. Preserve uma cópia do banco e examine o erro, os privilégios e as alterações já aplicadas.
+2. Compare a estrutura com o arquivo da migração.
+3. Restaure uma cópia anterior ou conclua explicitamente a alteração faltante, com uma conta de manutenção.
+4. Atualize o histórico somente depois de confirmar que toda a migração foi aplicada.
+
+Não apague marcadores ou tabelas para tentar corrigir produção. Não há comando automático de reversão exposto. As funções de reversão presentes nos arquivos removem estrutura e podem perder dados; destinam-se a manutenção controlada de bancos isolados.
+
+A API não usa `sequelize.sync` e não altera o esquema na inicialização. Ela recusa iniciar com migrações ausentes, incompletas ou incompatíveis com a versão.
+
+## Entidades
+
+| Tabela | Finalidade |
+| --- | --- |
+| `barbearias` | Identificação, slug, contatos, fuso, personalização e ativação |
+| `usuarios` | Conta, hash da senha, perfil e versão das sessões |
+| `barbeiros` | Profissional, conta opcional, especialidades e percentual de comissão |
+| `clientes` | Contatos, observações e ativação |
+| `servicos` | Catálogo, preço, duração e ativação |
+| `barbeiros_servicos` | Habilitação de profissionais por serviço |
+| `horarios_funcionamento` | Períodos semanais da empresa |
+| `horarios_profissionais` | Períodos semanais de cada profissional |
+| `bloqueios_agenda` | Pausas, folgas e indisponibilidades datadas |
+| `agendamentos` | Cliente, profissional, intervalo, estado e totais históricos |
+| `agendamentos_servicos` | Nome, preço e duração copiados na reserva |
+| `pagamentos` | Recebimentos, chave de idempotência e eventual estorno |
+| `despesas` | Saídas de caixa e eventual cancelamento |
+| `comissoes` | Comissão única por atendimento e data do repasse |
+| `planos` | Mensalidade, limite, funcionalidades e dias de teste |
+| `assinaturas` | Plano, período e estado da assinatura da empresa |
+| `recuperacoes_senha` | Hash de token temporário, expiração e consumo |
+| `migracoes` | Histórico técnico do esquema |
+
+## Integridade
+
+Valores monetários usam DECIMAL(12,2), e percentuais usam DECIMAL(5,2). A aplicação calcula em centavos; o arredondamento da comissão utiliza inteiros. Restrições CHECK rejeitam valores negativos, percentuais inválidos e períodos inconsistentes.
+
+E-mails de usuários e slugs são exclusivos na plataforma. Telefones de clientes são exclusivos dentro da barbearia. Vínculos compostos com `barbeariaId` impedem relacionar registros de empresas diferentes. Exclusões físicas de registros referenciados são restringidas; a API desativa cadastros para preservar o histórico.
+
+## Conexão e TLS
+
+Uma instância Sequelize por processo administra até cinco conexões. O tempo de conexão é de cinco segundos, a aquisição no pool é de dez segundos e conexões ociosas são liberadas após dez segundos.
+
+Para TLS, informe em `BANCO_CERTIFICADO_CA` o caminho absoluto de um certificado CA confiável. A verificação do certificado permanece habilitada.
+
+Para MySQL local confiável em `127.0.0.1` ou `::1`, a opção explícita `BANCO_PERMITIR_CHAVE_LOCAL=true` permite recuperar a chave RSA na autenticação inicial. Ela é desabilitada por padrão e rejeitada para outros hosts. Não cifra todo o tráfego SQL. Em produção, conexões de rede exigem TLS.
+
+Veja as [instruções de autenticação do MySQL2](https://sidorares.github.io/node-mysql2/docs/documentation/authentication-switch).
+
+## Testes de integração
+
+`npm.cmd run test:banco` exige um banco diferente do principal e terminado em `_teste`. Os testes executam migrações, criam registros temporários, exercitam os endpoints e removem esses registros. Não são apenas consultas de leitura. O comando nunca deve apontar para produção ou para um banco com dados importantes.

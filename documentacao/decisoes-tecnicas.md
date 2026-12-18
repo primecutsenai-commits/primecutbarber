@@ -1,19 +1,45 @@
 # Decisões técnicas
 
-- JavaScript com ES Modules e extensões `.js` nos imports locais. Código e documentação em português brasileiro.
-- Node.js 24 como requisito inicial, alinhado ao ambiente de desenvolvimento utilizado.
-- Express para a API, Dotenv para o ambiente e Nodemon apenas em desenvolvimento. A versão `0.2.0` adiciona somente Sequelize e MySQL2, previstos no `AGENTS.md`.
-- Nodemon fixado em `3.1.11`, versão indicada pelo relatório do npm para evitar os avisos de segurança da dependência transitiva minimatch presente em `3.1.14`. A versão é registrada no manifesto e no arquivo de lock; atualizações futuras deverão repetir a auditoria e os testes.
-- `node:test`, `node:assert` e `fetch` nativo permitem testar sem bibliotecas adicionais.
-- Aplicativo separado do servidor para testar HTTP com porta temporária e encerrar a escuta ao final.
-- Configurações HTTP e MySQL validadas antes de iniciar HTTP. O `.env` pode ser dispensado quando o sistema fornece todas as variáveis obrigatórias; não sobrescreve variáveis do sistema.
-- Respostas de erro em JSON e limite inicial de 16 KB para leitura de JSON.
-- Sequelize 6, versão estável documentada, com MySQL2 e uma instância por processo. UTC na sessão e `utf8mb4` para os dados. Nenhuma sincronização automática de esquema.
-- Override restrito de `uuid` para `11.1.1` dentro do Sequelize: corrige o aviso [GHSA-w5hq-g745-h8pq](https://github.com/advisories/GHSA-w5hq-g745-h8pq) sem rebaixar o Sequelize para uma versão antiga. Um teste local verifica geração UUIDV1 e UUIDV4, os caminhos utilizados pelo Sequelize. Essa exceção deverá ser revista ao atualizar a biblioteca.
-- Testes locais independentes do serviço MySQL; teste real de integração em comando separado, exigindo banco diferente do principal com sufixo `_teste`.
-- TLS configurável com certificado CA confiável e verificação habilitada. A recuperação de chave RSA é desabilitada por padrão; uma opção explícita de desenvolvimento é aceita somente para endereços de loopback `127.0.0.1` e `::1`, conforme a mudança de autenticação do MySQL2. A configuração local validada usa essa opção.
-- Modelos, migrações, autenticação e front-end serão implementados nas próximas funcionalidades.
+## Organização e dependências
 
-Referências oficiais consultadas: [Express](https://expressjs.com/en/starter/installing/), [Dotenv](https://github.com/motdotla/dotenv#readme) e [Nodemon](https://github.com/remy/nodemon#readme).
+O projeto usa JavaScript com ES Modules, imports locais com extensão .js e nomes em português. Node.js 24 é o requisito de execução. A arquitetura é um monólito modular com modelos, controladores, rotas e serviços simples.
 
-Conexão: [Sequelize 6](https://sequelize.org/docs/v6/getting-started/), [pool de conexões](https://sequelize.org/docs/v6/other-topics/connection-pool/) e [MySQL2](https://sidorares.github.io/node-mysql2/docs).
+As dependências diretas são apenas as previstas: Express, Sequelize, MySQL2, Dotenv, Jsonwebtoken e Bcrypt; Nodemon é usado somente em desenvolvimento. Testes, validação, datas e HTTP de saída usam recursos nativos do Node.js, sem adicionar frameworks de validação ou testes.
+
+Os modelos são definidos antes dos relacionamentos. A tabela intermediária de serviços dos profissionais e as cópias de itens dos agendamentos têm responsabilidades diferentes: habilitação atual e preservação histórica.
+
+## Banco e concorrência
+
+- Uma instância Sequelize por processo, pool de até cinco conexões e sessão UTC.
+- Migrações independentes dos modelos, com histórico e bloqueio dedicado no MySQL.
+- DDL parcial permanece marcado como incompleto; não há sincronização ou reversão automática.
+- Chaves compostas reforçam o isolamento entre empresas no banco.
+- Alterações bloqueiam a linha da empresa antes de consultar disponibilidade ou saldo. A serialização por barbearia é uma escolha explícita de simplicidade e integridade.
+- Dinheiro é armazenado em DECIMAL e calculado em centavos. A comissão usa inteiros para evitar imprecisão no produto entre valor e percentual.
+- Datas usam milissegundos para que reenvios idempotentes preservem os mesmos valores.
+
+## Segurança
+
+JWT usa HS256, emissor e público fixos e expiração configurável. A conta e sua versão de sessão são verificadas no banco em cada chamada. Senhas usam Bcrypt com custo 12 e limite de 72 bytes. Não há senhas padrão.
+
+Tokens de recuperação e de gestão pública têm 32 bytes aleatórios. O banco mantém apenas SHA-256. Recuperação expira em trinta minutos e é consumida sob bloqueio da conta.
+
+O transporte de recuperação é substituível: caixa local ignorada pelo Git em desenvolvimento e webhook HTTPS autenticado em produção. Esse contrato permite conectar um serviço de entrega sem introduzir uma dependência de e-mail no projeto. Nenhum serviço externo de e-mail foi configurado ou mensagem real enviada nos testes.
+
+CORS utiliza origens exatas. O corpo JSON tem limite de 16 KB, mensagens não expõem SQL ou detalhes do driver e consultas usam Sequelize ou parâmetros. Limites de requisição ficam em memória, adequados a um único processo; várias réplicas exigiriam armazenamento compartilhado.
+
+TLS mantém verificação de certificado. A recuperação automática de chave RSA é opcional e aceita somente em loopback; conexões MySQL de rede exigem TLS em produção.
+
+## Compatibilidade
+
+Nodemon está fixado em 3.1.11 após a auditoria inicial da cadeia minimatch. O override de uuid para 11.1.1 dentro do Sequelize corrige o aviso [GHSA-w5hq-g745-h8pq](https://github.com/advisories/GHSA-w5hq-g745-h8pq) e possui teste de compatibilidade com UUIDV1 e UUIDV4. Essas escolhas devem ser reavaliadas ao atualizar as bibliotecas.
+
+O arquivo de lock registra as versões instaladas. A auditoria final da versão 1.0.0 não reportou vulnerabilidades; atualizações futuras precisam repetir testes e auditoria.
+
+## Testes e limites de escopo
+
+Testes locais não dependem de MySQL. Integração roda em banco explicitamente separado, cria dados temporários e cobre HTTP real, integridade, concorrência, finanças e permissões.
+
+Fotos e logotipos são URLs HTTPS. Não há upload ou serviço de arquivos. Não há cobrança recorrente, gateway, front-end ou publicação nesta etapa.
+
+Referências: [Sequelize 6](https://sequelize.org/docs/v6/getting-started/), [transações](https://sequelize.org/docs/v6/other-topics/transactions/), [MySQL2](https://sidorares.github.io/node-mysql2/docs/documentation/authentication-switch), [JWT](https://github.com/auth0/node-jsonwebtoken) e [Bcrypt](https://github.com/kelektiv/node.bcrypt.js).

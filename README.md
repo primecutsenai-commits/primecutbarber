@@ -1,89 +1,76 @@
 # PrimeCut
 
-Plataforma SaaS de gerenciamento de barbearias e agendamento online. O projeto combina um produto comercial com código didático em português brasileiro.
+Plataforma SaaS de gerenciamento e agendamento para barbearias, desenvolvida em JavaScript com código em português brasileiro.
 
-## Estado atual
+## Versão 1.0.0 — back-end
 
-A versão `0.2.0` adiciona a configuração de Sequelize e MySQL2. A API só começa a escutar após autenticar no MySQL. A conexão real foi validada no ambiente local, com 19 testes locais e 1 teste de integração passando.
+A API oferece cadastro de empresas e usuários, autenticação JWT, permissões, clientes, profissionais, serviços, agenda privada e pública, financeiro, comissões, dashboard, planos e assinaturas. Os dados de cada barbearia são isolados nas consultas e nos relacionamentos do banco.
 
-Modelos, migrações, autenticação e funcionalidades de negócio ainda não foram implementados.
+O front-end será desenvolvido em uma etapa posterior, com HTML, CSS e JavaScript puro.
 
-## Planejamento
+## Tecnologias
 
-1. **Back-end:** API REST, MySQL e Sequelize, autenticação e isolamento por barbearia, cadastros, disponibilidade, agendamentos, financeiro, dashboard e assinaturas. Cada funcionalidade terá testes e documentação.
-2. **Front-end:** após concluir, testar e documentar o back-end, criar a landing page, o painel administrativo e o agendamento público com HTML, CSS e JavaScript puro.
+Node.js 24 ou superior, Express, Sequelize 6, MySQL 8.0.16 ou superior, MySQL2, Dotenv, JWT, Bcrypt e Nodemon em desenvolvimento. O projeto usa ES Modules. Os testes usam ferramentas nativas do Node.js.
 
-## Tecnologias e pré-requisitos
-
-- Node.js 24 ou superior e npm.
-- Git para versionamento.
-- Express para HTTP, Dotenv para configuração e Nodemon para desenvolvimento.
-- MySQL 8, Sequelize 6 e MySQL2 para conexão com o banco.
-- ES Modules e testes nativos com `node:test` e `node:assert`.
-
-## Instalação e execução
+## Executar localmente
 
 No PowerShell, a partir da raiz:
 
 ```powershell
 cd backend
 npm.cmd ci
-Copy-Item .env.exemplo .env
+if (!(Test-Path .env)) { Copy-Item .env.exemplo .env }
 ```
 
-Copie o exemplo apenas se ainda não tiver um `.env`. Preencha `BANCO_NOME`, `BANCO_USUARIO` e `BANCO_SENHA` antes de iniciar. `BANCO_HOST` tem padrão `127.0.0.1`; `BANCO_PORTA`, `3306`. Veja [como preparar o MySQL](documentacao/banco-de-dados.md).
+Preencha as credenciais MySQL e a chave JWT no `backend/.env`, mantendo o arquivo fora do Git. Crie previamente os bancos principal e de testes. Consulte [Instalação](documentacao/instalacao.md) para os campos obrigatórios e [Banco de dados](documentacao/banco-de-dados.md) para permissões e migrações.
 
-Edite `PORTA` para trocar a porta HTTP padrão `3000`. Ambas as portas devem ser inteiros entre `1` e `65535`. Variáveis fornecidas pelo sistema têm prioridade sobre o `.env`; senhas são preservadas sem remoção de espaços.
-
-Para o MySQL local confiável em `127.0.0.1` ou `::1`, pode ser necessário definir `BANCO_PERMITIR_CHAVE_LOCAL=true` no `.env`, permitindo a autenticação RSA da primeira conexão. A opção é desabilitada no exemplo e rejeitada para outros hosts. Para TLS, configure `BANCO_CERTIFICADO_CA` com o caminho do certificado CA confiável. Veja os detalhes na documentação de banco.
-
-Depois de configurar o banco:
+Depois de configurar:
 
 ```powershell
+npm.cmd run migrar
 npm.cmd run dev
 ```
 
-O uso de `npm.cmd` evita o bloqueio de `npm.ps1` em instalações do Windows. Em outros sistemas, use `npm` e copie o arquivo com o comando equivalente.
+Para executar sem Nodemon, use `npm.cmd start`. Para encerrar, pressione `Ctrl+C`: o servidor termina as requisições e libera as conexões MySQL.
 
-Para executar sem reinício automático:
+O uso de `npm.cmd` evita o bloqueio de `npm.ps1` no Windows. Em outros sistemas, utilize `npm` e o comando equivalente para copiar o exemplo.
 
-```powershell
-npm.cmd start
-```
+## Verificar a API
 
-Encerre o servidor com `Ctrl+C`; as conexões MySQL são liberadas após o encerramento HTTP. O `.env` pode ser dispensado quando todas as variáveis obrigatórias forem fornecidas pelo sistema. Nunca versione credenciais.
-
-## Verificação e testes
-
-Com o servidor em execução, em outro terminal:
+Com o servidor aberto, em outro terminal:
 
 ```powershell
 Invoke-RestMethod http://localhost:3000/api/v1/saude
 ```
 
-Resposta HTTP `200`:
+A resposta esperada é HTTP `200`:
 
 ```json
-{
-    "mensagem": "API PrimeCut em funcionamento."
-}
+{ "mensagem": "API PrimeCut em funcionamento." }
 ```
 
-A partir de `backend/`, execute os testes automatizados:
+O catálogo inicial de planos está disponível em `GET /api/v1/planos`. O cadastro da primeira barbearia utiliza `POST /api/v1/autenticacao/cadastro`. Os exemplos e o catálogo completo estão em [API](documentacao/api.md).
+
+Não existe uma senha administrativa padrão. Para criar o administrador da plataforma, configure temporariamente `ADMIN_NOME`, `ADMIN_EMAIL` e `ADMIN_SENHA` no ambiente local e execute `npm.cmd run criar:administrador`. Remova a senha do ambiente após utilizar o comando.
+
+## Testes
+
+Com `BANCO_TESTE_NOME` configurado para um banco separado terminado em `_teste`:
 
 ```powershell
-npm.cmd test
+npm.cmd run test:completo
 ```
 
-Os testes HTTP utilizam uma porta temporária local, sem depender de um servidor iniciado manualmente e sem acessar banco de dados.
+Comandos individuais:
 
-Para verificar a conexão real, configure também `BANCO_TESTE_NOME` com um banco diferente do principal e cujo nome termine em `_teste`:
+| Comando | Finalidade |
+| --- | --- |
+| `npm.cmd run verificar` | Verificar a sintaxe dos arquivos JavaScript |
+| `npm.cmd test` | Testes locais, sem acessar MySQL |
+| `npm.cmd run test:banco` | Migrações e testes de integração no banco separado |
+| `npm.cmd run migrar:teste` | Aplicar somente as migrações no banco separado |
 
-```powershell
-npm.cmd run test:banco
-```
-
-Esse comando autentica e executa somente uma consulta `SELECT`. Ele falha quando não há configuração ou conexão válida, sem simular sucesso. Os dois bancos devem existir previamente; a API não cria ou altera tabelas automaticamente.
+A verificação final da versão passou com 28 testes locais, 48 testes de integração e 57 arquivos JavaScript com sintaxe válida. A auditoria npm não reportou vulnerabilidades naquele momento. Os testes de integração criam e removem seus próprios dados no banco de testes; nunca devem apontar para produção.
 
 ## Estrutura
 
@@ -91,34 +78,40 @@ Esse comando autentica e executa somente uma consulta `SELECT`. Ele falha quando
 primecut/
 ├── AGENTS.md
 ├── backend/
+│   ├── migracoes/
 │   ├── src/
+│   │   ├── comandos/
 │   │   ├── configuracoes/
-│   │   │   ├── ambiente.js
-│   │   │   └── banco.js
-│   │   ├── rotas/saude.js
-│   │   ├── servicos/inicializacao.js
+│   │   ├── controladores/
+│   │   ├── intermediarios/
+│   │   ├── modelos/
+│   │   ├── rotas/
+│   │   ├── servicos/
+│   │   ├── utilitarios/
 │   │   ├── aplicativo.js
 │   │   └── servidor.js
 │   ├── testes/
 │   ├── .env.exemplo
 │   ├── package.json
 │   └── package-lock.json
-├── documentacao/
-├── .gitattributes
-├── .gitignore
-└── README.md
+└── documentacao/
 ```
-
-O front-end ainda não possui arquivos nem comando de execução. As pastas das próximas funcionalidades serão criadas quando necessárias.
 
 ## Documentação
 
-- [Instalação](documentacao/instalacao.md)
+- [Instalação e ambiente](documentacao/instalacao.md)
+- [Catálogo da API e exemplos](documentacao/api.md)
 - [Arquitetura](documentacao/arquitetura.md)
-- [API](documentacao/api.md)
-- [Banco de dados](documentacao/banco-de-dados.md)
-- [Regras de negócio](documentacao/regras-de-negocio.md)
+- [Banco e migrações](documentacao/banco-de-dados.md)
+- [Regras de negócio e permissões](documentacao/regras-de-negocio.md)
 - [Decisões técnicas](documentacao/decisoes-tecnicas.md)
 - [Progresso](documentacao/progresso.md)
+- [Etapas e validações](documentacao/etapas-backend.md)
 
-O versionamento começa localmente na branch `main`. A criação do repositório remoto e o envio ao GitHub estão pendentes.
+## Operação
+
+A recuperação de senha grava uma entrega local em `backend/.dados/recuperacao/` durante desenvolvimento. Em produção, é obrigatório configurar um transporte HTTPS que entregue o token ao titular. MySQL de rede exige TLS em produção. A publicação também requer domínio, HTTPS e origens CORS apropriadas.
+
+Pagamentos e assinaturas são registros administrativos: não há gateway externo ou cobrança recorrente automática. Fotos e logotipos são URLs HTTPS; não há armazenamento de arquivos enviado pela API.
+
+O repositório está na branch `main`. Não há remoto GitHub configurado nem publicação da aplicação.

@@ -114,4 +114,4 @@ A recuperação de senha grava uma entrega local em `backend/.dados/recuperacao/
 
 Pagamentos e assinaturas são registros administrativos: não há gateway externo ou cobrança recorrente automática. Fotos e logotipos são URLs HTTPS; não há armazenamento de arquivos enviado pela API.
 
-O repositório está na branch `main`. Não há remoto GitHub configurado nem publicação da aplicação.
+O repositório está na branch `main`, com o remoto `origin` configurado para [primecutsenai-commits/primecutbarber](https://github.com/primecutsenai-commits/primecutbarber). Os próximos commits deste projeto utilizam o e-mail `primecutsenai@gmail.com`. Não há implantação da aplicação.

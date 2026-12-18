@@ -39,7 +39,7 @@ As funcionalidades foram desenvolvidas e registradas por etapas. O histórico de
 
 1. Desenvolver o front-end em HTML, CSS e JavaScript puro, conforme o AGENTS.md.
 2. Configurar domínio, HTTPS, origens e transporte real de recuperação quando houver publicação.
-3. Criar/configurar o remoto GitHub e enviar os commits quando houver um repositório de destino.
+3. Manter os commits sincronizados com o remoto `origin`: `https://github.com/primecutsenai-commits/primecutbarber.git`.
 4. Avaliar gateway ou cobrança recorrente apenas se forem solicitados posteriormente.
 
 Nenhum front-end ou gateway foi implementado nesta etapa. As credenciais locais e a caixa de recuperação permanecem fora do Git.

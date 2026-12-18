@@ -29,3 +29,11 @@ O teste de integração exercita cadastro, busca, edição, desativação e hist
 `painel/disponibilidade.html` e `js/disponibilidade.js` permitem consultar e substituir a semana da empresa ou de um profissional, com múltiplos períodos por dia e intervalos entre eles. A gestão cria bloqueios por período e folgas de dia inteiro e pode removê-los. Os horários são convertidos para UTC usando o fuso da empresa por `js/datas.js`, que rejeita datas impossíveis e horas inexistentes ou repetidas.
 
 A integração verifica expediente, horários individuais, restrição ao expediente e vagas antes e depois de remover um bloqueio. Os testes locais verificam fusos e transições de horário de verão, além dos limites de semanas e meses do calendário.
+
+## Agenda e agendamentos
+
+`painel/agenda.html` oferece calendário diário, semanal e mensal; `painel/agendamentos.html` apresenta listagem paginada por período, profissional e situação. `js/agenda.js` reúne essas consultas e os detalhes de cada reserva. Ações são apresentadas conforme perfil, status e horário; a API continua validando todas as transições.
+
+`js/reserva-manual.js` permite pesquisar um cliente, escolher serviços, profissional e data e consultar vagas. Mudanças nesses campos invalidam a seleção anterior. Totais e duração vêm da API. O mesmo formulário reagenda utilizando a consulta específica que preserva os itens históricos.
+
+Os testes cobrem concorrência pela mesma vaga, formato das relações usadas pelas tabelas, orçamento histórico, liberação de horário, confirmação, bloqueio de início futuro, cancelamento, início e conclusão. A passagem do tempo é simulada somente nos registros do banco de testes. O gráfico de dashboard agora oferece links para abrir os detalhes das reservas.

@@ -1,5 +1,5 @@
 import { solicitar } from "./api.js";
-import { elemento, dataLocal, dataFormatada, moeda, selo, mostrarMensagem } from "./interface.js";
+import { elemento, dataLocal, dataFormatada, moeda, selo, mostrarMensagem, link } from "./interface.js";
 import { iniciarPainel, cartao, indicador, tabela, filtrosPeriodo, validarPeriodo, aoEnviar } from "./componentes.js";
 import { graficoFaturamento } from "./graficos.js";
 
@@ -26,7 +26,7 @@ if (contexto) {
         const grade = elemento("div", "grade-painel espaco-acima"); const nomes = new Map(dados.agenda.desempenhoProfissionais.map((item) => [item.barbeiroId, item.nome]));
         for (const [titulo, registros] of [["Agenda de hoje · até 100 reservas", dados.agendamentosDia], ["Próximos atendimentos · até 10 reservas", dados.proximosAgendamentos]]) {
             const secao = cartao(titulo); const lista = elemento("div");
-            tabela(lista, ["Agendamento", "Horário", "Profissional", "Situação"], registros.map((item) => [`#${item.id}`, dataFormatada(item.inicio, barbearia.fusoHorario), nomes.get(item.barbeiroId) ?? `#${item.barbeiroId}`, selo(item.status)]), "Nenhum agendamento para exibir.");
+            tabela(lista, ["Agendamento", "Horário", "Profissional", "Situação"], registros.map((item) => [link(`#${item.id}`, `/painel/agendamentos.html?id=${item.id}`, "link-texto"), dataFormatada(item.inicio, barbearia.fusoHorario), nomes.get(item.barbeiroId) ?? `#${item.barbeiroId}`, selo(item.status)]), "Nenhum agendamento para exibir.");
             secao.append(lista); grade.append(secao);
         }
         const servicos = cartao("Serviços mais realizados"); const listaServicos = elemento("div");

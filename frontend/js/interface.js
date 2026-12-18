@@ -50,10 +50,10 @@ export function estadoVazio(alvo, titulo, descricao, simbolo = "agenda") {
 }
 export function carregando(alvo, texto = "Carregando…") { alvo.replaceChildren(elemento("p", "carregando", texto)); }
 export async function executarBotao(botao, acao, mensagem) {
-    const texto = botao.textContent;
+    const conteudo = [...botao.childNodes];
     botao.disabled = true; botao.textContent = "Aguarde…";
     try { return await acao(); } catch (erro) { if (mensagem) mostrarMensagem(mensagem, erro.message); else throw erro; }
-    finally { botao.disabled = false; botao.textContent = texto; }
+    finally { botao.disabled = false; botao.replaceChildren(...conteudo); }
 }
 
 export function prepararDialogo(dialogo) {

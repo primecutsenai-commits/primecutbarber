@@ -6,6 +6,8 @@ export const gestao = ["proprietario", "gerente"];
 export const atendimento = ["proprietario", "gerente", "recepcionista"];
 const paginas = [
     ["index", "Dashboard", "painel", equipe],
+    ["agenda", "Agenda", "agenda", equipe],
+    ["agendamentos", "Agendamentos", "relogio", equipe],
     ["clientes", "Clientes", "pessoas", atendimento],
     ["servicos", "Serviços", "tesoura", equipe],
     ["barbeiros", "Profissionais", "pessoas", equipe],

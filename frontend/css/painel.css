@@ -50,6 +50,19 @@ td .botao { margin: 3px; }
 .espaco-acima { margin-top: 24px; }
 .nota { font-size: 12px; color: var(--cor-texto-secundario); }
 .editor-horarios { border: 0; margin: 0; padding: 0; }
+.campos-reserva { border: 0; padding: 0; margin: 0; display: grid; gap: 18px; min-width: 0; }
+.calendario-rolagem { overflow-x: auto; }
+.calendario { display: grid; gap: 10px; }
+.calendario-semana, .calendario-mes { grid-template-columns: repeat(7, minmax(130px, 1fr)); min-width: 980px; }
+.calendario-dia { grid-template-columns: 1fr; }
+.dia-calendario { border: 1px solid var(--cor-borda); border-radius: 10px; padding: 12px; min-height: 130px; }
+.dia-calendario h3 { font-size: 12px; margin-bottom: 16px; color: var(--cor-texto-secundario); }
+.dia-atual { border-color: var(--cor-primaria); background: #fdfbf6; }
+.reserva-calendario { display: grid; gap: 6px; text-align: left; width: 100%; margin-bottom: 8px; padding: 10px; color: var(--cor-texto); background: #eff3e9; border: 1px solid #d9e0d0; border-left: 3px solid #78935a; border-radius: 7px; font-size: 11px; }
+.reserva-calendario strong, .reserva-calendario span { overflow-wrap: anywhere; }
+.reserva-pendente { background: #fbf3e2; border-left-color: #b78b3b; }
+.reserva-cancelado, .reserva-nao_compareceu { background: #faefeb; border-left-color: #bb746a; }
+.reserva-em_atendimento { background: #edf1f9; border-left-color: #6488bf; }
 .lista-horarios { display: grid; gap: 14px; }
 .linha-horario { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 12px; align-items: end; padding: 14px; border: 1px solid var(--cor-borda); border-radius: 10px; }
 @media (max-width: 650px) { .linha-horario { grid-template-columns: 1fr 1fr; } }

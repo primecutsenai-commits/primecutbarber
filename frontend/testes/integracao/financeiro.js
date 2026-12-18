@@ -71,4 +71,12 @@ describe("financeiro do painel com reenvio seguro e histórico real", () => {
         assert.equal(repasse.pagaEm, repetido.pagaEm);
         const resumo = await solicitar("/financeiro"); assert.equal(resumo.comissoesPagas, "50.00"); assert.equal(resumo.lucroOperacional, "30.00");
     });
+
+    test("relatórios conciliam caixa, serviços e desempenho no período", async () => {
+        const dados = await solicitar("/relatorios");
+        assert.equal(dados.financeiro.receitasLiquidas, "100.00"); assert.equal(dados.financeiro.lucroOperacional, "30.00");
+        assert.equal(dados.agenda.atendimentosConcluidos, 1);
+        assert.equal(dados.agenda.servicosMaisRealizados[0].quantidade, 1);
+        assert.equal(dados.agenda.desempenhoProfissionais.find((item) => item.barbeiroId === profissional.id).concluidos, 1);
+    });
 });

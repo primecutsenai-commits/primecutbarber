@@ -53,6 +53,7 @@ As funcionalidades foram desenvolvidas e registradas por etapas. O histórico de
 | Agenda diária, semanal e mensal; reservas e transições | Implementado; integração testada |
 | Recebimentos, estornos, despesas, caixa e faturamento | Implementado; integração testada |
 | Comissões por período, profissional e registro de repasse | Implementado; integração testada |
+| Relatórios, gráfico nativo e exportação CSV | Implementado; integração e exportação testadas |
 | Demais módulos de gestão e página pública de agendamento | Em desenvolvimento |
 | Comparação com Figma e revisão visual completa em celular | Pendente |
 

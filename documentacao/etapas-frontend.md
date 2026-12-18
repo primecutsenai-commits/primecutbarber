@@ -47,3 +47,7 @@ Os testes cobrem concorrência pela mesma vaga, formato das relações usadas pe
 ## Comissões
 
 `painel/comissoes.html` e `js/comissoes.js` filtram comissões por período, profissional e situação. O barbeiro consulta somente as suas; a gestão pode registrar repasses já realizados. A confirmação explica que não há transferência de dinheiro. A integração verifica comissão histórica, repasse idempotente e seu efeito no lucro operacional.
+
+## Relatórios
+
+`painel/relatorios.html` e `js/relatorios.js` consultam caixa e agenda por período, exibem serviços e desempenho dos profissionais e geram três exportações CSV. O acesso exige gestão e o recurso de relatórios do plano. `js/exportacao.js` preserva acentos e aspas e impede interpretação de campos como fórmulas. Testes cobrem essa proteção e conciliação dos indicadores com a API real.

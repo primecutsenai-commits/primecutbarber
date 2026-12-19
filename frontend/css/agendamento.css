@@ -1,0 +1,12 @@
+.cabecalho-publico { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 960px; margin: auto; padding: 24px 20px; }
+.cabecalho-publico > span, .rodape-publico { color: var(--cor-texto-secundario); font-size: 12px; }
+.pagina-agendamento { max-width: 800px; margin: auto; padding: 16px 20px 50px; }
+.pagina-agendamento > div { margin-bottom: 24px; }
+.apresentacao-barbearia { padding-block: 18px; }
+.apresentacao-barbearia h1 { font-size: clamp(30px, 7vw, 44px); letter-spacing: -1px; }
+.logotipo-barbearia { width: 84px; height: 84px; object-fit: contain; border-radius: 14px; margin-bottom: 20px; }
+.pagina-agendamento .botao-primario { background: var(--cor-publica, var(--cor-primaria)); border-color: var(--cor-publica, var(--cor-primaria)); color: var(--texto-publico, #fff); }
+.pagina-agendamento .grupo-checkbox { max-height: 360px; }
+.resumo-reserva { border-left: 3px solid var(--cor-publica, var(--cor-primaria)); padding: 16px; background: var(--cor-fundo); border-radius: 8px; overflow-wrap: anywhere; }
+.rodape-publico { padding: 25px 20px; text-align: center; border-top: 1px solid var(--cor-borda); }
+@media (max-width: 450px) { .pagina-agendamento { padding-inline: 14px; } .cabecalho-publico { padding-inline: 14px; } .cabecalho-publico > span { max-width: 100px; text-align: right; } }

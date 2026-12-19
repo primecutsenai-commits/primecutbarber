@@ -1,5 +1,5 @@
 import { solicitar } from "./api.js";
-import { elemento, mostrarMensagem, confirmar, nomesPerfis, carregando } from "./interface.js";
+import { elemento, mostrarMensagem, confirmar, nomesPerfis, carregando, link } from "./interface.js";
 import { validarNovaSenha } from "./validacoes.js";
 import { iniciarPainel, gestao, campo, selecao, cartao, tabela, paginar, aoEnviar, botaoAcao, dialogoFormulario } from "./componentes.js";
 
@@ -7,6 +7,10 @@ const contexto = await iniciarPainel("Configurações", gestao, "Personalize sua
 if (contexto) {
     const { conteudo, mensagem, usuario, barbearia } = contexto;
     const empresa = cartao("Dados e personalização da barbearia");
+    const paginaPublica = link("Abrir página pública de agendamento", `/agendamento/?barbearia=${encodeURIComponent(barbearia.slug)}`, "link-texto");
+    paginaPublica.target = "_blank";
+    paginaPublica.rel = "noopener";
+    empresa.append(paginaPublica);
     const formulario = elemento("form", "formulario");
     formulario.method = "post";
     formulario.append(campo("nome", "Nome comercial", "text", { required: true, maxLength: 150, value: barbearia.nome }),
@@ -28,6 +32,7 @@ if (contexto) {
         dados.intervaloAgenda = Number(formulario.elements.intervaloAgenda.value);
         const resultado = await solicitar("/barbearia", { metodo: "PUT", dados });
         Object.assign(barbearia, resultado);
+        paginaPublica.href = `/agendamento/?barbearia=${encodeURIComponent(barbearia.slug)}`;
         document.querySelector(".empresa-menu").textContent = barbearia.nome;
         document.querySelector(".introducao-painel .sobretitulo").textContent = barbearia.nome;
         mostrarMensagem(mensagem, "Configurações salvas.", "sucesso");

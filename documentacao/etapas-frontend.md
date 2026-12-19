@@ -1,5 +1,11 @@
 # Etapas do front-end
 
+## Agendamento público
+
+`agendamento/index.html` apresenta a empresa, expediente, catálogo e profissionais habilitados. O formulário consulta a disponibilidade real, invalida escolhas antigas, exibe preço e duração calculados pela API e pede revisão antes de gravar. `agendamento/confirmacao.html` consulta e cancela a reserva usando seu código específico, guardado somente na sessão da aba e ausente da URL. Uma falha ao guardar a confirmação nunca reabre o formulário já gravado. Configurações oferece o link público atualizado após mudar o slug.
+
+Há cinco testes de integração para catálogo, profissionais, intervalos, concorrência pela vaga, proteção da confirmação, valores históricos e cancelamento. Um teste local verifica armazenamento mínimo e rejeição de conteúdo inválido. Reagendamentos públicos podem ser tratados pela equipe no painel; a API também oferece sua rota específica.
+
 ## Minha assinatura
 
 `painel/assinatura.html` e `js/assinatura.js` consultam assinatura e catálogo reais. Mostram mensalidade, recursos, limite de profissionais, início, vencimento e teste. Somente o proprietário pode cancelar, após confirmação que explica o bloqueio de novas operações. O gerente pode consultar. A integração verifica as duas permissões e o bloqueio de escrita após cancelar. Não há cobrança externa.

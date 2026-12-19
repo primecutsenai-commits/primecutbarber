@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agendar atendimento · PrimeCut</title>
+    <link rel="icon" href="/imagens/simbolo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/painel.css">
+    <link rel="stylesheet" href="/css/agendamento.css">
+</head>
+<body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="cabecalho-publico"><a class="marca marca-nome" href="/">PrimeCut</a><span>Agendamento online</span></header>
+    <main id="conteudo" class="pagina-agendamento">
+        <div id="mensagem" class="mensagem" hidden></div>
+        <div id="apresentacao"><p class="carregando" role="status">Carregando barbearia…</p></div>
+        <div id="reserva"></div>
+        <noscript>Ative o JavaScript para consultar os horários e agendar.</noscript>
+    </main>
+    <footer class="rodape-publico">Agendamento com a tecnologia PrimeCut.</footer>
+    <script type="module" src="/js/agendamento.js"></script>
+</body>
+</html>

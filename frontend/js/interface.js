@@ -66,11 +66,16 @@ export function prepararDialogo(dialogo) {
 
 export async function confirmar(titulo, descricao, textoAcao = "Confirmar") {
     const dialogo = elemento("dialog");
+    const cabecalho = elemento("h2", "", titulo);
     const mensagem = elemento("p", "texto-secundario", descricao);
+    cabecalho.id = `confirmacao-titulo-${crypto.randomUUID()}`;
+    mensagem.id = `confirmacao-descricao-${crypto.randomUUID()}`;
+    dialogo.setAttribute("aria-labelledby", cabecalho.id);
+    dialogo.setAttribute("aria-describedby", mensagem.id);
     const acoes = elemento("div", "acoes-formulario");
     const cancelar = botao("Voltar", () => dialogo.close("cancelar"));
     const confirmar = botao(textoAcao, () => dialogo.close("confirmar"), "botao botao-primario");
-    acoes.append(cancelar, confirmar); dialogo.append(elemento("h2", "", titulo), mensagem, acoes); document.body.append(dialogo);
+    acoes.append(cancelar, confirmar); dialogo.append(cabecalho, mensagem, acoes); document.body.append(dialogo);
     const resultado = new Promise((resolver) => dialogo.addEventListener("close", () => { const confirmado = dialogo.returnValue === "confirmar"; dialogo.remove(); resolver(confirmado); }, { once: true }));
     dialogo.showModal(); return resultado;
 }

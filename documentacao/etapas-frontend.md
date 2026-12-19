@@ -1,5 +1,9 @@
 # Etapas do front-end
 
+## Revisão de acessibilidade das confirmações
+
+O diálogo compartilhado de confirmação associa título e descrição por `aria-labelledby` e `aria-describedby`, para que tecnologias assistivas identifiquem a ação antes dos botões. Foram mantidos os diálogos nativos, o fechamento por teclado e os identificadores únicos. A sintaxe e os testes locais passaram; a revisão visual e com leitor de tela depende de uma sessão de navegador disponível.
+
 ## Administração da plataforma
 
 `painel/plataforma.html` e `js/plataforma.js` oferecem pesquisa e paginação de barbearias, detalhes, ativação, troca de plano, situação e vigência da assinatura, além de criação, edição e disponibilidade dos planos. As datas são interpretadas no fuso da empresa. O login do administrador segue para essa página e seu menu oferece somente Administração e Meu perfil. O servidor continua sendo responsável por permissões, limites e datas válidas.

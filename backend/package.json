@@ -13,7 +13,8 @@
         "test:banco": "node --test --test-concurrency=1 testes/integracao/*.js",
         "migrar": "node src/comandos/migrar.js",
         "migrar:teste": "node src/comandos/migrar.js --teste",
-        "criar:administrador": "node src/comandos/criarAdministrador.js"
+        "criar:administrador": "node src/comandos/criarAdministrador.js",
+        "criar:demonstracao": "node src/comandos/criarDemonstracao.js"
     },
     "engines": {
         "node": ">=24"

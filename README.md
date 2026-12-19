@@ -119,6 +119,7 @@ primecut/
 
 - [Instalação e ambiente](documentacao/instalacao.md)
 - [Como criar o administrador da plataforma](documentacao/criar-administrador.md)
+- [Preparação para publicar na Vercel](documentacao/publicacao-vercel.md)
 - [Catálogo da API e exemplos](documentacao/api.md)
 - [Arquitetura](documentacao/arquitetura.md)
 - [Banco e migrações](documentacao/banco-de-dados.md)

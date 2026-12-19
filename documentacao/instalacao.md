@@ -92,6 +92,8 @@ O cabeçalho é `Authorization: Bearer <RECUPERACAO_WEBHOOK_CHAVE>`. O serviço 
 
 ## Produção
 
+Consulte [Preparação para publicar na Vercel](publicacao-vercel.md) para os diretórios, a conexão com a API e as configurações ainda necessárias antes de publicar.
+
 Use `NODE_ENV=production`, transporte real de recuperação e HTTPS na publicação da API. Configure as origens exatas do front-end em `ORIGENS_PERMITIDAS`. Para MySQL fora dos endereços de loopback, configure o certificado CA: a inicialização rejeita conexão de rede sem TLS em produção.
 
 Os limites de requisição são mantidos na memória de um processo Node.js. A implementação atual deve ser operada como um único processo da API; várias réplicas exigiriam um armazenamento compartilhado desses limites.

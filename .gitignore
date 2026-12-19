@@ -6,5 +6,6 @@ node_modules/
 *.log
 coverage/
 .dados/
+.vercel/
 .DS_Store
 Thumbs.db

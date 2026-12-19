@@ -63,13 +63,15 @@ O `.env` é resolvido em `backend/`, mesmo quando o servidor é iniciado da raiz
 
 ## Administrador da plataforma
 
+Para experimentar todos os perfis com dados fictícios, execute `npm.cmd run criar:demonstracao` em `backend/`. As senhas individuais ficam somente em `backend/.dados/acessos-demonstracao.json`. O comando recusa produção e preserva dados existentes quando repetido. Consulte [Demonstração local](demonstracao.md).
+
 Não há cadastro público desse perfil. Informe temporariamente as variáveis `ADMIN_*` no `.env` ou no ambiente do terminal e execute:
 
 ```powershell
 npm.cmd run criar:administrador
 ```
 
-A senha precisa ter ao menos dez caracteres, letras e números e até 72 bytes. O e-mail deve ser exclusivo. Remova `ADMIN_SENHA` após criar a conta. O login utiliza a mesma rota de autenticação, mas o administrador gerencia empresas e assinaturas pelas rotas de plataforma.
+A senha precisa ter ao menos dez caracteres, letras e números e até 72 bytes. O e-mail deve ser exclusivo. Remova `ADMIN_SENHA` após criar a conta. O login utiliza a mesma rota de autenticação; o administrador segue para `/painel/plataforma.html`, onde gerencia empresas, planos e assinaturas.
 
 ## Recuperação de senha
 

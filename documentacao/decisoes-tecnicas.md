@@ -1,5 +1,11 @@
 # Decisões técnicas
 
+## Demonstração e validação das telas finais
+
+O comando demonstrativo cria dados em uma transação e gera senhas individuais em arquivo privado ignorado pelo Git. Não há senha fixa no código nem redefinição silenciosa de contas existentes. O plano demonstrativo é inativo para novos cadastros, preservando os três planos comerciais da vitrine. O comando recusa produção; os testes utilizam banco separado.
+
+Assinatura, administração e agendamento público reutilizam as rotas existentes. O código público da reserva permanece na sessão da aba, sem aparecer na URL; uma falha ao guardar a confirmação não permite reenviar o formulário já salvo. A revisão automatizada é documentada separadamente da interação real no navegador, que ficou bloqueada pela indisponibilidade do host de controle.
+
 ## Organização e dependências
 
 O projeto usa JavaScript com ES Modules, imports locais com extensão .js e nomes em português. Node.js 24 é o requisito de execução. A arquitetura é um monólito modular com modelos, controladores, rotas e serviços simples.

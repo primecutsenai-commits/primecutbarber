@@ -66,9 +66,11 @@ Validação em 18/12/2026: 12 testes locais e cinco testes de integração do fr
 
 Validação em 19/12/2026, na conclusão de Configurações: 20 testes locais e 23 testes de integração do front-end aprovados, sem falhas ou testes ignorados. Os 35 arquivos JavaScript do front-end passaram por `node --check`. A integração usa banco separado e remove seus dados temporários. Foram verificadas persistência, validação, permissões, isolamento entre empresas, desativação, reativação e revogação de sessões dos usuários da equipe. A interação visual da nova tela no navegador permanece pendente. As suítes próprias do back-end não foram repetidas nesta funcionalidade.
 
+Validação final automatizada em 19/12/2026: 28 testes locais e 49 de integração do back-end, 21 locais e 34 de integração do front-end, todos aprovados. Sintaxe válida em 60 arquivos JavaScript do back-end e 44 do front-end. Total de 132 testes, além de seis logins e 58 verificações HTTP da demonstração no banco local. A revisão visual foi tentada, mas a conexão retornou `The browser access host is unavailable`; o Figma também não ficou acessível. A revisão do DOM, teclado, celular e referência visual permanece pendente. Resultados e roteiro em [Validação](validacao.md); dados e acessos em [Demonstração](demonstracao.md).
+
 ## Próximas etapas
 
-1. Implementar a consulta de assinatura e planos no painel; depois desenvolver a página pública de agendamento e concluir a revisão visual e de acessibilidade.
+1. Concluir a revisão visual e a interação no navegador quando a conexão de controle estiver disponível; comparar com o Figma ou imagens de referência.
 2. Configurar domínio, HTTPS, origens e transporte real de recuperação quando houver publicação.
 3. Manter os commits sincronizados com o remoto `origin`: `https://github.com/primecutsenai-commits/primecutbarber.git`.
 4. Avaliar gateway ou cobrança recorrente apenas se forem solicitados posteriormente.

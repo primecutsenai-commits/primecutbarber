@@ -6,7 +6,7 @@ Plataforma SaaS de gerenciamento e agendamento para barbearias, desenvolvida em 
 
 A API oferece cadastro de empresas e usuários, autenticação JWT, permissões, clientes, profissionais, serviços, agenda privada e pública, financeiro, comissões, dashboard, planos e assinaturas. Os dados de cada barbearia são isolados nas consultas e nos relacionamentos do banco.
 
-O front-end usa HTML, CSS e JavaScript puro e inclui página comercial, acesso, dashboard, cadastros, agenda, financeiro, comissões, relatórios, perfil e configurações da empresa e da equipe. A consulta de assinatura e o agendamento público ainda estão pendentes na interface, assim como a revisão visual completa.
+O front-end usa HTML, CSS e JavaScript puro e inclui página comercial, acesso, dashboard, cadastros, agenda, financeiro, comissões, relatórios, perfil, configurações, assinatura, agendamento público e administração da plataforma. A validação automatizada foi concluída; a revisão visual completa permanece pendente por indisponibilidade da conexão do navegador.
 
 ## Tecnologias
 
@@ -66,6 +66,12 @@ O catálogo inicial de planos está disponível em `GET /api/v1/planos`. O cadas
 
 Não existe uma senha administrativa padrão. Para criar o administrador da plataforma, configure temporariamente `ADMIN_NOME`, `ADMIN_EMAIL` e `ADMIN_SENHA` no ambiente local e execute `npm.cmd run criar:administrador`. Remova a senha do ambiente após utilizar o comando.
 
+## Experimentar com dados demonstrativos
+
+Em `backend/`, execute `npm.cmd run criar:demonstracao`. O comando recusa produção e cria uma barbearia fictícia com oito clientes, dois barbeiros, serviços, horários, agendamentos e financeiro. Inclui seis contas: administrador da plataforma, proprietário, gerente, recepção e dois barbeiros. A repetição preserva as alterações existentes.
+
+Consulte os e-mails e as senhas iniciais no arquivo privado `backend/.dados/acessos-demonstracao.json`, ignorado pelo Git. Entre em `http://localhost:5500/login.html`; o administrador segue para `/painel/plataforma.html`. A página pública está em `http://localhost:5500/agendamento/?barbearia=primecut-demonstracao`. Consulte [Demonstração local](documentacao/demonstracao.md).
+
 ## Testes
 
 Com `BANCO_TESTE_NOME` configurado para um banco separado terminado em `_teste`:
@@ -83,9 +89,9 @@ Comandos individuais:
 | `npm.cmd run test:banco` | Migrações e testes de integração no banco separado |
 | `npm.cmd run migrar:teste` | Aplicar somente as migrações no banco separado |
 
-A verificação final da versão passou com 28 testes locais, 48 testes de integração e 57 arquivos JavaScript com sintaxe válida. A auditoria npm não reportou vulnerabilidades naquele momento. Os testes de integração criam e removem seus próprios dados no banco de testes; nunca devem apontar para produção.
+A verificação de 19/12/2026 passou com 28 testes locais, 49 testes de integração e 60 arquivos JavaScript do back-end com sintaxe válida. Os testes de integração criam e removem seus próprios dados no banco de testes; nunca devem apontar para produção.
 
-No front-end, execute `npm.cmd test` para os 20 testes locais e `npm.cmd run test:banco` para os 23 testes do cliente Fetch com API e MySQL reais, aprovados em 19/12/2026. A integração reutiliza o ambiente de testes do back-end, exige suas dependências instaladas e `BANCO_TESTE_NOME` configurado. Login, saída e bloqueio ao retornar pelo histórico também foram verificados no Chrome em uma etapa anterior; a revisão visual completa permanece pendente.
+No front-end, execute `npm.cmd test` para os 21 testes locais e `npm.cmd run test:banco` para os 34 testes do cliente Fetch com API e MySQL reais, aprovados em 19/12/2026. Os 44 arquivos JavaScript do front-end passaram na verificação de sintaxe. A integração reutiliza o ambiente de testes do back-end, exige suas dependências instaladas e `BANCO_TESTE_NOME` configurado. Os seis logins demonstrativos também passaram em 58 verificações HTTP locais. Os testes Fetch não executam o DOM; a revisão visual completa permanece pendente. Consulte [Validação](documentacao/validacao.md).
 
 ## Estrutura
 
@@ -136,6 +142,8 @@ primecut/
 - [Progresso](documentacao/progresso.md)
 - [Etapas e validações](documentacao/etapas-backend.md)
 - [Front-end e validação](documentacao/frontend.md)
+- [Demonstração local e acessos](documentacao/demonstracao.md)
+- [Resultados e limites da validação](documentacao/validacao.md)
 
 ## Operação
 

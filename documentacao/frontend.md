@@ -14,8 +14,11 @@
 - Recebimentos, despesas, estornos, comissões e relatórios com exportação CSV.
 - Edição do perfil e troca de senha.
 - Configurações comerciais e de personalização da barbearia; administração dos usuários pelo proprietário.
+- Consulta de assinatura, catálogo de planos e cancelamento pelo proprietário.
+- Agendamento público com catálogo, profissionais habilitados, disponibilidade, revisão, confirmação e cancelamento.
+- Administração da plataforma: barbearias, ativação, planos e assinaturas.
 
-A assinatura e a página pública de agendamento permanecem pendentes. O perfil também atende o administrador da plataforma, mostrando sua conta sem consultar uma barbearia inexistente. Os detalhes dos módulos estão em [Etapas do front-end](etapas-frontend.md).
+O administrador da plataforma entra em `painel/plataforma.html`, com menu próprio e acesso ao perfil. A demonstração local inclui todos os perfis e uma barbearia fictícia; consulte [Demonstração](demonstracao.md). Os detalhes dos módulos estão em [Etapas do front-end](etapas-frontend.md). A revisão visual completa depende de uma conexão de navegador disponível, conforme [Validação](validacao.md).
 
 ## Arquivos
 
@@ -29,6 +32,9 @@ A assinatura e a página pública de agendamento permanecem pendentes. O perfil 
 | `frontend/painel/index.html`, `css/painel.css`, `js/painel.js`, `js/componentes.js` | Dashboard, navegação por perfil e componentes compartilhados |
 | `frontend/painel/perfil.html`, `js/perfil.js` | Dados da conta e alteração de senha |
 | `frontend/painel/configuracoes.html`, `js/configuracoes.js` | Dados da barbearia e usuários da equipe |
+| `frontend/painel/assinatura.html`, `js/assinatura.js` | Plano, recursos, vigência e cancelamento |
+| `frontend/painel/plataforma.html`, `js/plataforma.js` | Administração da plataforma |
+| `frontend/agendamento/`, `css/agendamento.css`, `js/agendamento.js`, `js/confirmacao.js`, `js/publico.js` | Fluxo público, confirmação e código da reserva |
 | Demais páginas de `frontend/painel/` e seus módulos em `js/` | Cadastros, agenda e gestão financeira |
 | `frontend/servidor.js`, `package.json` | Execução local e proxy da API |
 | `frontend/testes/` | Testes locais e integração real |
@@ -59,7 +65,10 @@ O primeiro comando verifica sessão, erros, requisições, recursos estáticos, 
 8. Como proprietário, abra `/painel/configuracoes.html`, altere os dados da empresa e recarregue para conferir a persistência. Mudar o identificador público altera o endereço de agendamento.
 9. Cadastre uma conta da equipe, edite seu nome e perfil, desative e reative. A edição encerra suas sessões anteriores; contas inativas não conseguem entrar. O e-mail é alterado pela própria conta em “Meu perfil”.
 10. Entre como gerente: a tela deve oferecer os dados da empresa, sem administração de usuários. Recepcionistas e barbeiros não podem acessar Configurações.
-11. Revise as telas em celular e a navegação por teclado.
+11. Consulte Minha assinatura; teste cancelamento somente em uma empresa descartável.
+12. Entre com o administrador demonstrativo e revise Administração, empresas, planos e assinaturas. Faça mudanças em registros descartáveis.
+13. Abra a página pública pelo link em Configurações e conclua uma reserva fictícia. Confira preço, duração, confirmação e cancelamento.
+14. Revise as telas em celular e a navegação por teclado.
 
 As verificações atuais estão registradas em [Progresso](progresso.md). Os testes de integração das configurações verificam persistência, rejeição de valores inválidos, permissões, isolamento entre empresas, reativação e revogação de sessões. Essas verificações exercitam o cliente Fetch e a API; não substituem a revisão visual e a interação com os formulários no navegador.
 

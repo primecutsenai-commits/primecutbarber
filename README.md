@@ -6,7 +6,7 @@ Plataforma SaaS de gerenciamento e agendamento para barbearias, desenvolvida em 
 
 A API oferece cadastro de empresas e usuários, autenticação JWT, permissões, clientes, profissionais, serviços, agenda privada e pública, financeiro, comissões, dashboard, planos e assinaturas. Os dados de cada barbearia são isolados nas consultas e nos relacionamentos do banco.
 
-O front-end está em desenvolvimento com HTML, CSS e JavaScript puro. O primeiro bloco inclui página comercial, cadastro, login, recuperação e redefinição de senha e uma página protegida de consulta da conta. Dashboard, gestão e agendamento público ainda estão pendentes na interface.
+O front-end usa HTML, CSS e JavaScript puro e inclui página comercial, acesso, dashboard, cadastros, agenda, financeiro, comissões, relatórios, perfil e configurações da empresa e da equipe. A consulta de assinatura e o agendamento público ainda estão pendentes na interface, assim como a revisão visual completa.
 
 ## Tecnologias
 
@@ -46,7 +46,7 @@ npm.cmd run dev
 
 Abra `http://localhost:5500`. Não é necessário instalar dependências no front-end. Seu servidor local entrega os arquivos e encaminha `/api/v1` para `http://127.0.0.1:3000`, permitindo usar Fetch na mesma origem. Não abra os arquivos por `file://`.
 
-Crie uma conta em `/cadastro.html` ou entre em `/login.html`. Após autenticar, `/painel/index.html` consulta seu perfil e os dados da sua barbearia na API. Nesta etapa, essa página é a entrada da conta; o dashboard será desenvolvido depois. Consulte [Front-end e validação](documentacao/frontend.md).
+Crie uma conta em `/cadastro.html` ou entre em `/login.html`. Após autenticar, `/painel/index.html` apresenta o dashboard e a navegação conforme seu perfil. Proprietários e gerentes acessam `/painel/configuracoes.html` para editar a barbearia; somente proprietários administram os usuários da equipe. Consulte [Front-end e validação](documentacao/frontend.md).
 
 ## Verificar a API
 
@@ -85,7 +85,7 @@ Comandos individuais:
 
 A verificação final da versão passou com 28 testes locais, 48 testes de integração e 57 arquivos JavaScript com sintaxe válida. A auditoria npm não reportou vulnerabilidades naquele momento. Os testes de integração criam e removem seus próprios dados no banco de testes; nunca devem apontar para produção.
 
-No front-end, execute `npm.cmd test` para os 12 testes locais e `npm.cmd run test:banco` para os cinco testes do cliente Fetch com API e MySQL reais. A integração reutiliza o ambiente de testes do back-end, exige suas dependências instaladas e `BANCO_TESTE_NOME` configurado. Login, saída e bloqueio ao retornar pelo histórico também foram verificados no Chrome; a revisão visual completa permanece pendente.
+No front-end, execute `npm.cmd test` para os 20 testes locais e `npm.cmd run test:banco` para os 23 testes do cliente Fetch com API e MySQL reais, aprovados em 19/12/2026. A integração reutiliza o ambiente de testes do back-end, exige suas dependências instaladas e `BANCO_TESTE_NOME` configurado. Login, saída e bloqueio ao retornar pelo histórico também foram verificados no Chrome em uma etapa anterior; a revisão visual completa permanece pendente.
 
 ## Estrutura
 

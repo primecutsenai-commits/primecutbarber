@@ -15,6 +15,7 @@ const paginas = [
     ["financeiro", "Financeiro", "carteira", atendimento],
     ["comissoes", "Comissões", "carteira", [...gestao, "barbeiro"]],
     ["relatorios", "Relatórios", "grafico", gestao],
+    ["configuracoes", "Configurações", "configuracoes", gestao],
     ["perfil", "Meu perfil", "usuario", [...equipe, "administrador_plataforma"]]
 ];
 

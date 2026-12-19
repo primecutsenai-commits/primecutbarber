@@ -35,7 +35,7 @@ O comando reproduzível é `npm.cmd run test:completo`, executado em `backend/`.
 
 As funcionalidades foram desenvolvidas e registradas por etapas. O histórico detalhado de decisões e verificações está em [Etapas do back-end](etapas-backend.md). Consulte os commits com `git log --oneline`.
 
-## Front-end 0.1.0 — página comercial e acesso
+## Front-end 0.1.0 — página comercial, acesso e painel
 
 | Funcionalidade | Situação |
 | --- | --- |
@@ -55,14 +55,17 @@ As funcionalidades foram desenvolvidas e registradas por etapas. O histórico de
 | Comissões por período, profissional e registro de repasse | Implementado; integração testada |
 | Relatórios, gráfico nativo e exportação CSV | Implementado; integração e exportação testadas |
 | Perfil: nome, e-mail e alteração de senha | Implementado; integração testada |
-| Demais módulos de gestão e página pública de agendamento | Em desenvolvimento |
+| Configurações da empresa e usuários da equipe | Implementado; integração testada |
+| Minha assinatura e página pública de agendamento | Pendente |
 | Comparação com Figma e revisão visual completa em celular | Pendente |
 
 Validação em 18/12/2026: 12 testes locais e cinco testes de integração do front-end aprovados, com sintaxe dos nove arquivos JavaScript válida. Os 28 testes locais e os 48 de integração do back-end também passaram novamente no banco separado. A revisão no Chrome confirmou login, conta, saída e retorno pelo histórico; foi interrompida pelo usuário antes da revisão visual completa. O ambiente temporário foi encerrado e seus dados de teste foram removidos. Consulte [Front-end e validação](frontend.md).
 
+Validação em 19/12/2026, na conclusão de Configurações: 20 testes locais e 23 testes de integração do front-end aprovados, sem falhas ou testes ignorados. Os 35 arquivos JavaScript do front-end passaram por `node --check`. A integração usa banco separado e remove seus dados temporários. Foram verificadas persistência, validação, permissões, isolamento entre empresas, desativação, reativação e revogação de sessões dos usuários da equipe. A interação visual da nova tela no navegador permanece pendente. As suítes próprias do back-end não foram repetidas nesta funcionalidade.
+
 ## Próximas etapas
 
-1. Implementar o dashboard e a navegação do painel em HTML, CSS e JavaScript puro; continuar incrementalmente pelos módulos de gestão e agendamento público.
+1. Implementar a consulta de assinatura e planos no painel; depois desenvolver a página pública de agendamento e concluir a revisão visual e de acessibilidade.
 2. Configurar domínio, HTTPS, origens e transporte real de recuperação quando houver publicação.
 3. Manter os commits sincronizados com o remoto `origin`: `https://github.com/primecutsenai-commits/primecutbarber.git`.
 4. Avaliar gateway ou cobrança recorrente apenas se forem solicitados posteriormente.

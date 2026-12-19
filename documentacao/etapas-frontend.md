@@ -55,3 +55,9 @@ Os testes cobrem concorrência pela mesma vaga, formato das relações usadas pe
 ## Perfil
 
 `js/perfil.js` permite alterar nome e e-mail e trocar senha. A mudança de e-mail exige senha atual; a troca de senha encerra as sessões. Uma senha atual incorreta não provoca saída automática do formulário. `js/validacoes.js` compartilha a confirmação e o limite de 72 bytes com cadastro e recuperação. Há testes locais de validação e integração de atualização e revogação da sessão.
+
+## Configurações
+
+`painel/configuracoes.html` e `js/configuracoes.js` editam dados comerciais, contatos, slug, logotipo HTTPS, descrição, fuso, cor pública e intervalo da agenda. O proprietário também cadastra usuários, altera os perfis permitidos e desativa ou reativa contas. O gerente acessa somente a configuração da empresa. A integração cobre os campos da tela e impede mudança do proprietário pela rota de usuários.
+
+A tela explica o efeito da mudança de slug e do encerramento das sessões da equipe. O e-mail é alterado pela própria conta no perfil. Há estado de carregamento e orientação de nova tentativa para a consulta de usuários. A integração também verifica persistência após nova consulta, valores inválidos, login de conta inativa, reativação, revogação de token após edição, permissões de gerente e recepcionista e isolamento de outra empresa.

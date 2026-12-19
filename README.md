@@ -66,6 +66,8 @@ O catálogo inicial de planos está disponível em `GET /api/v1/planos`. O cadas
 
 Não existe uma senha administrativa padrão. Para criar o administrador da plataforma, configure temporariamente `ADMIN_NOME`, `ADMIN_EMAIL` e `ADMIN_SENHA` no ambiente local e execute `npm.cmd run criar:administrador`. Remova a senha do ambiente após utilizar o comando.
 
+O passo a passo completo, com leitura protegida da senha e limpeza das variáveis, está em [Como criar o administrador](documentacao/criar-administrador.md).
+
 ## Experimentar com dados demonstrativos
 
 Em `backend/`, execute `npm.cmd run criar:demonstracao`. O comando recusa produção e cria uma barbearia fictícia com oito clientes, dois barbeiros, serviços, horários, agendamentos e financeiro. Inclui seis contas: administrador da plataforma, proprietário, gerente, recepção e dois barbeiros. A repetição preserva as alterações existentes.
@@ -116,6 +118,7 @@ primecut/
 ## Documentação
 
 - [Instalação e ambiente](documentacao/instalacao.md)
+- [Como criar o administrador da plataforma](documentacao/criar-administrador.md)
 - [Catálogo da API e exemplos](documentacao/api.md)
 - [Arquitetura](documentacao/arquitetura.md)
 - [Banco e migrações](documentacao/banco-de-dados.md)

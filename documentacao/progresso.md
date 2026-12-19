@@ -2,6 +2,8 @@
 
 ## Organização para publicação
 
+Criado o guia independente [Como criar o administrador](criar-administrador.md), com entrada protegida da senha pelo PowerShell e limpeza das variáveis temporárias.
+
 Por solicitação do usuário, as pastas de testes do back-end e front-end, os comandos de testes, a configuração do banco de testes e sua opção de migração foram removidos. Dados locais e demonstração foram preservados. Os resultados abaixo registram verificações anteriores à remoção. A versão atual utiliza verificação de sintaxe e roteiro manual.
 
 Verificação após a remoção: sintaxe válida em 43 arquivos JavaScript do back-end e 29 do front-end; doze verificações HTTP aprovadas, incluindo os seis logins demonstrativos. A opção antiga de migração foi recusada antes de conectar.

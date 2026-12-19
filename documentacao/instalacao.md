@@ -62,6 +62,8 @@ O `.env` é resolvido em `backend/`, mesmo quando o servidor é iniciado da raiz
 
 ## Administrador da plataforma
 
+Siga o guia [Como criar o administrador](criar-administrador.md), que explica pré-requisitos, comando, senha, acesso e problemas comuns.
+
 Para experimentar todos os perfis com dados fictícios, execute `npm.cmd run criar:demonstracao` em `backend/`. As senhas individuais ficam somente em `backend/.dados/acessos-demonstracao.json`. O comando recusa produção e preserva dados existentes quando repetido. Consulte [Demonstração local](demonstracao.md).
 
 Não há cadastro público desse perfil. Informe temporariamente as variáveis `ADMIN_*` no `.env` ou no ambiente do terminal e execute:

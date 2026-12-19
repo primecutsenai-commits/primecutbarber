@@ -1,6 +1,6 @@
-# Validação das funcionalidades finais
+# Histórico de validação e roteiro atual
 
-Verificação realizada em 19/12/2026. Os resultados abaixo pertencem à execução local desta revisão.
+Os resultados automáticos abaixo pertencem à execução de 19/12/2026, anterior à remoção das suítes. Por solicitação do usuário, os arquivos e comandos de testes foram retirados. Os resultados históricos não representam uma suíte disponível na versão atual.
 
 ## Resultados automáticos
 
@@ -18,22 +18,11 @@ Verificação realizada em 19/12/2026. Os resultados abaixo pertencem à execuç
 
 Total: **132 testes automatizados aprovados**, sem falhas, cancelamentos ou testes ignorados. As 58 verificações HTTP da demonstração são adicionais e não entram nesse total.
 
-## Comandos reproduzíveis
+## Verificações atuais
 
-Em `backend/`:
+Após a remoção: 43 arquivos JavaScript do back-end e 29 do front-end com sintaxe válida. Doze verificações HTTP confirmaram saúde, catálogo de planos, páginas e os seis logins demonstrativos. A antiga opção `--teste` da migração foi recusada antes de conectar ao banco. Nenhuma suíte foi recriada ou executada nesta etapa.
 
-```powershell
-npm.cmd run test:completo
-```
-
-Em `frontend/`:
-
-```powershell
-npm.cmd test
-npm.cmd run test:banco
-```
-
-A integração exige `BANCO_TESTE_NOME` terminado em `_teste` e diferente do banco principal. Ela cria e remove apenas seus dados no banco separado. As contas demonstrativas do banco local não são removidas pelos testes.
+Em `backend/`, execute `npm.cmd run verificar` para conferir a sintaxe do código e das migrações. Para o front-end, utilize `node --check` nos arquivos JavaScript. Com os servidores ligados, consulte `/api/v1/saude` e siga o roteiro em [Front-end](frontend.md). Nenhum banco local foi removido com as suítes.
 
 ## O que foi exercitado
 

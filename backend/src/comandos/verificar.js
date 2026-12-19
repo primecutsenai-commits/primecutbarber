@@ -19,5 +19,5 @@ async function verificar(pasta) {
     }
 }
 
-for (const pasta of ["src/", "testes/", "migracoes/"]) await verificar(new URL(`../../${pasta}`, import.meta.url));
+for (const pasta of ["src/", "migracoes/"]) await verificar(new URL(`../../${pasta}`, import.meta.url));
 if (!process.exitCode) console.log(`${quantidade} arquivos JavaScript com sintaxe válida.`);

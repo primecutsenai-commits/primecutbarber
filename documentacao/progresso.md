@@ -1,5 +1,11 @@
 # Progresso do PrimeCut
 
+## Organização para publicação
+
+Por solicitação do usuário, as pastas de testes do back-end e front-end, os comandos de testes, a configuração do banco de testes e sua opção de migração foram removidos. Dados locais e demonstração foram preservados. Os resultados abaixo registram verificações anteriores à remoção. A versão atual utiliza verificação de sintaxe e roteiro manual.
+
+Verificação após a remoção: sintaxe válida em 43 arquivos JavaScript do back-end e 29 do front-end; doze verificações HTTP aprovadas, incluindo os seis logins demonstrativos. A opção antiga de migração foi recusada antes de conectar.
+
 ## Back-end 1.0.0 — implementado e testado
 
 | Módulo | Situação |
@@ -29,7 +35,7 @@
 - Encerramento controlado de HTTP e MySQL confirmado.
 - Migrações aplicadas no banco principal e no banco de testes, sem sincronização automática.
 
-O comando reproduzível é `npm.cmd run test:completo`, executado em `backend/`. Os testes de integração escrevem somente em banco dedicado. Os resultados não significam publicação ou configuração de um provedor de e-mail.
+Esses resultados pertencem à etapa anterior à remoção das suítes. O comando atual de sintaxe é `npm.cmd run verificar`, em `backend/`.
 
 ## Histórico
 

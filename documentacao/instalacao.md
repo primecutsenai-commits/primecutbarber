@@ -5,7 +5,7 @@
 - Node.js 24 ou superior e npm.
 - MySQL 8.0.16 ou superior, com suporte a restrições CHECK.
 - Git.
-- Dois bancos separados: um para o projeto e outro para testes.
+- Banco MySQL da aplicação criado e acessível.
 
 Execute na raiz:
 
@@ -27,7 +27,6 @@ Não substitua um `.env` existente. Preencha valores reais apenas nesse arquivo,
 | `BANCO_NOME` | Obrigatório; letras, números e sublinhado |
 | `BANCO_USUARIO` | Obrigatório |
 | `BANCO_SENHA` | Obrigatório, não vazio |
-| `BANCO_TESTE_NOME` | Obrigatório para integração; diferente do principal e terminado em `_teste` |
 | `BANCO_PERMITIR_CHAVE_LOCAL` | `false`; aceita `true` somente em `127.0.0.1` ou `::1` |
 | `BANCO_CERTIFICADO_CA` | Caminho do certificado CA confiável para TLS |
 | `JWT_CHAVE` | Obrigatório; ao menos 32 bytes; use uma chave aleatória |
@@ -95,9 +94,9 @@ Use `NODE_ENV=production`, transporte real de recuperação e HTTPS na publicaç
 
 Os limites de requisição são mantidos na memória de um processo Node.js. A implementação atual deve ser operada como um único processo da API; várias réplicas exigiriam um armazenamento compartilhado desses limites.
 
-## Testes e problemas comuns
+## Verificação e problemas comuns
 
-Execute `npm.cmd run test:completo`. Os testes de integração precisam de um banco dedicado e criam seus próprios registros, removidos ao final. Não utilize dados importantes nesse banco.
+Execute `npm.cmd run verificar` em `backend/` para conferir a sintaxe. Com a API em execução, consulte `/api/v1/saude`. As suítes automatizadas e suas configurações foram removidas; bancos e registros locais existentes foram preservados.
 
 - Porta ocupada: encerre a instância conflitante ou altere `PORTA`.
 - Erro de conexão: confira serviço MySQL, usuário, senha, banco e permissões.
@@ -126,4 +125,4 @@ npm.cmd run dev
 
 `ENDERECO_API` aceita somente HTTP ou HTTPS em loopback. Use o mesmo endereço do front-end durante o fluxo: `localhost` e `127.0.0.1` possuem armazenamentos de sessão diferentes. Encerre com `Ctrl+C`.
 
-Os comandos `npm.cmd test` e `npm.cmd run test:banco`, executados em `frontend/`, verificam respectivamente os testes locais e a integração real em banco separado. A integração inicia e encerra seus próprios servidores; não depende da API iniciada manualmente. Consulte [Front-end](frontend.md) para o roteiro de teste manual e as limitações desta etapa.
+Consulte [Front-end](frontend.md) para o roteiro de verificação manual e as limitações desta etapa.

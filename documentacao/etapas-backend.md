@@ -1,5 +1,7 @@
 # Etapas da conclusão do back-end
 
+Este arquivo registra o histórico do desenvolvimento. As suítes automatizadas mencionadas abaixo foram removidas por solicitação; os caminhos e comandos antigos de testes não fazem parte da versão atual. Consulte o README para os comandos disponíveis.
+
 O usuário autorizou concluir todo o back-end sem pausas entre funcionalidades. O front-end permanece fora desta etapa.
 
 1. Migrações versionadas, modelos e integridade entre empresas.

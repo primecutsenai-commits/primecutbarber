@@ -7,12 +7,8 @@
     "scripts": {
         "start": "node src/servidor.js",
         "dev": "nodemon src/servidor.js",
-        "test": "node --test testes/*.test.js",
         "verificar": "node src/comandos/verificar.js",
-        "test:completo": "npm run verificar && npm test && npm run test:banco",
-        "test:banco": "node --test --test-concurrency=1 testes/integracao/*.js",
         "migrar": "node src/comandos/migrar.js",
-        "migrar:teste": "node src/comandos/migrar.js --teste",
         "criar:administrador": "node src/comandos/criarAdministrador.js",
         "criar:demonstracao": "node src/comandos/criarDemonstracao.js"
     },

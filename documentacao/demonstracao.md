@@ -36,4 +36,4 @@ A página pública está em:
 
 ## Validação
 
-O teste de integração `backend/testes/integracao/demonstracao.js` utiliza somente o banco separado. Verifica criação, seis logins, contagens, agenda sem sobreposição, acesso público, recusa em produção e repetição sem sobrescrever alterações. Os dados desse teste são removidos ao final. Os dados demonstrativos criados pelo comando no ambiente local permanecem disponíveis para uso manual.
+As suítes automatizadas foram removidas por solicitação. Os dados demonstrativos locais continuam disponíveis para uso manual: confira os seis logins, clientes, equipe e página pública. O histórico anterior está em [Validação](validacao.md).

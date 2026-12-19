@@ -5,9 +5,7 @@
     "type": "module",
     "description": "Interface PrimeCut em HTML, CSS e JavaScript puro.",
     "scripts": {
-        "dev": "node servidor.js",
-        "test": "node --test testes/*.test.js",
-        "test:banco": "node --test --test-concurrency=1 testes/integracao/*.js"
+        "dev": "node servidor.js"
     },
     "engines": { "node": ">=24" }
 }

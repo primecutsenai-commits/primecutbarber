@@ -2,15 +2,12 @@
 
 A versão 1.0.0 utiliza MySQL 8.0.16 ou superior, Sequelize 6 e MySQL2. As tabelas usam InnoDB, `utf8mb4`, integridade referencial e datas UTC com precisão de milissegundos.
 
-## Preparar os bancos
+## Preparar o banco
 
-Em uma conexão administrativa do MySQL, crie os bancos que ainda não existirem:
+Em uma conexão administrativa do MySQL, crie o banco da aplicação se ainda não existir:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS primecut
-    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-
-CREATE DATABASE IF NOT EXISTS primecut_teste
     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
@@ -22,14 +19,11 @@ CREATE USER 'primecut'@'127.0.0.1'
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON primecut.*
     TO 'primecut'@'127.0.0.1';
-
-GRANT SELECT, INSERT, UPDATE, DELETE ON primecut_teste.*
-    TO 'primecut'@'127.0.0.1';
 ```
 
 Esses privilégios atendem à execução da API. As migrações também precisam criar e alterar tabelas, índices e restrições. Execute-as com uma conta de manutenção autorizada para esses comandos nos bancos do projeto, sem conceder privilégios globais à conta da aplicação. O ambiente do terminal pode fornecer temporariamente as credenciais de manutenção, pois tem prioridade sobre o `.env`.
 
-Os testes de integração aplicam as migrações no banco separado quando necessário e precisam das permissões correspondentes nesse banco. Não forneça credenciais de produção aos testes.
+As configurações de testes foram removidas. Nenhum banco local existente foi excluído.
 
 ## Migrações versionadas
 
@@ -37,7 +31,6 @@ Na pasta `backend/`:
 
 ```powershell
 npm.cmd run migrar
-npm.cmd run migrar:teste
 ```
 
 | Migração | Alteração |
@@ -98,6 +91,6 @@ Para MySQL local confiável em `127.0.0.1` ou `::1`, a opção explícita `BANCO
 
 Veja as [instruções de autenticação do MySQL2](https://sidorares.github.io/node-mysql2/docs/documentation/authentication-switch).
 
-## Testes de integração
+## Verificação das migrações
 
-`npm.cmd run test:banco` exige um banco diferente do principal e terminado em `_teste`. Os testes executam migrações, criam registros temporários, exercitam os endpoints e removem esses registros. Não são apenas consultas de leitura. O comando nunca deve apontar para produção ou para um banco com dados importantes.
+O comando usa somente o banco configurado no ambiente e recusa argumentos adicionais, inclusive a antiga opção `--teste`. Confira o destino antes de executar e verifique a tabela `migracoes` ao terminar. A inicialização da API também confere o histórico do esquema.

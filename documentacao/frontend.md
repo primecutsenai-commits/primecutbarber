@@ -37,21 +37,12 @@ O administrador da plataforma entra em `painel/plataforma.html`, com menu própr
 | `frontend/agendamento/`, `css/agendamento.css`, `js/agendamento.js`, `js/confirmacao.js`, `js/publico.js` | Fluxo público, confirmação e código da reserva |
 | Demais páginas de `frontend/painel/` e seus módulos em `js/` | Cadastros, agenda e gestão financeira |
 | `frontend/servidor.js`, `package.json` | Execução local e proxy da API |
-| `frontend/testes/` | Testes locais e integração real |
-| `backend/testes/apoio/contexto.js` | Expõe o endereço temporário para a integração do proxy |
 
-## Executar e testar
+## Executar e verificar
 
 Inicie o back-end com `npm.cmd run dev` em `backend/` e o front-end com o mesmo comando em `frontend/`. Abra `http://localhost:5500`. Não há pacotes para instalar no front-end.
 
-Em `frontend/`:
-
-```powershell
-npm.cmd test
-npm.cmd run test:banco
-```
-
-O primeiro comando verifica sessão, erros, requisições, recursos estáticos, proxy, datas, regras da agenda, exportação e senhas. O segundo usa Fetch, API e MySQL reais para verificar acesso, cadastros, horários, reservas, financeiro, relatórios, perfil e configurações. A integração exige as dependências do back-end e `BANCO_TESTE_NOME` separado, terminado em `_teste`. Os servidores temporários e os dados criados são encerrados e removidos no final. Não são enviados e-mails reais.
+As suítes automatizadas foram removidas por solicitação. Para conferir o código sem executar operações de negócio, utilize `node --check` nos arquivos JavaScript e `npm.cmd run verificar` no back-end. Os resultados anteriores constam no [Histórico de validação](validacao.md).
 
 ## Roteiro manual
 
@@ -70,6 +61,6 @@ O primeiro comando verifica sessão, erros, requisições, recursos estáticos, 
 13. Abra a página pública pelo link em Configurações e conclua uma reserva fictícia. Confira preço, duração, confirmação e cancelamento.
 14. Revise as telas em celular e a navegação por teclado.
 
-As verificações atuais estão registradas em [Progresso](progresso.md). Os testes de integração das configurações verificam persistência, rejeição de valores inválidos, permissões, isolamento entre empresas, reativação e revogação de sessões. Essas verificações exercitam o cliente Fetch e a API; não substituem a revisão visual e a interação com os formulários no navegador.
+As verificações anteriores à remoção das suítes estão registradas em [Validação](validacao.md). A interação no navegador não foi concluída nesta sessão por indisponibilidade do host de controle.
 
 No Chrome, foram confirmados login, consulta da conta, saída e retorno sem sessão pelo histórico. A revisão visual foi interrompida pelo usuário antes de cobrir todas as páginas e tamanhos. Não foi afirmada reprodução do Figma; a comparação com a referência e a revisão completa em dispositivos móveis permanecem pendentes.

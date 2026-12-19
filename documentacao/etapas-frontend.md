@@ -1,5 +1,7 @@
 # Etapas do front-end
 
+Este arquivo registra o histórico do desenvolvimento. As suítes automatizadas mencionadas abaixo foram removidas por solicitação; os caminhos e comandos antigos de testes não fazem parte da versão atual. Consulte o README para os comandos disponíveis.
+
 ## Revisão de acessibilidade das confirmações
 
 O diálogo compartilhado de confirmação associa título e descrição por `aria-labelledby` e `aria-describedby`, para que tecnologias assistivas identifiquem a ação antes dos botões. Foram mantidos os diálogos nativos, o fechamento por teclado e os identificadores únicos. A sintaxe e os testes locais passaram; a revisão visual e com leitor de tela depende de uma sessão de navegador disponível.

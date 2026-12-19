@@ -17,7 +17,6 @@ O PrimeCut é um monólito modular: uma API REST Express utiliza Sequelize e MyS
 | `src/utilitarios/` | Validar valores e tratar datas, dinheiro e erros |
 | `src/comandos/` | Executar migrações, criar administrador e verificar sintaxe |
 | `migracoes/` | Registrar alterações imutáveis do esquema |
-| `testes/` | Testes locais e integração em banco separado |
 
 As definições dos modelos ficam centralizadas e os relacionamentos são configurados depois que todos foram criados, evitando importações circulares. As migrações possuem cópias independentes do esquema e não importam modelos atuais.
 
@@ -45,11 +44,9 @@ A inicialização valida ambiente, autentica no MySQL e confere se as três migr
 
 A rota de saúde verifica resposta HTTP. Ela não consulta o banco a cada chamada nem substitui monitoramento de disponibilidade contínua do MySQL.
 
-## Testes
+## Verificações de manutenção
 
-Testes locais cobrem validação, dinheiro, datas, segurança e inicialização. A integração sobe uma API real em uma porta temporária e utiliza o MySQL separado. O transporte de recuperação é substituído por uma função em memória, sem enviar mensagens.
-
-Os testes criam empresas com identificadores aleatórios e removem somente seus próprios registros, respeitando as chaves estrangeiras. O teste do esquema também utiliza rollback para os registros temporários.
+O comando `npm run verificar` confere a sintaxe do back-end e das migrações. A consulta de saúde e o roteiro manual documentado permitem conferir a execução. As suítes automatizadas foram removidas por solicitação; o histórico dos resultados anteriores permanece na documentação e no Git.
 
 ## Interface e acesso
 
@@ -57,4 +54,4 @@ As páginas HTML carregam CSS e módulos JavaScript nativos. `frontend/js/api.js
 
 O servidor `frontend/servidor.js` usa apenas HTTP, HTTPS e arquivos do Node.js. Em desenvolvimento, publica uma lista restrita de recursos e encaminha `/api/v1` à API local. Nenhuma regra de negócio ou conexão com MySQL é executada por ele. Sua configuração não é um servidor de produção.
 
-A integração do front-end reutiliza o contexto MySQL de testes do back-end e seu endereço temporário. Ela exercita o mesmo cliente Fetch das telas passando pelo proxy, com entrega de recuperação em memória. Testes locais cobrem armazenamento, expiração, erros e restrição de arquivos públicos.
+O roteiro manual cobre acesso, permissões, cadastros, agenda, financeiro, assinatura e administração. A demonstração é opcional e exclusiva para desenvolvimento.

@@ -2,7 +2,7 @@
 
 ## Demonstração e validação das telas finais
 
-O comando demonstrativo cria dados em uma transação e gera senhas individuais em arquivo privado ignorado pelo Git. Não há senha fixa no código nem redefinição silenciosa de contas existentes. O plano demonstrativo é inativo para novos cadastros, preservando os três planos comerciais da vitrine. O comando recusa produção; os testes utilizam banco separado.
+O comando demonstrativo cria dados em uma transação e gera senhas individuais em arquivo privado ignorado pelo Git. Não há senha fixa no código nem redefinição silenciosa de contas existentes. O plano demonstrativo é inativo para novos cadastros, preservando os três planos comerciais da vitrine. O comando recusa produção. As suítes automatizadas foram removidas posteriormente por solicitação.
 
 Assinatura, administração e agendamento público reutilizam as rotas existentes. O código público da reserva permanece na sessão da aba, sem aparecer na URL; uma falha ao guardar a confirmação não permite reenviar o formulário já salvo. A revisão automatizada é documentada separadamente da interação real no navegador, que ficou bloqueada pela indisponibilidade do host de controle.
 
@@ -10,7 +10,7 @@ Assinatura, administração e agendamento público reutilizam as rotas existente
 
 O projeto usa JavaScript com ES Modules, imports locais com extensão .js e nomes em português. Node.js 24 é o requisito de execução. A arquitetura é um monólito modular com modelos, controladores, rotas e serviços simples.
 
-As dependências diretas são apenas as previstas: Express, Sequelize, MySQL2, Dotenv, Jsonwebtoken e Bcrypt; Nodemon é usado somente em desenvolvimento. Testes, validação, datas e HTTP de saída usam recursos nativos do Node.js, sem adicionar frameworks de validação ou testes.
+As dependências diretas são apenas as previstas: Express, Sequelize, MySQL2, Dotenv, Jsonwebtoken e Bcrypt; Nodemon é usado somente em desenvolvimento. Verificação de sintaxe, validação, datas e HTTP de saída usam recursos nativos do Node.js, sem dependências adicionais.
 
 Os modelos são definidos antes dos relacionamentos. A tabela intermediária de serviços dos profissionais e as cópias de itens dos agendamentos têm responsabilidades diferentes: habilitação atual e preservação histórica.
 

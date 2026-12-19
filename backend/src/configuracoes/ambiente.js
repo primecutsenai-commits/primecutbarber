@@ -64,14 +64,3 @@ export function obterConfiguracaoBanco(variaveis = process.env) {
         certificadoCa: variaveis.BANCO_CERTIFICADO_CA || undefined
     };
 }
-
-export function obterConfiguracaoBancoTeste(variaveis = process.env) {
-    const nome = variaveis.BANCO_TESTE_NOME;
-
-    // O comando de integração nunca reutiliza silenciosamente o banco principal.
-    if (typeof nome !== "string" || !nome.endsWith("_teste") || nome === variaveis.BANCO_NOME) {
-        throw new Error("BANCO_TESTE_NOME deve terminar em _teste e ser diferente de BANCO_NOME.");
-    }
-
-    return obterConfiguracaoBanco({ ...variaveis, BANCO_NOME: nome });
-}

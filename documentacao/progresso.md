@@ -58,6 +58,7 @@ As funcionalidades foram desenvolvidas e registradas por etapas. O histórico de
 | Configurações da empresa e usuários da equipe | Implementado; integração testada |
 | Minha assinatura: plano, recursos, datas e cancelamento pelo proprietário | Implementado; dois testes de integração aprovados |
 | Agendamento público: catálogo, horários, reserva, confirmação e cancelamento | Implementado; cinco testes de integração aprovados |
+| Administração da plataforma: empresas, planos, assinaturas e ativação | Implementado; quatro testes de integração aprovados |
 | Comparação com Figma e revisão visual completa em celular | Pendente |
 
 Validação em 18/12/2026: 12 testes locais e cinco testes de integração do front-end aprovados, com sintaxe dos nove arquivos JavaScript válida. Os 28 testes locais e os 48 de integração do back-end também passaram novamente no banco separado. A revisão no Chrome confirmou login, conta, saída e retorno pelo histórico; foi interrompida pelo usuário antes da revisão visual completa. O ambiente temporário foi encerrado e seus dados de teste foram removidos. Consulte [Front-end e validação](frontend.md).

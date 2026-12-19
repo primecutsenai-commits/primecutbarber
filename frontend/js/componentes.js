@@ -5,6 +5,7 @@ const equipe = ["proprietario", "gerente", "recepcionista", "barbeiro"];
 export const gestao = ["proprietario", "gerente"];
 export const atendimento = ["proprietario", "gerente", "recepcionista"];
 const paginas = [
+    ["plataforma", "Administração", "configuracoes", ["administrador_plataforma"]],
     ["index", "Dashboard", "painel", equipe],
     ["agenda", "Agenda", "agenda", equipe],
     ["agendamentos", "Agendamentos", "relogio", equipe],
@@ -34,7 +35,7 @@ export async function iniciarPainel(titulo, perfis = equipe, descricao = "") {
     try {
         const usuario = await solicitar("/autenticacao/perfil");
         if (usuario.perfil === "administrador_plataforma" && titulo === "Dashboard") {
-            location.replace("/painel/perfil.html"); return null;
+            location.replace("/painel/plataforma.html"); return null;
         }
         if (!perfis.includes(usuario.perfil)) throw new Error("Seu perfil não permite acessar esta página.");
         const barbearia = usuario.barbeariaId ? await solicitar("/barbearia") : null;

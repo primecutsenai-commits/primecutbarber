@@ -1,5 +1,11 @@
 # Etapas do front-end
 
+## Administração da plataforma
+
+`painel/plataforma.html` e `js/plataforma.js` oferecem pesquisa e paginação de barbearias, detalhes, ativação, troca de plano, situação e vigência da assinatura, além de criação, edição e disponibilidade dos planos. As datas são interpretadas no fuso da empresa. O login do administrador segue para essa página e seu menu oferece somente Administração e Meu perfil. O servidor continua sendo responsável por permissões, limites e datas válidas.
+
+Quatro testes de integração Fetch/API verificam gestão de empresas, valores e recursos de planos, assinaturas com planos antigos inativos, suspensão, isolamento dos cadastros privados e revogação de sessões após desativar uma empresa. As ações não enviam cobranças externas.
+
 ## Agendamento público
 
 `agendamento/index.html` apresenta a empresa, expediente, catálogo e profissionais habilitados. O formulário consulta a disponibilidade real, invalida escolhas antigas, exibe preço e duração calculados pela API e pede revisão antes de gravar. `agendamento/confirmacao.html` consulta e cancela a reserva usando seu código específico, guardado somente na sessão da aba e ausente da URL. Uma falha ao guardar a confirmação nunca reabre o formulário já gravado. Configurações oferece o link público atualizado após mudar o slug.

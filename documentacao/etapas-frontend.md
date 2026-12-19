@@ -1,5 +1,9 @@
 # Etapas do front-end
 
+## Minha assinatura
+
+`painel/assinatura.html` e `js/assinatura.js` consultam assinatura e catálogo reais. Mostram mensalidade, recursos, limite de profissionais, início, vencimento e teste. Somente o proprietário pode cancelar, após confirmação que explica o bloqueio de novas operações. O gerente pode consultar. A integração verifica as duas permissões e o bloqueio de escrita após cancelar. Não há cobrança externa.
+
 ## Dashboard e navegação
 
 O painel passa a ter menu lateral, versão compacta para celular e navegação conforme o perfil confirmado pela API. A consulta de conta foi movida para `painel/perfil.html`.

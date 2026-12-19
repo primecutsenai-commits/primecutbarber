@@ -56,7 +56,8 @@ As funcionalidades foram desenvolvidas e registradas por etapas. O histórico de
 | Relatórios, gráfico nativo e exportação CSV | Implementado; integração e exportação testadas |
 | Perfil: nome, e-mail e alteração de senha | Implementado; integração testada |
 | Configurações da empresa e usuários da equipe | Implementado; integração testada |
-| Minha assinatura e página pública de agendamento | Pendente |
+| Minha assinatura: plano, recursos, datas e cancelamento pelo proprietário | Implementado; dois testes de integração aprovados |
+| Página pública de agendamento | Pendente |
 | Comparação com Figma e revisão visual completa em celular | Pendente |
 
 Validação em 18/12/2026: 12 testes locais e cinco testes de integração do front-end aprovados, com sintaxe dos nove arquivos JavaScript válida. Os 28 testes locais e os 48 de integração do back-end também passaram novamente no banco separado. A revisão no Chrome confirmou login, conta, saída e retorno pelo histórico; foi interrompida pelo usuário antes da revisão visual completa. O ambiente temporário foi encerrado e seus dados de teste foram removidos. Consulte [Front-end e validação](frontend.md).

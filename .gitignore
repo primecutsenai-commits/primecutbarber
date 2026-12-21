@@ -7,5 +7,6 @@ node_modules/
 coverage/
 .dados/
 .vercel/
+.publicacao/
 .DS_Store
 Thumbs.db

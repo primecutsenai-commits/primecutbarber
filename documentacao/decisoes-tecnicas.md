@@ -1,5 +1,11 @@
 # Decisões técnicas
 
+## Preparação da publicação estática
+
+A Vercel recebe somente a saída `.publicacao/` do front-end. Um script nativo copia as páginas e os recursos públicos sem compilar nem modificar código, evitando expor arquivos de desenvolvimento ao usar a raiz como saída estática. Não foram adicionadas dependências. Os cabeçalhos mantêm a política de conteúdo local e desabilitam cache para a API.
+
+O encaminhamento de `/api/v1` depende do endereço HTTPS real do back-end. A API mantém o modelo atual de um processo Node.js persistente, com MySQL externo e TLS; `PORT` fornecida pela hospedagem tem prioridade sobre `PORTA`. Esta preparação não transforma o back-end em funções da Vercel nem cria serviços pagos.
+
 ## Demonstração e validação das telas finais
 
 O comando demonstrativo cria dados em uma transação e gera senhas individuais em arquivo privado ignorado pelo Git. Não há senha fixa no código nem redefinição silenciosa de contas existentes. O plano demonstrativo é inativo para novos cadastros, preservando os três planos comerciais da vitrine. O comando recusa produção. As suítes automatizadas foram removidas posteriormente por solicitação.

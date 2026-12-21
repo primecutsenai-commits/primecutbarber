@@ -48,6 +48,8 @@ Abra `http://localhost:5500`. Não é necessário instalar dependências no fron
 
 Crie uma conta em `/cadastro.html` ou entre em `/login.html`. Após autenticar, `/painel/index.html` apresenta o dashboard e a navegação conforme seu perfil. Proprietários e gerentes acessam `/painel/configuracoes.html` para editar a barbearia; somente proprietários administram os usuários da equipe. Consulte [Front-end e validação](documentacao/frontend.md).
 
+Para preparar os arquivos públicos para a Vercel, execute `npm.cmd run preparar:publicacao` em `frontend/`. O comando copia as páginas e os recursos para `.publicacao/`, sem compilar código nem instalar dependências. A configuração está em `frontend/vercel.json`; a publicação funcional ainda exige uma API e um MySQL hospedados. Consulte [Publicação](documentacao/publicacao-vercel.md) e [Hospedagem de produção](documentacao/hospedagem-producao.md).
+
 ## Verificar a API
 
 Com o servidor aberto, em outro terminal:
@@ -120,6 +122,7 @@ primecut/
 - [Instalação e ambiente](documentacao/instalacao.md)
 - [Como criar o administrador da plataforma](documentacao/criar-administrador.md)
 - [Preparação para publicar na Vercel](documentacao/publicacao-vercel.md)
+- [Hospedagem da API, MySQL e administrador de produção](documentacao/hospedagem-producao.md)
 - [Catálogo da API e exemplos](documentacao/api.md)
 - [Arquitetura](documentacao/arquitetura.md)
 - [Banco e migrações](documentacao/banco-de-dados.md)

@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+.dados/
+.publicacao/
+servidor.js
+*.log

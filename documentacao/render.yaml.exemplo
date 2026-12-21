@@ -1,0 +1,44 @@
+# Modelo opcional: o plano starter é pago. Confira o custo antes de importar.
+# Cadastre o certificado mysql-ca.pem em Secret Files no painel do serviço.
+services:
+  - type: web
+    name: primecut-api
+    runtime: node
+    plan: starter
+    rootDir: backend
+    branch: main
+    buildCommand: npm ci --omit=dev
+    preDeployCommand: npm run migrar
+    startCommand: npm start
+    healthCheckPath: /api/v1/saude
+    numInstances: 1
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: BANCO_HOST
+        sync: false
+      - key: BANCO_PORTA
+        sync: false
+      - key: BANCO_NOME
+        sync: false
+      - key: BANCO_USUARIO
+        sync: false
+      - key: BANCO_SENHA
+        sync: false
+      - key: BANCO_CERTIFICADO_CA
+        value: /etc/secrets/mysql-ca.pem
+      - key: BANCO_PERMITIR_CHAVE_LOCAL
+        value: "false"
+      - key: JWT_CHAVE
+        generateValue: true
+      - key: JWT_EXPIRACAO_SEGUNDOS
+        value: "3600"
+      - key: ORIGENS_PERMITIDAS
+        sync: false
+      - key: RECUPERACAO_WEBHOOK_URL
+        sync: false
+      - key: RECUPERACAO_WEBHOOK_CHAVE
+        sync: false

@@ -4,6 +4,12 @@
 
 Preparação em 21/12/2026: a API passou a aceitar `PORT`, fornecida pela hospedagem, com prioridade sobre `PORTA`. Verificação de sintaxe aprovada em 43 arquivos; inicialização real com MySQL local, `PORT` disponível e `PORTA` inválida confirmou `/api/v1/saude` com HTTP 200. Nenhum dado foi criado ou alterado nessa verificação.
 
+Front-end preparado para publicação estática: `vercel.json`, exclusões de envio e comando nativo `preparar:publicacao`, com saída `.publicacao/` ignorada pelo Git. Verificados 56 arquivos copiados sem alteração, 28 scripts com sintaxe válida e 184 referências HTML locais. Arquivos internos ficaram fora da saída; a repetição limpou um arquivo obsoleto de verificação. Não houve instalação de dependências.
+
+O usuário confirmou que ainda não possui hospedagem da API ou MySQL de produção e pediu orientação para a contratação. Administrador de produção solicitado: `primecutsenai`, e-mail `primecutsenai@gmail.com`; a conta ainda precisa ser criada no banco hospedado. Senhas não foram gravadas nos arquivos de publicação. A integração Vercel respondeu à consulta de equipes; nenhum projeto deste repositório foi encontrado na equipe consultada. Publicação, domínio, banco, recuperação e rewrite real continuam pendentes.
+
+Criados o guia [Hospedagem de produção](hospedagem-producao.md) e um modelo opcional de Blueprint Render, sem credenciais. O guia distingue demonstração e uso comercial, informa os campos do serviço, o certificado CA, as variáveis e a criação protegida do administrador. O modelo declara um plano pago, mas não foi importado ou executado.
+
 Criado o guia independente [Como criar o administrador](criar-administrador.md), com entrada protegida da senha pelo PowerShell e limpeza das variáveis temporárias.
 
 Preparação da Vercel descrita em [Publicação](publicacao-vercel.md). O diretório local `.vercel/` foi incluído no `.gitignore`. Ainda precisam ser definidos o endereço público da API, o MySQL de produção e o encaminhamento das requisições; nenhuma implantação foi executada nesta etapa.

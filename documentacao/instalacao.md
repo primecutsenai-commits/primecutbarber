@@ -21,7 +21,8 @@ Não substitua um `.env` existente. Preencha valores reais apenas nesse arquivo,
 
 | Nome | Padrão ou exigência |
 | --- | --- |
-| `PORTA` | `3000`; inteiro entre 1 e 65535 |
+| `PORT` | Porta fornecida pela hospedagem; tem prioridade sobre `PORTA` |
+| `PORTA` | `3000`; inteiro entre 1 e 65535; utilizada quando `PORT` não estiver definida |
 | `BANCO_HOST` | `127.0.0.1` |
 | `BANCO_PORTA` | `3306`; inteiro entre 1 e 65535 |
 | `BANCO_NOME` | Obrigatório; letras, números e sublinhado |

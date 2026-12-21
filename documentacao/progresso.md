@@ -2,6 +2,8 @@
 
 ## Organização para publicação
 
+Preparação em 21/12/2026: a API passou a aceitar `PORT`, fornecida pela hospedagem, com prioridade sobre `PORTA`. Verificação de sintaxe aprovada em 43 arquivos; inicialização real com MySQL local, `PORT` disponível e `PORTA` inválida confirmou `/api/v1/saude` com HTTP 200. Nenhum dado foi criado ou alterado nessa verificação.
+
 Criado o guia independente [Como criar o administrador](criar-administrador.md), com entrada protegida da senha pelo PowerShell e limpeza das variáveis temporárias.
 
 Preparação da Vercel descrita em [Publicação](publicacao-vercel.md). O diretório local `.vercel/` foi incluído no `.gitignore`. Ainda precisam ser definidos o endereço público da API, o MySQL de produção e o encaminhamento das requisições; nenhuma implantação foi executada nesta etapa.

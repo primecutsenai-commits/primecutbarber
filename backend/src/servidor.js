@@ -10,7 +10,8 @@ let banco;
 
 try {
     carregarAmbiente();
-    const porta = obterPorta(process.env.PORTA);
+    // Hospedagens costumam fornecer PORT; PORTA continua disponível no ambiente local.
+    const porta = obterPorta(process.env.PORT ?? process.env.PORTA);
     const seguranca = obterSeguranca();
     banco = criarConexaoBanco(obterConfiguracaoBanco());
     const modelos = criarModelos(banco);

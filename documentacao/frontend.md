@@ -17,6 +17,7 @@
 - Consulta de assinatura, catálogo de planos e cancelamento pelo proprietário.
 - Agendamento público com catálogo, profissionais habilitados, disponibilidade, revisão, confirmação e cancelamento.
 - Administração da plataforma: barbearias, ativação, planos e assinaturas.
+- PWA com manifesto, ícones, opção de instalação e tela de indisponibilidade, sem cache de dados da API. Instalação em navegador real ainda pendente; consulte [PWA](pwa.md).
 
 O administrador da plataforma entra em `painel/plataforma.html`, com menu próprio e acesso ao perfil. A demonstração local inclui todos os perfis e uma barbearia fictícia; consulte [Demonstração](demonstracao.md). Os detalhes dos módulos estão em [Etapas do front-end](etapas-frontend.md). A revisão visual completa depende de uma conexão de navegador disponível, conforme [Validação](validacao.md).
 

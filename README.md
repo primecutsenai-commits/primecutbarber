@@ -50,6 +50,8 @@ Crie uma conta em `/cadastro.html` ou entre em `/login.html`. Após autenticar, 
 
 Para preparar os arquivos públicos para a Vercel, execute `npm.cmd run preparar:publicacao` em `frontend/`. O comando copia as páginas e os recursos para `.publicacao/`, sem compilar código nem instalar dependências. A configuração está em `frontend/vercel.json`; a publicação funcional ainda exige uma API e um MySQL hospedados. Consulte [Publicação](documentacao/publicacao-vercel.md) e [Hospedagem de produção](documentacao/hospedagem-producao.md).
 
+O front-end inclui suporte a PWA: manifesto, ícones, opção de instalação em navegadores compatíveis e tela de indisponibilidade. O aplicativo instalado abre o painel e mantém o login e as permissões existentes. Agendamentos e alterações exigem conexão; dados da API não são guardados no cache do PWA. Consulte [PWA: instalação e verificação](documentacao/pwa.md). A instalação real em computador e celular ainda precisa ser validada.
+
 ## Verificar a API
 
 Com o servidor aberto, em outro terminal:
@@ -131,6 +133,7 @@ primecut/
 - [Progresso](documentacao/progresso.md)
 - [Etapas e validações](documentacao/etapas-backend.md)
 - [Front-end e validação](documentacao/frontend.md)
+- [PWA: instalação, conexão e atualização](documentacao/pwa.md)
 - [Demonstração local e acessos](documentacao/demonstracao.md)
 - [Resultados e limites da validação](documentacao/validacao.md)
 

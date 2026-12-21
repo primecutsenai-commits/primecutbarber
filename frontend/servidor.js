@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 
 const pastaFrontend = fileURLToPath(new URL("./", import.meta.url));
 const tipos = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
-    ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2" };
+    ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2",
+    ".webmanifest": "application/manifest+json; charset=utf-8" };
 
 export function criarServidorFrontend(enderecoApi = "http://127.0.0.1:3000") {
     const api = new URL(enderecoApi);
@@ -55,12 +56,13 @@ export function criarServidorFrontend(enderecoApi = "http://127.0.0.1:3000") {
             const nome = caminho.slice(1);
             const pastaPermitida = /^(css|js|imagens|painel|agendamento)\//.test(nome);
             const paginaPermitida = /^[a-z-]+\.html$/.test(nome);
-            if ((!pastaPermitida && !paginaPermitida) || !tipos[extname(nome)]) throw new Error("Arquivo não público.");
+            const recursoAplicativo = ["manifesto.webmanifest", "trabalhador-servico.js"].includes(nome);
+            if ((!pastaPermitida && !paginaPermitida && !recursoAplicativo) || !tipos[extname(nome)]) throw new Error("Arquivo não público.");
             const arquivo = await realpath(resolve(pastaFrontend, nome));
             if (!arquivo.startsWith(pastaFrontend.endsWith(sep) ? pastaFrontend : pastaFrontend + sep)) throw new Error("Caminho inválido.");
             const conteudo = await readFile(arquivo);
             resposta.writeHead(200, { "Content-Type": tipos[extname(nome)], "Cache-Control": "no-cache",
-                "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" });
+                "Content-Security-Policy": "default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" });
             resposta.end(requisicao.method === "HEAD" ? undefined : conteudo);
         } catch {
             resposta.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });

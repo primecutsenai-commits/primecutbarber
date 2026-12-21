@@ -12,7 +12,21 @@
                 { "key": "Referrer-Policy", "value": "no-referrer" },
                 { "key": "X-Frame-Options", "value": "DENY" },
                 { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
-                { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" }
+                { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'" }
+            ]
+        },
+        {
+            "source": "/trabalhador-servico.js",
+            "headers": [
+                { "key": "Cache-Control", "value": "no-cache" },
+                { "key": "CDN-Cache-Control", "value": "no-store" }
+            ]
+        },
+        {
+            "source": "/manifesto.webmanifest",
+            "headers": [
+                { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
+                { "key": "Cache-Control", "value": "no-cache" }
             ]
         },
         {

@@ -22,7 +22,9 @@ O arquivo `frontend/vercel.json` já define os comandos e a pasta de saída. O c
 
 O comando de preparação usa somente recursos nativos do Node.js para copiar as páginas HTML e os recursos públicos. Não compila nem modifica o código, não instala pacotes e não inicia o servidor local. A pasta `.publicacao/` é gerada novamente em cada execução e fica fora do Git.
 
-Somente páginas da raiz e recursos de `css/`, `js/`, `imagens/`, `painel/` e `agendamento/` entram na saída. Arquivos ocultos, links simbólicos e extensões não públicas são descartados. `servidor.js`, `preparar-publicacao.js`, `package.json`, `vercel.json` e arquivos `.env` da raiz não são publicados. Mantenha credenciais sempre fora das pastas de recursos públicos.
+Somente páginas da raiz, `manifesto.webmanifest`, `trabalhador-servico.js` e recursos de `css/`, `js/`, `imagens/`, `painel/` e `agendamento/` entram na saída. Arquivos ocultos, links simbólicos e extensões não públicas são descartados. `servidor.js`, `preparar-publicacao.js`, `package.json`, `vercel.json` e arquivos `.env` da raiz não são publicados. Mantenha credenciais sempre fora das pastas de recursos públicos.
+
+O [PWA](pwa.md) inclui manifesto, ícones e tela de indisponibilidade. Os cabeçalhos permitem o trabalhador e o manifesto somente na própria origem. O trabalhador deve continuar na raiz, para controlar o escopo `/`, e ser publicado sem cache prolongado. Não encaminhe suas requisições para a API nem para uma página HTML.
 
 Para preparar e conferir localmente:
 

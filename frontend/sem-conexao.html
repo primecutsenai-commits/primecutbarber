@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171c17">
+    <title>Conexão indisponível · PrimeCut</title>
+    <link rel="icon" href="/imagens/simbolo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/pwa.css">
+    <link rel="manifest" href="/manifesto.webmanifest">
+    <link rel="apple-touch-icon" href="/imagens/icone-180.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="PrimeCut">
+</head>
+<body class="pagina-sem-conexao">
+    <main class="cartao cartao-sem-conexao">
+        <a class="marca marca-nome" href="/" aria-label="PrimeCut, início"><img src="/imagens/simbolo.svg" alt="" width="35" height="35">PrimeCut</a>
+        <h1>Não conseguimos conectar.</h1>
+        <p class="texto-secundario">Confira sua conexão com a internet e tente novamente.</p>
+        <p class="texto-secundario">Agendamentos e alterações precisam de conexão. Nenhuma operação é enviada automaticamente por esta tela.</p>
+        <div class="acoes-formulario">
+            <button id="tentar-conexao" class="botao botao-primario" type="button">Tentar novamente</button>
+            <a class="botao botao-secundario" href="/painel/index.html">Abrir meu painel</a>
+        </div>
+    </main>
+    <script type="module" src="/js/sem-conexao.js"></script>
+</body>
+</html>

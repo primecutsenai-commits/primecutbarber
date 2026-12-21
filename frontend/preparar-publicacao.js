@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 const pastaFrontend = fileURLToPath(new URL(".", import.meta.url));
 const pastaPublicacao = resolve(pastaFrontend, ".publicacao");
 const pastasPublicas = ["css", "js", "imagens", "painel", "agendamento"];
+const arquivosPublicos = ["manifesto.webmanifest", "trabalhador-servico.js"];
 const extensoesPublicas = [".html", ".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2"];
 let quantidade = 0;
 
@@ -20,7 +21,7 @@ async function copiarPastaPublica(origem, destino, somentePaginas = false) {
             await copiarPastaPublica(caminhoOrigem, caminhoDestino);
         } else if (entrada.isFile()) {
             const extensao = extname(entrada.name).toLowerCase();
-            if (somentePaginas ? extensao !== ".html" : !extensoesPublicas.includes(extensao)) continue;
+            if (somentePaginas ? extensao !== ".html" && !arquivosPublicos.includes(entrada.name) : !extensoesPublicas.includes(extensao)) continue;
             await copyFile(caminhoOrigem, caminhoDestino);
             quantidade += 1;
         }

@@ -1,0 +1,7 @@
+.instalacao-aplicativo { display: grid; justify-items: center; gap: 10px; padding: 24px 20px max(24px, env(safe-area-inset-bottom)); border-top: 1px solid var(--cor-borda); background: var(--cor-superficie); text-align: center; }
+.instalacao-aplicativo p { max-width: 460px; margin: 0; font-size: 13px; }
+.pagina-sem-conexao { min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+.cartao-sem-conexao { width: min(100%, 480px); padding: clamp(24px, 6vw, 42px); text-align: center; }
+.cartao-sem-conexao .marca { margin-bottom: 28px; }
+.cartao-sem-conexao h1 { font-size: clamp(26px, 6vw, 34px); }
+.cartao-sem-conexao .acoes-formulario { justify-content: center; }

@@ -1,5 +1,11 @@
 # Decisões técnicas
 
+## PWA e conexão
+
+O aplicativo usa manifesto e trabalhador nativos, registrados como ES Modules. O cache aceita somente os oito recursos públicos necessários à tela de indisponibilidade. A navegação usa rede sem guardar páginas; a API, gravações, URLs com parâmetros de recursos e requisições com Authorization ficam fora da interceptação. Não há sincronização de operações em segundo plano.
+
+A instalação inicia no painel e preserva as validações de sessão e permissão. A versão nova do trabalhador aguarda o encerramento das abas anteriores, evitando interromper formulários. Não há dependências novas. Os ícones PNG derivam do símbolo existente. Os resultados das verificações e os limites de validação estão em [PWA](pwa.md).
+
 ## Preparação da publicação estática
 
 A Vercel recebe somente a saída `.publicacao/` do front-end. Um script nativo copia as páginas e os recursos públicos sem compilar nem modificar código, evitando expor arquivos de desenvolvimento ao usar a raiz como saída estática. Não foram adicionadas dependências. Os cabeçalhos mantêm a política de conteúdo local e desabilitam cache para a API.

@@ -1,5 +1,13 @@
 # Progresso do PrimeCut
 
+## PWA — 21/12/2026
+
+Implementados manifesto em português, ícones PNG de 180/192/512 pixels, registro modular do trabalhador nas páginas de acesso, gestão e agendamento, opção nativa de instalação quando oferecida pelo navegador e orientação para dispositivos Apple. A navegação sem rede apresenta uma página genérica. Somente oito recursos públicos entram no cache; páginas privadas, API, requisições autenticadas e gravações ficam fora dele. Não há reenvio automático de operações.
+
+O servidor local, a preparação de publicação e os cabeçalhos Vercel foram ajustados para servir o manifesto e o trabalhador na raiz. Nenhuma dependência foi adicionada. Documentação e roteiro em [PWA](pwa.md).
+
+Verificação aprovada: 33 arquivos JavaScript com sintaxe válida, 10 verificações de HTTP/publicação/trabalhador e sete de instalação com simulações nativas. Saída com 65 arquivos públicos, 22 páginas e 277 referências HTML locais existentes; dimensões dos ícones conferidas. As verificações foram executadas sem operações de banco e sem recriar as suítes removidas anteriormente. Instalação real e revisão visual pendentes: o host de acesso ao navegador permaneceu indisponível.
+
 ## Organização para publicação
 
 Preparação em 21/12/2026: a API passou a aceitar `PORT`, fornecida pela hospedagem, com prioridade sobre `PORTA`. Verificação de sintaxe aprovada em 43 arquivos; inicialização real com MySQL local, `PORT` disponível e `PORTA` inválida confirmou `/api/v1/saude` com HTTP 200. Nenhum dado foi criado ou alterado nessa verificação.
